@@ -17,7 +17,8 @@
     + '.mf-ip-widget .mf-ip-btn img{display:block;width:100%;height:auto;pointer-events:none;}'
     + '.mf-ip-widget .mf-ip-btn img.hover{display:none;}'
     + '.mf-ip-widget:hover .mf-ip-btn img.idle,.mf-ip-widget.open .mf-ip-btn img.idle{display:none;}'
-    + '.mf-ip-widget:hover .mf-ip-btn img.hover,.mf-ip-widget.open .mf-ip-btn img.hover{display:block;}'
+    + '.mf-ip-widget:hover .mf-ip-btn img.hover,.mf-ip-widget.open .mf-ip-btn img.hover{display:block;transform-origin:50% 100%;animation:mfSway .9s ease-in-out infinite;}'
+    + '@keyframes mfSway{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}'
     + '.mf-ip-widget.dragging .mf-ip-btn{cursor:grabbing;}'
     + '@media (max-width:640px){.mf-ip-widget .mf-ip-btn{width:58px;}}';
   var style = document.createElement('style');
@@ -30,10 +31,20 @@
   wrap.innerHTML = '<div class="mf-ip-menu">'
     + '<a class="mf-ip-item" href="' + root + 'index.html" title="返回网站入口页">&#8962; 返回入口页</a>'
     + '</div>'
-    + '<button class="mf-ip-btn" type="button" aria-label="快捷菜单"><img class="idle" src="' + base + 'beibao.png" alt="个人 IP"><img class="hover" src="' + base + 'zhaoshou.png" alt="个人 IP"></button>';
+    + '<button class="mf-ip-btn" type="button" aria-label="快捷菜单"><img class="idle" src="' + base + 'walk/frame1.png" alt="个人 IP"><img class="hover" src="' + base + 'zhaoshou.png" alt="个人 IP"></button>';
   document.body.appendChild(wrap);
 
   var btn = wrap.querySelector('.mf-ip-btn');
+  var idleImg = btn.querySelector('img.idle');
+  var frames = [];
+  for (var fi = 1; fi <= 6; fi++) frames.push(base + 'walk/frame' + fi + '.png');
+  for (var fj = 0; fj < frames.length; fj++) { var pre = new Image(); pre.src = frames[fj]; }
+  var frameIdx = 0;
+  setInterval(function () {
+    if (wrap.matches(':hover') || wrap.classList.contains('open') || dragging) return;
+    frameIdx = (frameIdx + 1) % frames.length;
+    idleImg.src = frames[frameIdx];
+  }, 130);
   var KEY = 'mf_ip_widget_pos';
   function applyPos(left, top) {
     var w = wrap.offsetWidth || 74, h = wrap.offsetHeight || 100;
