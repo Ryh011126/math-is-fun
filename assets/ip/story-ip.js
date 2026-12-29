@@ -6,8 +6,8 @@
   var base = (script ? script.src : '').replace(/story-ip\.js(\?.*)?$/, '');
   var css = ''
     + 'main.story article{position:relative;}'
-    + '.mf-door-peek{position:absolute;right:-98px;top:44px;height:200px;width:auto;display:block;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 10px rgba(76,59,39,.16));animation:mfDoorIn .4s ease-out;transform-origin:80% 100%;}'
-    + '@keyframes mfDoorIn{0%{opacity:0;transform:translateX(-14px) rotate(-4deg);}100%{opacity:1;transform:none;}}'
+    + '.mf-door-peek{position:absolute;right:100%;top:44px;margin-right:-16px;height:200px;width:auto;display:block;pointer-events:none;user-select:none;filter:drop-shadow(-4px 6px 10px rgba(76,59,39,.16));animation:mfDoorIn .45s ease-out;transform-origin:100% 100%;}'
+    + '@keyframes mfDoorIn{0%{opacity:0;transform:translateX(16px) rotate(5deg);}60%{opacity:1;transform:translateX(-3px) rotate(-1.5deg);}100%{opacity:1;transform:none;}}'
     + '@media (max-width:1040px){.mf-door-peek{display:none;}}';
   var style = document.createElement('style');
   style.textContent = css;
