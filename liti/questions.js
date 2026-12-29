@@ -2,8 +2,8 @@ window.SITE_DATA.questions = [
   {
     id: '2007-tianjin-li-12', year: 2007, paper: '天津卷 · 理科', number: '12', chapter: 'sphere', subtype: '长方体外接球',
     statement: ['一个长方体的各顶点均在同一球的球面上，且一个顶点上的三条棱的长分别为 \\(1,2,3\\)，则此球的表面积为________。'],
-    figure: { preset: 'sphereBox', params: { dimensions: [1, 2, 3] }, view: { azimuth: 40, elevation: 22 }, title: '棱长为1、2、3的长方体及其外接球' },
-    figureCaption: '按棱长 1、2、3 建模；球心为长方体中心，八个顶点均在球面上。',
+    figure: { preset: 'labSnapshot', modelId: '2007-tianjin-li-12', azimuth: 36, elevation: 22, title: '棱长为1、2、3的长方体及其外接球' },
+    figureCaption: '按棱长 1、2、3 建模；体对角线 AC₁ 经过球心 O，长度为 2R，八个顶点均在球面上。',
     solution: [
       '设球半径为 \\(R\\)。长方体的八个顶点共球，球心位于体对角线中点，因此体对角线等于球的直径。',
       '由空间勾股定理，\\(2R=\\sqrt{1^2+2^2+3^2}=\\sqrt{14}\\)。',
@@ -81,12 +81,15 @@ window.SITE_DATA.questions = [
     id: '2011-newnational-li-15', year: 2011, paper: '新课标全国卷 · 理科', number: '15', chapter: 'measure', subtype: '球截面与棱锥体积',
     statement: ['已知矩形 \\(ABCD\\) 的顶点都在半径为 \\(4\\) 的球 \\(O\\) 的球面上，且 \\(AB=6,BC=2\\sqrt3\\)，则棱锥 \\(O-ABCD\\) 的体积为________。'],
     figure: {
-      title: '球心与矩形构成的四棱锥',
-      points: { A: [-3, -Math.sqrt(3), 0], B: [3, -Math.sqrt(3), 0], C: [3, Math.sqrt(3), 0], D: [-3, Math.sqrt(3), 0], O: [0, 0, 2], M: [0, 0, 0] },
+      preset: 'labSnapshot', modelId: '2011-newnational-li-15', azimuth: 36, elevation: 20,
+      points: { A: [-3, -Math.sqrt(3), 0], B: [3, -Math.sqrt(3), 0], C: [3, Math.sqrt(3), 0], D: [-3, Math.sqrt(3), 0], M: [0, 0, 0], O: [0, 0, 2] },
       edges: [['O', 'A'], ['O', 'B'], ['O', 'C'], ['O', 'D'], ['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']],
-      hidden: ['OD', 'CD', 'DA'], aux: [['O', 'M']], faces: [['O', 'A', 'B'], ['O', 'B', 'C']]
+      hidden: ['OD', 'CD', 'DA'], faces: [['O', 'A', 'B'], ['O', 'B', 'C'], ['A', 'B', 'C', 'D']],
+      radii: [['O', 'A', 'R=4', [-11, -5]], ['O', 'M', 'h=2', [8, 4]], ['M', 'A', 'r=2√3', [-22, 9]]],
+      rightAngles: [{ vertex: [0, 0, 0], a: [0, 0, 2], b: [-3, -Math.sqrt(3), 0], size: .34 }],
+      sphere: { center: [0, 0, 2], R: 4 }, labelOffsets: { O: [13, -8], M: [11, 13] }
     },
-    figureCaption: '矩形中心为 M；\\(OA=OB=OC=OD=4\\)，\\(OM=2\\) 且垂直于矩形所在平面。',
+    figureCaption: '球心 O 是棱锥顶点，A、B、C、D 在球面上（OA=4）；OM⊥底面于中心 M，OM=2，MA=2√3，构成求半径的直角三角形。',
     solution: [
       '设矩形中心为 \\(M\\)。矩形外接圆半径 \\(r=\\frac12\\sqrt{AB^2+BC^2}=2\\sqrt3\\)。',
       '球心与截面圆心的连线垂直于截面，故棱锥高 \\(OM=\\sqrt{4^2-r^2}=2\\)。',
@@ -99,13 +102,15 @@ window.SITE_DATA.questions = [
     id: '2012-liaoning-li-16', year: 2012, paper: '辽宁卷 · 理科', number: '16', chapter: 'distance', subtype: '补形与点面距离',
     statement: ['已知正三棱锥 \\(P-ABC\\)，点 \\(P,A,B,C\\) 都在半径为 \\(\\sqrt3\\) 的球面上，若 \\(PA,PB,PC\\) 两两相互垂直，则球心到截面 \\(ABC\\) 的距离为________。'],
     figure: {
-      title: '三条侧棱两两垂直的正三棱锥',
+      preset: 'labSnapshot', modelId: '2012-liaoning-li-16', azimuth: 38, elevation: 22,
       points: { P: [0, 0, 0], A: [2, 0, 0], B: [0, 2, 0], C: [0, 0, 2], O: [1, 1, 1], H: [2 / 3, 2 / 3, 2 / 3] },
       edges: [['P', 'A'], ['P', 'B'], ['P', 'C'], ['A', 'B'], ['B', 'C'], ['C', 'A']],
-      hidden: ['PB'], aux: [['O', 'H']], faces: [['A', 'B', 'C'], ['P', 'A', 'C']],
-      labelOffsets: { O: [17, -10], H: [-17, 15] }
+      hidden: ['PB'], faces: [['A', 'B', 'C'], ['P', 'A', 'C']],
+      radii: [['O', 'P', 'R=√3', [-58, 0]], ['O', 'H', 'd', [25, 9]]],
+      rightAngles: [{ vertex: [2 / 3, 2 / 3, 2 / 3], a: [1, 1, 1], b: [2, 0, 0], size: .2 }],
+      sphere: { center: [1, 1, 1], R: Math.sqrt(3) }, labelOffsets: { O: [15, -13], H: [-16, 15] }
     },
-    figureCaption: '以三条两两垂直的侧棱为坐标轴；O 为补形正方体的中心，H 是 O 在平面 ABC 上的垂足。',
+    figureCaption: '四个顶点 P、A、B、C 都在球 O 的球面上，R=√3；OH⊥平面 ABC，垂足为 H，OH=√3/3 即球心到截面的距离。',
     solution: [
       '正三棱锥中 \\(PA=PB=PC\\)，又三条侧棱两两垂直，故可补成棱长为 \\(a\\) 的正方体。其体对角线为外接球直径，\\(\\sqrt3a=2\\sqrt3\\)，所以 \\(a=2\\)。',
       '以 \\(P\\) 为原点、三条侧棱为坐标轴，则 \\(A(2,0,0),B(0,2,0),C(0,0,2)\\)，球心 \\(O(1,1,1)\\)。',
@@ -163,8 +168,8 @@ window.SITE_DATA.questions = [
     id: '2015-newnational2-li-9', year: 2015, paper: '新课标全国Ⅱ卷 · 理科', number: '9', chapter: 'sphere', subtype: '球与体积最值',
     statement: ['已知 \\(A,B\\) 是球 \\(O\\) 的球面上两点，\\(\\angle AOB=90^\\circ\\)，\\(C\\) 为该球面上的动点，若三棱锥 \\(O-ABC\\) 体积的最大值为 \\(36\\)，则球 \\(O\\) 的表面积为（　　）'],
     options: ['\\(36\\pi\\)', '\\(64\\pi\\)', '\\(144\\pi\\)', '\\(256\\pi\\)'],
-    figure: { preset: 'sphereTrihedron', title: '三棱锥体积最大时的球半径模型' },
-    figureCaption: '图中展示体积最大的特殊位置：\\(OC\\perp\\) 平面 AOB，且 \\(OA,OB,OC\\) 两两垂直。',
+    figure: { preset: 'labSnapshot', modelId: '2015-newnational2-li-9', azimuth: 40, elevation: 25, title: '三棱锥体积最大时的球半径模型' },
+    figureCaption: 'A、B、C 在球面上，OA=OB=OC=R；图中取体积最大的特殊位置，此时 OC⊥平面 AOB，三条半径两两垂直。',
     solution: [
       '设球半径为 \\(R\\)。以 \\(\\triangle AOB\\) 为底面，由 \\(OA=OB=R\\) 且夹角为 \\(90^\\circ\\)，得 \\(S_{\\triangle AOB}=\\frac12R^2\\)。',
       '点 \\(C\\) 到平面 \\(AOB\\) 的距离不超过 \\(R\\)，当 \\(OC\\perp\\) 平面 \\(AOB\\) 时取等号。因此 \\(V_{O-ABC}\\leq\\frac13\\cdot\\frac12R^2\\cdot R=\\frac{R^3}{6}\\)。',
@@ -240,12 +245,15 @@ window.SITE_DATA.questions = [
     statement: ['已知三棱锥 \\(P-ABC\\) 的四个顶点在球 \\(O\\) 的球面上，\\(PA=PB=PC\\)，\\(\\triangle ABC\\) 是边长为 \\(2\\) 的正三角形，\\(E,F\\) 分别是 \\(PA,AB\\) 的中点，\\(\\angle CEF=90^\\circ\\)，则球 \\(O\\) 的体积为（　　）'],
     options: ['\\(8\\sqrt6\\pi\\)', '\\(4\\sqrt6\\pi\\)', '\\(2\\sqrt6\\pi\\)', '\\(\\sqrt6\\pi\\)'],
     figure: {
-      title: '可补成正方体的三棱锥',
-      points: { P: [0, 0, 0], A: [Math.SQRT2, 0, 0], B: [0, Math.SQRT2, 0], C: [0, 0, Math.SQRT2], E: [Math.SQRT2 / 2, 0, 0], F: [Math.SQRT2 / 2, Math.SQRT2 / 2, 0] },
+      preset: 'labSnapshot', modelId: '2019-newnational1-li-12', azimuth: 38, elevation: 22,
+      points: { P: [0, 0, 0], A: [Math.SQRT2, 0, 0], B: [0, Math.SQRT2, 0], C: [0, 0, Math.SQRT2], O: [Math.SQRT2 / 2, Math.SQRT2 / 2, Math.SQRT2 / 2], E: [Math.SQRT2 / 2, 0, 0], F: [Math.SQRT2 / 2, Math.SQRT2 / 2, 0] },
       edges: [['P', 'A'], ['P', 'B'], ['P', 'C'], ['A', 'B'], ['B', 'C'], ['C', 'A']],
-      hidden: ['PB'], aux: [['E', 'F'], ['C', 'E']], faces: [['P', 'A', 'C'], ['A', 'B', 'C']]
+      hidden: ['PB'], aux: [['E', 'F'], ['C', 'E']], faces: [['P', 'A', 'C'], ['A', 'B', 'C']],
+      radii: [['O', 'P', 'R', [-27, 6]]],
+      rightAngles: [{ vertex: [Math.SQRT2 / 2, 0, 0], a: [0, 0, Math.SQRT2], b: [Math.SQRT2 / 2, Math.SQRT2 / 2, 0], size: .17 }],
+      sphere: { center: [Math.SQRT2 / 2, Math.SQRT2 / 2, Math.SQRT2 / 2], R: Math.sqrt(1.5) }, labelOffsets: { O: [13, 12], E: [-14, 8] }
     },
-    figureCaption: '按解析所得三条侧棱两两垂直且长为 \\(\\sqrt2\\) 绘制；E、F 分别为 PA、AB 中点。',
+    figureCaption: '三条侧棱两两垂直且长为 √2，P、A、B、C 四点都在球 O 的球面上，OP=R=√6/2；E、F 为中点且 CE⊥EF。',
     solution: [
       '因为 \\(E,F\\) 分别是 \\(PA,AB\\) 的中点，所以 \\(EF\\parallel PB\\)。又 \\(\\angle CEF=90^\\circ\\)，故 \\(PB\\perp CE\\)。',
       '取 \\(AC\\) 中点 \\(D\\)。由 \\(PA=PB=PC\\) 且底面为正三角形，可得 \\(AC\\perp\\) 平面 \\(BDP\\)，从而 \\(PB\\perp AC\\)。因为 \\(AC,CE\\) 是平面 \\(PAC\\) 内两条相交直线，所以 \\(PB\\perp\\) 平面 \\(PAC\\)。',
@@ -260,7 +268,7 @@ window.SITE_DATA.questions = [
     id: '2020-national1-li-10', year: 2020, paper: '全国Ⅰ卷 · 理科', number: '10', chapter: 'sphere', subtype: '球截面与表面积',
     statement: ['已知 \\(A,B,C\\) 为球 \\(O\\) 的球面上的三个点，\\(\\odot O_1\\) 为 \\(\\triangle ABC\\) 的外接圆，若 \\(\\odot O_1\\) 的面积为 \\(4\\pi\\)，\\(AB=BC=AC=OO_1\\)，则球 \\(O\\) 的表面积为（　　）'],
     options: ['\\(64\\pi\\)', '\\(48\\pi\\)', '\\(36\\pi\\)', '\\(32\\pi\\)'],
-    figure: { preset: 'sphereSection', title: '球O与三角形ABC的外接圆O1' },
+    figure: { preset: 'labSnapshot', modelId: '2020-national1-li-10', azimuth: 35, elevation: 25, title: '球O与三角形ABC的外接圆O1' },
     figureCaption: '按解析所得 \\(R=4,r=2,OO_1=2\\sqrt3\\) 绘制；A、B、C 构成截面内的等边三角形。',
     solution: [
       '设截面圆半径为 \\(r\\)，球半径为 \\(R\\)。由 \\(\\pi r^2=4\\pi\\)，得 \\(r=2\\)。',
@@ -301,8 +309,16 @@ window.SITE_DATA.questions = [
     id: '2022-newgaokao2-7', year: 2022, paper: '新高考全国Ⅱ卷', number: '7', chapter: 'sphere', subtype: '正三棱台外接球',
     statement: ['已知正三棱台的高为 \\(1\\)，上下底面的边长分别为 \\(3\\sqrt3\\) 和 \\(4\\sqrt3\\)，其顶点都在同一球面上，则该球的表面积为（　　）'],
     options: ['\\(100\\pi\\)', '\\(128\\pi\\)', '\\(144\\pi\\)', '\\(192\\pi\\)'],
-    figure: { preset: 'triangularFrustum', title: '上下底边长为3√3和4√3、高为1的正三棱台', view: { azimuth: 35, elevation: 24 } },
-    figureCaption: '下底面外接圆半径为4，上底面为3，两底面相距1；图形按该真实比例生成，球心位置需另行计算。',
+    figure: {
+      preset: 'labSnapshot', modelId: '2022-newgaokao2-7', azimuth: 34, elevation: 22,
+      points: { A: [4, 0, 0], B: [-2, 2 * Math.sqrt(3), 0], C: [-2, -2 * Math.sqrt(3), 0], 'A₁': [3, 0, 1], 'B₁': [-1.5, 1.5 * Math.sqrt(3), 1], 'C₁': [-1.5, -1.5 * Math.sqrt(3), 1], M: [0, 0, 0], O: [0, 0, -3] },
+      edges: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A₁', 'B₁'], ['B₁', 'C₁'], ['C₁', 'A₁'], ['A', 'A₁'], ['B', 'B₁'], ['C', 'C₁']],
+      hidden: ['BC', 'B₁C₁', 'BB₁'], faces: [['A', 'B', 'C'], ['A₁', 'B₁', 'C₁'], ['A', 'B', 'B₁', 'A₁'], ['A', 'C', 'C₁', 'A₁']],
+      radii: [['O', 'A', 'R=5', [7, 12]], ['O', 'M', '3', [-16, 9]], ['M', 'A', '4', [1, 19]]],
+      rightAngles: [{ vertex: [0, 0, 0], a: [0, 0, -3], b: [4, 0, 0], size: .3 }],
+      sphere: { center: [0, 0, -3], R: 5 }, labelOffsets: { O: [12, 15], M: [-14, -8] }
+    },
+    figureCaption: '六个顶点都在球 O 上，R=OA=OA₁=5；球心在底面下方、OM=3，底面外接圆半径 MA=4，由 OM²+MA²=OA² 求得 R。',
     solution: [
       '正三角形外接圆半径等于边长除以 \\(\\sqrt3\\)，所以上、下底面的外接圆半径分别为 \\(r_1=3,r_2=4\\)。',
       '把下底面中心置于 \\(z=0\\)，上底面中心置于 \\(z=1\\)。球心在两底面中心连线上，设其坐标为 \\(z=t\\)，球半径为 \\(R\\)。',
@@ -361,7 +377,6 @@ window.SITE_DATA.questions = [
     answer: '（1）见证明；（2）\\(AD=\\sqrt3\\)。',
     source: { title: '中国教育在线 · 2024年新课标Ⅰ卷原卷第4页', url: 'https://gaokao.eol.cn/shiti/sx/202406/t20240612_2616028_3.shtml' }
   }
-
   ,{
     id: '2023-new1-14', year: 2023, paper: '新课标Ⅰ卷', number: '14', chapter: 'measure', subtype: '正四棱台的体积',
     statement: ['在正四棱台 \\(ABCD-A_1B_1C_1D_1\\) 中，\\(AB=2\\)，\\(A_1B_1=1\\)，\\(AA_1=\\sqrt{2}\\)，则该棱台的体积为________。'],

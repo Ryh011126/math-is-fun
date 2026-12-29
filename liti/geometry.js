@@ -192,6 +192,14 @@
     svg.appendChild(svgNode('circle', { cx: c[0], cy: c[1], r: projectedRadius, fill: '#eee5d8', 'fill-opacity': .35, stroke: '#b28a68', 'stroke-width': 1.35 }));
     svg.appendChild(svgNode('ellipse', { cx: c[0], cy: c[1], rx: projectedRadius, ry: projectedRadius * Math.sin(basis.elevation), fill: 'none', stroke: '#b28a68', 'stroke-width': 1, 'stroke-dasharray': '4 4' }));
     appendPolyhedron(svg, { ...figure, points: model.points, edges: model.edges, hidden: model.hidden, faces: [], view: figure.view, map });
+    Object.values(model.points).forEach(point => {
+      const p = map(point);
+      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 4.8, fill: 'none', stroke: '#a56433', 'stroke-width': 1.3, 'stroke-opacity': .8 }));
+    });
+    const diagonalStart = map(model.points.A), diagonalEnd = map(model.points['C₁']);
+    svg.appendChild(svgNode('line', { x1: diagonalStart[0], y1: diagonalStart[1], x2: diagonalEnd[0], y2: diagonalEnd[1], class: 'geometry-aux' }));
+    const labelPoint = map(add(model.points.A, scale(subtract(model.points['C₁'], model.points.A), .2)));
+    svg.appendChild(svgNode('text', { x: labelPoint[0] + 7, y: labelPoint[1] + 4, class: 'geometry-label', fill: '#8b5227' }, '2R'));
     const o = map(center);
     svg.appendChild(svgNode('circle', { cx: o[0], cy: o[1], r: 2.8, class: 'geometry-point' }));
     svg.appendChild(svgNode('text', { x: o[0] + 10, y: o[1] - 7, class: 'geometry-label' }, 'O'));
@@ -232,7 +240,7 @@
       const p1 = map(a), p2 = map(b);
       svg.appendChild(svgNode('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], class: index === 2 ? 'geometry-edge' : 'geometry-aux' }));
     });
-    [[O, 'O', 10, -8], [O1, 'O₁', 12, 17]].forEach(([point, label, dx, dy]) => {
+    [[O, 'O', 10, -8], [O1, 'O₁', -31, 10]].forEach(([point, label, dx, dy]) => {
       const p = map(point);
       svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 2.8, class: 'geometry-point' }));
       svg.appendChild(svgNode('text', { x: p[0] + dx, y: p[1] + dy, class: 'geometry-label' }, label));
@@ -240,11 +248,14 @@
     const offsets = [[15, 2], [-12, -9], [-12, 16]];
     triangle.forEach((point, i) => {
       const p = map(point);
-      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 2.7, class: 'geometry-point' }));
+      const ring = svgNode('circle', { cx: p[0], cy: p[1], r: 4.6, fill: 'none', stroke: '#a56433', 'stroke-width': 1.2, 'stroke-opacity': .8 });
+      svg.appendChild(ring);
       svg.appendChild(svgNode('text', { x: p[0] + offsets[i][0], y: p[1] + offsets[i][1], class: 'geometry-label' }, labels[i]));
     });
-    svg.appendChild(svgNode('text', { x: (center[0] + map(triangle[0])[0]) / 2 + 8, y: (center[1] + map(triangle[0])[1]) / 2 - 7, class: 'geometry-small-label' }, 'R = 4'));
-    svg.appendChild(svgNode('text', { x: sectionCenter[0] + 10, y: (sectionCenter[1] + map(triangle[0])[1]) / 2, class: 'geometry-small-label' }, 'r = 2'));
+    const radiusEnd = map(triangle[0]);
+    svg.appendChild(svgNode('text', { x: (center[0] + radiusEnd[0]) / 2 + 8, y: (center[1] + radiusEnd[1]) / 2 - 7, class: 'geometry-small-label' }, 'R = 4'));
+    const smallEnd = map(triangle[0]);
+    svg.appendChild(svgNode('text', { x: (sectionCenter[0] + smallEnd[0]) / 2 + 6, y: (sectionCenter[1] + smallEnd[1]) / 2 - 3, class: 'geometry-small-label' }, 'r = 2'));
     container.replaceChildren(svg);
   }
 
@@ -293,11 +304,18 @@
     const center = map(O);
     const projectedRadius = Math.abs(map(A)[0] - center[0]) / Math.abs(basis.x[0]);
     svg.appendChild(svgNode('circle', { cx: center[0], cy: center[1], r: projectedRadius, fill: '#eee5d8', 'fill-opacity': .3, stroke: '#9c7d60', 'stroke-width': 1.4 }));
+    svg.appendChild(svgNode('ellipse', { cx: center[0], cy: center[1], rx: projectedRadius, ry: projectedRadius * Math.sin(basis.elevation), fill: 'none', stroke: '#b18a69', 'stroke-width': .9, 'stroke-dasharray': '4 4' }));
     svg.appendChild(svgNode('polygon', { points: [A, B, C].map(point => map(point).join(',')).join(' '), fill: '#e7eee9', 'fill-opacity': .32, stroke: '#788b81', 'stroke-width': 1 }));
     [[O, A], [O, B], [O, C]].forEach(([a, b]) => {
       const p1 = map(a), p2 = map(b);
       svg.appendChild(svgNode('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], class: 'geometry-edge' }));
     });
+    [A, B, C].forEach(point => {
+      const p = map(point);
+      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 4.8, fill: 'none', stroke: '#a56433', 'stroke-width': 1.3, 'stroke-opacity': .8 }));
+    });
+    const radiusMid = map(scale(A, .55));
+    svg.appendChild(svgNode('text', { x: radiusMid[0] - 3, y: radiusMid[1] - 10, class: 'geometry-label', fill: '#8b5227' }, 'R'));
     [[O, 'O', 10, 17], [A, 'A', 15, 5], [B, 'B', -14, 8], [C, 'C', 0, -12]].forEach(([point, label, dx, dy]) => {
       const p = map(point);
       svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 2.8, class: 'geometry-point' }));
@@ -352,9 +370,29 @@
     if (sphere.type !== 'in') drawSphere();
     appendPolyhedron(svg, { ...figure, map, faces: model.faces || [] });
     if (sphere.type === 'in') drawSphere();
-    (figure.radii || []).forEach(([a, b]) => {
+    const onSphere = figure.highlightVertices || Object.entries(model.points).filter(([, point]) => Math.abs(length(subtract(point, sphere.center)) - sphere.R) < 1e-6).map(([name]) => name);
+    onSphere.forEach(name => {
+      if (!model.points[name]) return;
+      const p = map(model.points[name]);
+      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 4.8, fill: 'none', stroke: '#a56433', 'stroke-width': 1.3, 'stroke-opacity': .8 }));
+    });
+    (figure.radii || []).forEach(entry => {
+      const [a, b, label, labelOffset] = entry;
       const p1 = map(model.points[a]), p2 = map(model.points[b]);
+      if (!p1 || !p2) return;
       svg.appendChild(svgNode('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], class: 'geometry-aux' }));
+      if (label) {
+        const offset = labelOffset || [7, -5];
+        svg.appendChild(svgNode('text', { x: (p1[0] + p2[0]) / 2 + offset[0], y: (p1[1] + p2[1]) / 2 + offset[1], class: 'geometry-label', fill: '#8b5227' }, label));
+      }
+    });
+    (figure.rightAngles || []).forEach(item => {
+      const u = normalize(subtract(item.a, item.vertex)), v = normalize(subtract(item.b, item.vertex));
+      const size = item.size || .14;
+      const p1 = map(add(item.vertex, scale(u, size)));
+      const p2 = map(add(item.vertex, add(scale(u, size), scale(v, size))));
+      const p3 = map(add(item.vertex, scale(v, size)));
+      svg.appendChild(svgNode('polyline', { points: [p1, p2, p3].map(p => p.join(',')).join(' '), fill: 'none', stroke: '#9c5d30', 'stroke-width': 1.3, 'stroke-linejoin': 'round', 'stroke-opacity': .85 }));
     });
     if (!model.points.O) {
       const center = map(sphere.center);
@@ -363,13 +401,17 @@
     }
     (figure.tangents || []).forEach(point => {
       const p = map(point);
-      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 3, class: 'geometry-point' }));
+      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 3.2, fill: '#b66731', stroke: '#fffdf9', 'stroke-width': 1.2 }));
     });
     container.replaceChildren(svg);
   }
 
   function renderFigure(container, figure = {}) {
     if (!container) return;
+    if (figure.preset === 'labSnapshot' && global.SphereLab) {
+      global.SphereLab.renderStatic(container, figure.modelId, { azimuth: figure.azimuth ?? 38, elevation: figure.elevation ?? 24 }, figure.showAux !== false);
+      return;
+    }
     if (figure.preset === 'spherePoly') return renderSpherePoly(container, figure);
     if (figure.preset === 'labModel' && global.SphereLab) {
       const model = global.SphereLab.buildModel(figure.modelId, figure.params?.h);
