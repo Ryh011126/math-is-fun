@@ -37,14 +37,14 @@
   var btn = wrap.querySelector('.mf-ip-btn');
   var idleImg = btn.querySelector('img.idle');
   var frames = [];
-  for (var fi = 1; fi <= 6; fi++) frames.push(base + 'walk/frame' + fi + '.png');
+  for (var fi = 1; fi <= 7; fi++) frames.push(base + 'walk/frame' + fi + '.png');
   for (var fj = 0; fj < frames.length; fj++) { var pre = new Image(); pre.src = frames[fj]; }
   var frameIdx = 0;
   setInterval(function () {
     if (wrap.matches(':hover') || wrap.classList.contains('open') || dragging) return;
     frameIdx = (frameIdx + 1) % frames.length;
     idleImg.src = frames[frameIdx];
-  }, 130);
+  }, 210);
   var KEY = 'mf_ip_widget_pos';
   function applyPos(left, top) {
     var w = wrap.offsetWidth || 74, h = wrap.offsetHeight || 100;
