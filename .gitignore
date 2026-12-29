@@ -1,3 +1,5 @@
 _ssh/
 gushihui/check.js
 cdp-profile-*
+_check_live.js
+_*.js
