@@ -21,27 +21,28 @@ footer { text-align: center; color: #B3ADA5; font-size: 13px; padding: 0 0 40px;
 .wordmark { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-weight:bold; font-size:40px; letter-spacing:1px; line-height:1.1; background:linear-gradient(90deg,#9C6634,#C98A4B 55%,#9C6634); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .wordmark small { display:block; font-family:"Microsoft YaHei","PingFang SC",sans-serif; font-style:normal; font-weight:normal; font-size:14px; letter-spacing:6px; color:#8C857D; margin-top:6px; -webkit-text-fill-color:#8C857D; }
 header .sub { margin-top:12px; }
-</style></head>
+</style><style>header.hero{display:flex;align-items:center;justify-content:center;gap:36px;text-align:left;padding:38px 30px 34px;}.hero-text{max-width:560px;}.hero-text h1{margin:0 0 10px;font-size:32px;letter-spacing:2px;}.hero-text p{margin:0;color:#8C857D;font-size:15px;}.hero-ip{height:230px;width:auto;display:block;filter:drop-shadow(0 10px 18px rgba(76,59,39,.22));animation:heroFloat 3.6s ease-in-out infinite;}@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.card .mini-ip{float:right;height:96px;width:auto;margin:-6px -4px 4px 12px;filter:drop-shadow(0 4px 6px rgba(76,59,39,.16));}@media (max-width:700px){header.hero{flex-direction:column-reverse;text-align:center;gap:14px;padding:26px 18px;}.hero-ip{height:170px;}.card .mini-ip{height:74px;}}</style></head>
 <body>
-<header>
+<header class="hero"><div class="hero-text">
   <div class="brand"><div class="logo">π</div><div class="wordmark">Math is Fun<small>高中数学 · 讲义与故事汇</small></div></div><p class="sub">讲义：按题型归纳方法，配已核对出处的高考真题与交互动画；故事汇：知识点的由来、数学家逸事与数学奇闻。</p>
-</header>
+</div><img class="hero-ip" src="assets/ip/mascot.png" alt="Math is Fun 吉祥物"></header>
 <main>
   <a class="card" href="jiangyi.html">
-    <h2>讲义</h2>
+    <img class="mini-ip" src="assets/ip/baoshu.png" alt=""><h2>讲义</h2>
     <p>导数题型方法归纳：12 类题型、56 道高考真题、9 个交互动画</p>
     <p>圆锥曲线题型方法归纳：12 类题型、27 道已核对出处的真题、9 个交互动画</p>
     <p>三角函数与解三角形题型方法归纳：九章核心题型、56 道真题</p>
-    <p>立体几何题型方法归纳：八类题型、18 道真题典例、参数化几何图</p>
+    <p>立体几何题型方法归纳：八类题型、23 道真题典例、参数化几何图</p>
     <p>解析与答案默认隐藏，点击按钮再展开，方便先练后看。</p>
     <span class="go">进入讲义</span>
   </a>
   <a class="card" href="gushihui/index.html">
-    <h2>故事汇</h2>
+    <img class="mini-ip" src="assets/ip/kafei.png" alt=""><h2>故事汇</h2>
     <p>知识的由来 52 篇 · 数学家逸事 24 篇 · 奇闻异事 37 篇，共 113 篇</p>
     <p>每篇几分钟，读完顺便理解课本。</p>
     <span class="go">进入故事汇</span>
   </a>
 </main>
 <footer>讲义中的真题均标注年份与卷名，仅供教学使用。</footer>
+<script src="assets/ip/widget.js" defer></script>
 </body></html>
