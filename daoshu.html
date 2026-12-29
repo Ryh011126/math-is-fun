@@ -183,7 +183,13 @@ input[type=range] { accent-color: #966038; }
   .mf-brand strong { font-size: 17px; }
   section { padding: 18px 16px; }
 }
-</style></head>
+</style>
+<style>
+main > section { display: none; }
+main > section.active { display: block; }
+aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-dark); font-weight: bold; }
+</style>
+</head>
 <body>
 <header class="site"><div class="mf-inner">
   <button class="mf-menu mf-actions-button" id="mf-menu" aria-label="题型目录" style="background:#fffdf9;border:1px solid #ded7ca;border-radius:6px;padding:7px 11px;color:#966038;font-size:15px;cursor:pointer;">☰</button>
@@ -2500,5 +2506,41 @@ input[type=range] { accent-color: #966038; }
 
 <script>
 (function(){var m=document.getElementById('mf-menu');if(m){m.onclick=function(){var a=document.getElementById('mf-aside');if(a)a.classList.toggle('open');};}})();
+</script>
+
+<script>
+(function () {
+  var sections = document.querySelectorAll('main > section');
+  if (!sections.length) return;
+  function activate(id) {
+    var found = null;
+    sections.forEach(function (s) { if (s.id === id) found = s; });
+    if (!found) found = sections[0];
+    sections.forEach(function (s) { s.classList.toggle('active', s === found); });
+    document.querySelectorAll('aside.chapters nav a').forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + found.id);
+    });
+    window.scrollTo(0, 0);
+  }
+  function go(hash) {
+    if (!hash) { activate(sections[0].id); return; }
+    var el = document.getElementById(hash);
+    if (!el) { activate(sections[0].id); return; }
+    var sec = el.closest('section');
+    activate(sec ? sec.id : sections[0].id);
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 40);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (!h) return;
+    e.preventDefault();
+    history.pushState(null, '', '#' + h);
+    go(h);
+  });
+  window.addEventListener('hashchange', function () { go(location.hash.slice(1)); });
+  go(location.hash.slice(1));
+})();
 </script>
 </body></html>
