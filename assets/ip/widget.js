@@ -15,9 +15,10 @@
     + '.mf-ip-widget .mf-ip-btn{width:74px;height:auto;padding:0;border:0;background:none;cursor:grab;filter:drop-shadow(0 6px 10px rgba(76,59,39,.22));transition:transform .15s;}'
     + '.mf-ip-widget .mf-ip-btn:hover{transform:translateY(-3px) rotate(-2deg);}'
     + '.mf-ip-widget .mf-ip-btn img{display:block;width:100%;height:auto;pointer-events:none;}'
+    + '.mf-ip-widget .mf-ip-btn img.hover{display:none;}'
+    + '.mf-ip-widget:hover .mf-ip-btn img.idle,.mf-ip-widget.open .mf-ip-btn img.idle{display:none;}'
+    + '.mf-ip-widget:hover .mf-ip-btn img.hover,.mf-ip-widget.open .mf-ip-btn img.hover{display:block;}'
     + '.mf-ip-widget.dragging .mf-ip-btn{cursor:grabbing;}'
-    + '.mf-ip-widget .mf-ip-tip{position:absolute;right:0;bottom:0;transform:translateY(110%);font-size:11px;color:#8c857d;white-space:nowrap;opacity:0;transition:opacity .2s;}'
-    + '.mf-ip-widget:hover .mf-ip-tip{opacity:0;}'
     + '@media (max-width:640px){.mf-ip-widget .mf-ip-btn{width:58px;}}';
   var style = document.createElement('style');
   style.textContent = css;
@@ -29,7 +30,7 @@
   wrap.innerHTML = '<div class="mf-ip-menu">'
     + '<a class="mf-ip-item" href="' + root + 'index.html" title="返回网站入口页">&#8962; 返回入口页</a>'
     + '</div>'
-    + '<button class="mf-ip-btn" type="button" aria-label="个人助手菜单（可拖动）" title="按住可拖动，鼠标放上去出现按钮"><img src="' + base + 'ip-line-full.png" alt="个人 IP"></button>';
+    + '<button class="mf-ip-btn" type="button" aria-label="快捷菜单"><img class="idle" src="' + base + 'beibao.png" alt="个人 IP"><img class="hover" src="' + base + 'zhaoshou.png" alt="个人 IP"></button>';
   document.body.appendChild(wrap);
 
   var btn = wrap.querySelector('.mf-ip-btn');
