@@ -119,7 +119,7 @@
   function renderChapter(chapter) {
     if (!chapter) return renderNotFound();
     setActiveNavigation('', chapter.id);
-    const questions = data.questions.filter(question => question.chapter === chapter.id);
+    const questions = data.questions.filter(question => question.chapter === chapter.id).sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));
     app.innerHTML = `
       <header class="chapter-header">
         <div class="eyebrow">TYPE ${String(chapter.number).padStart(2, '0')} · ${escapeHTML(chapter.english)}</div>
@@ -148,6 +148,7 @@
           <ol class="process-list">${chapter.flow.map(step => `<li><strong>${escapeHTML(step.title)}</strong><span>${escapeHTML(step.text)}</span></li>`).join('')}</ol>
         </section>
         <aside class="pitfall"><strong>易错提醒</strong><p>${escapeHTML(chapter.pitfall)}</p></aside>
+        ${chapter.lab3d ? sphereLabMarkup() : ''}
         ${chapter.lab ? sectionLabMarkup() : ''}
       </div>
       <section class="question-section">
@@ -165,7 +166,48 @@
       });
       activeCleanup = () => demo.stop();
     }
+    if (chapter.lab3d) {
+      const lab = window.SphereLab.mount(document.getElementById('sphere-lab'));
+      activeCleanup = () => lab.destroy();
+    }
     document.title = `${chapter.title}｜几何观象`;
+  }
+
+  function sphereLabMarkup() {
+    const models = window.SphereLab.models;
+    const groups = ['棱柱', '棱锥'].map(group => `<div class="sphere-model-group"><span>${group}</span><div class="sphere-model-tabs">${models.filter(model => model.group === group).map(model => `<button type="button" class="sphere-model-tab" data-sphere-model="${model.id}" aria-pressed="false">${model.short}</button>`).join('')}</div></div>`).join('');
+    return `<section class="sphere-lab" id="sphere-lab" aria-labelledby="sphere-lab-heading">
+      <div class="sphere-lab-header">
+        <div><div class="eyebrow">INTERACTIVE 3D · 旋转切接球实验室</div><h2 id="sphere-lab-heading">转一转，看清球心、半径与切点</h2><p>拖拽模型自由旋转，或使用方向键观察。切换棱柱、棱锥及内切球、外接球，比较球心位置与半径关系；五面全切等模型明确作为教材拓展，不冒充高考原题。</p></div>
+        <span class="lab-badge">三维实时渲染</span>
+      </div>
+      <div class="sphere-lab-layout">
+        <div class="sphere-stage-column">
+          <div class="sphere-model-picker" role="group" aria-label="选择切接球模型">${groups}</div>
+          <div class="sphere-stage-wrap">
+            <div id="sphere-stage" class="sphere-stage" tabindex="0" role="img" aria-label="可旋转的三维切接球模型"></div>
+            <div class="stage-hint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 10V5.2a1.2 1.2 0 0 1 2.4 0v3.6M9.9 8.8V7.9a1.2 1.2 0 0 1 2.4 0v1.3M12.3 9.2v-.4a1.2 1.2 0 0 1 2.4 0v3.4c0 2.5-1.8 4.2-4.3 4.2h-.9c-2.7 0-4.5-2-4.5-4.7V9.3a1.2 1.2 0 0 1 2.4 0"/></svg>按住拖动旋转 · 方向键微调 · 双击重置</div>
+          </div>
+        </div>
+        <aside class="sphere-readout">
+          <div class="sphere-readout-meta"><span class="relation-chip" id="sphere-relation"></span><span id="sphere-angle"></span></div>
+          <h3 id="sphere-readout-title">正三棱柱 · 外接球</h3>
+          <div class="sphere-formula" id="sphere-formula"></div>
+          <div class="sphere-values" id="sphere-values"></div>
+          <p class="sphere-note" id="sphere-note"></p>
+          <div class="sphere-range-wrap" id="sphere-range-wrap">
+            <label for="sphere-range" id="sphere-range-label">棱柱高 h = 2.40（底边 a = 2）</label>
+            <input id="sphere-range" type="range" min="1.2" max="4.6" step="0.05" value="2.4">
+          </div>
+          <div class="sphere-actions">
+            <button type="button" class="sphere-action primary" id="sphere-auto" aria-pressed="true">暂停旋转</button>
+            <button type="button" class="sphere-action" id="sphere-reset">重置视角</button>
+            <button type="button" class="sphere-action" id="sphere-aux" aria-pressed="true">辅助线：开</button>
+          </div>
+          <div class="sphere-check"><span></span>几何约束实时校验：共球顶点等距 / 相切各面到球心等距</div>
+        </aside>
+      </div>
+    </section>`;
   }
 
   function sectionLabMarkup() {

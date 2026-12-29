@@ -363,7 +363,7 @@ window.SITE_DATA.questions = [
   }
 
   ,{
-    id: '2023-new1-14', year: 2023, paper: '新课标Ⅰ卷', number: '14', chapter: 'area', subtype: '正四棱台的体积',
+    id: '2023-new1-14', year: 2023, paper: '新课标Ⅰ卷', number: '14', chapter: 'measure', subtype: '正四棱台的体积',
     statement: ['在正四棱台 \\(ABCD-A_1B_1C_1D_1\\) 中，\\(AB=2\\)，\\(A_1B_1=1\\)，\\(AA_1=\\sqrt{2}\\)，则该棱台的体积为________。'],
     solution: [
       '下底面是边长为 \\(2\\) 的正方形、上底面是边长为 \\(1\\) 的正方形。上、下底面中心的水平偏移等于侧棱在底面上的投影长度 \\(\\frac{\\sqrt{2}}{2}\\)，',
@@ -371,20 +371,20 @@ window.SITE_DATA.questions = [
       '由棱台体积公式 \\(V=\\frac{h}{3}\\left(S_1+S_2+\\sqrt{S_1S_2}\\right)=\\frac{1}{3}\\cdot\\frac{\\sqrt{6}}{2}\\times(4+1+2)=\\frac{7\\sqrt{6}}{6}\\)。'
     ],
     answer: '\\(\\dfrac{7\\sqrt{6}}{6}\\)。',
-    source: { title: '学科网 · 2023年新课标Ⅰ卷第14题', url: 'https://m.renrendoc.com/paper/323153274.html' }
+    source: { title: '人人文库 · 2023年新课标Ⅰ卷第14题', url: 'https://m.renrendoc.com/paper/323153274.html' }
   },
   {
-    id: '2023-new2-14', year: 2023, paper: '新课标Ⅱ卷', number: '14', chapter: 'area', subtype: '四棱锥截成棱台的体积',
+    id: '2023-new2-14', year: 2023, paper: '新课标Ⅱ卷', number: '14', chapter: 'measure', subtype: '四棱锥截成棱台的体积',
     statement: ['底面边长为 \\(4\\) 的正四棱锥被平行于其底面的平面所截，截去一个底面边长为 \\(2\\)、高为 \\(3\\) 的正四棱锥，所得棱台的体积为________。'],
     solution: [
       '截去的小棱锥底面边长为 \\(2\\)，是原棱锥底面边长的一半，所以原棱锥的高为 \\(2\\times 3=6\\)，棱台的高为 \\(6-3=3\\)。',
       '由棱台体积公式，\\(V=\\frac{h}{3}\\left(S_1+S_2+\\sqrt{S_1S_2}\\right)=\\frac{3}{3}\\times(16+4+\\sqrt{16\\times 4})=16+4+8=28\\)。'
     ],
     answer: '\\(28\\)。',
-    source: { title: '学科网 · 2023年新课标Ⅱ卷第14题', url: 'https://m.renrendoc.com/paper/330307658.html' }
+    source: { title: '人人文库 · 2023年新课标Ⅱ卷第14题', url: 'https://m.renrendoc.com/paper/330307658.html' }
   },
   {
-    id: '2022-new2-11', year: 2022, paper: '新高考Ⅱ卷', number: '11（多选）', chapter: 'area', subtype: '三棱锥的体积关系',
+    id: '2022-new2-11', year: 2022, paper: '新高考Ⅱ卷', number: '11（多选）', chapter: 'measure', subtype: '三棱锥的体积关系',
     statement: [
       '如图，四边形 \\(ABCD\\) 为正方形，\\(ED\\perp\\) 平面 \\(ABCD\\)，\\(FB\\parallel ED\\)，\\(AB=ED=2FB\\)，记三棱锥 \\(E-ACD\\)，\\(F-ABC\\)，\\(F-ABD\\) 的体积分别为 \\(V_1\\)，\\(V_2\\)，\\(V_3\\)，则（　　）',
       'A．\\(V_3=2V_2\\)　　B．\\(V_3=V_1\\)　　C．\\(V_1=V_2+V_3\\)　　D．\\(2V_1=3V_2\\)'

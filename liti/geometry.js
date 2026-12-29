@@ -326,8 +326,56 @@
     container.replaceChildren(svg);
   }
 
+  function renderSpherePoly(container, figure) {
+    const svg = createBaseSvg(figure.title || '多面体与球');
+    const model = getModel(figure);
+    const basis = projectionBasis(figure.view);
+    const sphere = figure.sphere;
+    const extrema = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(axis => add(sphere.center, scale(axis, sphere.R)));
+    const map = fitProjection(Object.values(model.points).concat(extrema), basis, 480, 330, 38);
+    function drawSphere() {
+      const c = map(sphere.center);
+      const edge = map(add(sphere.center, [sphere.R, 0, 0]));
+      const radius = Math.hypot(edge[0] - c[0], edge[1] - c[1]);
+      svg.appendChild(svgNode('circle', { cx: c[0], cy: c[1], r: radius, fill: '#eee5d8', 'fill-opacity': .28, stroke: '#a57b59', 'stroke-width': 1.4 }));
+      const planes = [[[1, 0, 0], [0, 1, 0]], [[1, 0, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1]]];
+      planes.forEach(([u, v], planeIndex) => {
+        const points = [];
+        for (let i = 0; i < 48; i++) {
+          const angle = i * Math.PI * 2 / 48;
+          const world = add(sphere.center, add(scale(u, sphere.R * Math.cos(angle)), scale(v, sphere.R * Math.sin(angle))));
+          points.push(map(world).join(','));
+        }
+        svg.appendChild(svgNode('polygon', { points: points.join(' '), fill: 'none', stroke: '#b18a69', 'stroke-width': planeIndex === 0 ? .9 : .75, 'stroke-opacity': .32, 'stroke-dasharray': planeIndex === 0 ? '4 4' : 'none' }));
+      });
+    }
+    if (sphere.type !== 'in') drawSphere();
+    appendPolyhedron(svg, { ...figure, map, faces: model.faces || [] });
+    if (sphere.type === 'in') drawSphere();
+    (figure.radii || []).forEach(([a, b]) => {
+      const p1 = map(model.points[a]), p2 = map(model.points[b]);
+      svg.appendChild(svgNode('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], class: 'geometry-aux' }));
+    });
+    if (!model.points.O) {
+      const center = map(sphere.center);
+      svg.appendChild(svgNode('circle', { cx: center[0], cy: center[1], r: 2.7, class: 'geometry-point' }));
+      svg.appendChild(svgNode('text', { x: center[0] + 10, y: center[1] - 7, class: 'geometry-label' }, figure.centerLabel || 'O'));
+    }
+    (figure.tangents || []).forEach(point => {
+      const p = map(point);
+      svg.appendChild(svgNode('circle', { cx: p[0], cy: p[1], r: 3, class: 'geometry-point' }));
+    });
+    container.replaceChildren(svg);
+  }
+
   function renderFigure(container, figure = {}) {
     if (!container) return;
+    if (figure.preset === 'spherePoly') return renderSpherePoly(container, figure);
+    if (figure.preset === 'labModel' && global.SphereLab) {
+      const model = global.SphereLab.buildModel(figure.modelId, figure.params?.h);
+      container.innerHTML = global.SphereLab.buildSvg(model, { azimuth: (figure.azimuth ?? 34) * Math.PI / 180, elevation: (figure.elevation ?? 22) * Math.PI / 180 }, figure.showAux !== false);
+      return;
+    }
     if (figure.preset === 'sphereBox') return renderSphereBox(container, figure);
     if (figure.preset === 'sphereSection') return renderSphereSection(container, figure);
     if (figure.preset === 'sphereTrihedron') return renderSphereTrihedron(container, figure);
