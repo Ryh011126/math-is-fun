@@ -20,6 +20,8 @@
     + '.mf-ip-widget:hover .mf-ip-btn img.hover,.mf-ip-widget.open .mf-ip-btn img.hover{display:block;transform-origin:50% 100%;animation:mfSway .9s ease-in-out infinite;}'
     + '@keyframes mfSway{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}'
     + '.mf-ip-widget.dragging .mf-ip-btn{cursor:grabbing;}'
+    + '.mf-ip-restore{position:fixed;right:18px;bottom:18px;z-index:900;display:none;align-items:center;gap:6px;padding:7px 14px;background:#fffdf9;border:1px solid #ded7ca;border-radius:18px;color:#704325;font-size:13px;box-shadow:0 4px 14px rgba(76,59,39,.16);cursor:pointer;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}'
+    + '.mf-ip-restore:hover{background:#f1e5d6;}'
     + '@media (max-width:640px){.mf-ip-widget .mf-ip-btn{width:58px;}}';
   var style = document.createElement('style');
   style.textContent = css;
@@ -30,9 +32,25 @@
   wrap.id = 'mf-ip-widget';
   wrap.innerHTML = '<div class="mf-ip-menu">'
     + '<a class="mf-ip-item" href="' + root + 'index.html" title="返回网站入口页">&#8962; 返回入口页</a>'
+    + '<button class="mf-ip-item" type="button" id="mf-ip-hide">去去去</button>'
     + '</div>'
     + '<button class="mf-ip-btn" type="button" aria-label="快捷菜单"><img class="idle" src="' + base + 'walk/frame1.png" alt="个人 IP"><img class="hover" src="' + base + 'zhaoshou.png" alt="个人 IP"></button>';
   document.body.appendChild(wrap);
+  var restore = document.createElement('button');
+  restore.type = 'button';
+  restore.className = 'mf-ip-restore';
+  restore.textContent = '叫回来';
+  document.body.appendChild(restore);
+  var HKEY = 'mf_ip_hidden';
+  function setHidden(h) {
+    wrap.style.display = h ? 'none' : '';
+    restore.style.display = h ? 'inline-flex' : 'none';
+    try { if (h) localStorage.setItem(HKEY, '1'); else localStorage.removeItem(HKEY); } catch (e) {}
+  }
+  var hideBtn = wrap.querySelector('#mf-ip-hide');
+  if (hideBtn) hideBtn.addEventListener('click', function (ev) { ev.stopPropagation(); wrap.classList.remove('open'); setHidden(true); });
+  restore.addEventListener('click', function () { setHidden(false); });
+  try { if (localStorage.getItem(HKEY) === '1') setHidden(true); } catch (e) {}
 
   var btn = wrap.querySelector('.mf-ip-btn');
   var idleImg = btn.querySelector('img.idle');
