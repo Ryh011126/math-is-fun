@@ -198,14 +198,14 @@ main > section { display: none; }
 main > section.active { display: block; }
 aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-dark); font-weight: bold; }
 </style>
-<style>.mf-brand{flex-direction:row !important;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}.mf-brand .mf-ip{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(76,59,39,.18));}.mf-brand .mf-txt{display:flex;flex-direction:column;line-height:1.25;}.mf-brand:hover strong{color:#966038;}@media (max-width:700px){.mf-brand .mf-ip{height:40px;}.mf-brand .mf-txt small{display:none;}}</style></head>
+<style>.mf-brand{flex-direction:row !important;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}.mf-brand .mf-ip{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(76,59,39,.18));}.mf-brand .mf-txt{display:flex;flex-direction:column;line-height:1.25;}.mf-brand:hover strong{color:#966038;}@media (max-width:700px){.mf-brand .mf-ip{height:40px;}.mf-brand .mf-txt small{display:none;}}</style><style>.cd-btn{background:#fffdf9;color:#704325;border:1px solid #ded7ca;border-radius:16px;padding:5px 14px;font-size:13px;cursor:pointer;}.cd-btn.on{background:#966038;color:#fff;border-color:#966038;}</style></head>
 <body>
 <header class="site"><div class="mf-inner">
   <button class="mf-menu mf-actions-button" id="mf-menu" aria-label="题型目录" style="background:#fffdf9;border:1px solid #ded7ca;border-radius:6px;padding:7px 11px;color:#966038;font-size:15px;cursor:pointer;">☰</button>
   <a class="mf-brand" href="index.html" title="返回入口页"><img class="mf-ip" src="assets/ip/ip-color-256.webp" alt="Math is Fun 个人 IP"><span class="mf-txt"><strong>Math is Fun</strong><small>高考圆锥曲线题型方法归纳</small></span></a>
   <div class="mf-actions"><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button><a class="primary" href="jiangyi.html">← 讲义选择</a></div>
 </div></header>
-<aside class="chapters" id="mf-aside"><div class="cap"><span>讲义目录</span><small>SYLLABUS</small></div><nav><a href="#s0">使用说明</a><a href="#ch0">第一章 定义、方程与几何性质</a><a href="#ch1">第二章 设点、设线与联立（基本功）</a><a href="#ch2">第三章 轨迹方程</a><a href="#ch3">第四章 弦长与焦点弦</a><a href="#ch4">第五章 中点弦与点差法</a><a href="#ch5">第六章 最值与面积问题</a><a href="#ch6">第七章 定点、定值与定直线</a><a href="#ch7">第八章 共线与向量问题</a><a href="#ch8">第九章 角度问题</a><a href="#ch9">第十章 双曲线的渐近线与离心率</a><a href="#ch10">第十一章 非对称韦达问题</a><a href="#ch11">第十二章 存在性问题</a></nav></aside>
+<aside class="chapters" id="mf-aside"><div class="cap"><span>讲义目录</span><small>SYLLABUS</small></div><nav><a href="#s0">使用说明</a><a href="#ch0">第一章 定义、方程与几何性质</a><a href="#ch1">第二章 设点、设线与联立（基本功）</a><a href="#ch2">第三章 轨迹方程</a><a href="#ch3">第四章 弦长与焦点弦</a><a href="#ch4">第五章 中点弦与点差法</a><a href="#ch5">第六章 最值与面积问题</a><a href="#ch6">第七章 定点、定值与定直线</a><a href="#ch7">第八章 共线与向量问题</a><a href="#ch8">第九章 角度问题</a><a href="#ch9">第十章 双曲线的渐近线与离心率</a><a href="#ch10">第十一章 非对称韦达问题</a><a href="#ch11">第十二章 存在性问题</a><a href="#ch12">第十三章 圆锥曲线的光学性质</a></nav></aside>
 <main>
 <section id="s0"><h1 id="使用说明">使用说明</h1>
 <div class="note"><p>本讲义中的每一道例题都是高考原题（2009 年至 2025 年），题干与答案均与公开的试卷原文及标准答案核对过，来源标注到“年份 · 卷名 · 题号”。真题编号 T001 至 T021 与《圆锥曲线高考真题题库》一致，选题时按编号到题库中取题即可。</p>
@@ -1204,6 +1204,37 @@ aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-da
 </div>
 <div class="note"><p>注：标准答案中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|AB|</annotation></semantics></math> 的范围按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>4</mn><msqrt><mn>6</mn></msqrt></mrow><mn>3</mn></mfrac></mstyle><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">dfrac{4sqrt{6}}{3}le|AB|le 2sqrt{3}</annotation></semantics></math> 给出；化简 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mi>B</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|AB|^2</annotation></semantics></math> 时关键是用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mn>2</mn></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>8</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m^2=dfrac{8}{3}(1+k^2)</annotation></semantics></math> 消去 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>，只剩 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>k</mi><mn>2</mn></msup><annotation encoding="application/x-tex">k^2</annotation></semantics></math> 的分式，再用基本不等式。</p>
 </div></div></section>
+<section id="ch12"><h1><span class="num">第十三章</span>　圆锥曲线的光学性质</h1>
+<div class="sim">
+<h4>动画 10：三种圆锥曲线的反射光线</h4>
+<canvas id="c10" width="660" height="360"></canvas>
+<div class="ctl">
+<button type="button" class="cd-btn on" data-cd="ellipse">椭圆</button>
+<button type="button" class="cd-btn" data-cd="parabola">抛物线</button>
+<button type="button" class="cd-btn" data-cd="hyperbola">双曲线</button>
+<label>点 <span class="m">P</span> 的位置：</label><input type="range" id="t10" min="0" max="1" step="0.005" value="0.28">
+<span><span class="sw" style="background:#2B2724"></span>入射光</span><span><span class="sw" style="background:#526e63"></span>反射光</span><span><span class="sw" style="background:#8C857D"></span>法线、切线（虚线）</span>
+</div>
+<div class="out" id="o10"></div>
+<p class="legend">切换曲线并拖动滑块，观察点 P 处的法线（虚线）：入射光与反射光总在法线两侧，且与法线的夹角相等——这就是反射定律；三种圆锥曲线的区别只在于反射光「走向哪里」。</p>
+</div>
+<div class="tag m">方法讲解</div>
+<div class="panel method">
+<p><strong>光学性质：圆锥曲线都是「完美的反光镜」</strong></p>
+<p>① 椭圆：从焦点 <span class="m">F_{1}</span> 发出的光线，经椭圆反射后必经过另一个焦点 <span class="m">F_{2}</span>。</p>
+<p>② 抛物线：从焦点 <span class="m">F</span> 发出的光线，经抛物线反射后平行于对称轴射出；反过来，平行于对称轴射入的光线都汇聚到焦点。</p>
+<p>③ 双曲线：从焦点 <span class="m">F_{1}</span> 射向双曲线的光线，反射光线的反向延长线经过另一个焦点 <span class="m">F_{2}</span>，反射光看起来像是从 <span class="m">F_{2}</span> 发出的。</p>
+<p>共同的本质：反射定律要求入射光、反射光关于<b>法线</b>对称。三种曲线在点 <span class="m">P</span> 处的法线或切线恰好有简洁的几何描述——椭圆中法线平分 <span class="m">\angle F_{1}PF_{2}</span>；双曲线中切线平分 <span class="m">\angle F_{1}PF_{2}</span>（所以法线是它的外角平分线）；抛物线中切线平分「焦半径 <span class="m">FP</span> 方向」与「对称轴方向」所成的角。</p>
+<p>为什么成立（以椭圆为例）：设 <span class="m">P(x_{0},y_{0})</span> 在椭圆 <span class="m">\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1</span> 上，切线 <span class="m">\dfrac{x_{0}x}{a^{2}}+\dfrac{y_{0}y}{b^{2}}=1</span> 的法向量为 <span class="m">n=\left(\dfrac{x_{0}}{a^{2}},\dfrac{y_{0}}{b^{2}}\right)</span>。由焦半径 <span class="m">|PF_{1}|=a+ex_{0}</span>，<span class="m">|PF_{2}|=a-ex_{0}</span>，直接验证单位向量之和 <span class="m">\dfrac{\overrightarrow{PF_{1}}}{|PF_{1}|}+\dfrac{\overrightarrow{PF_{2}}}{|PF_{2}|}</span> 与 <span class="m">n</span> 平行，所以法线平分 <span class="m">\angle F_{1}PF_{2}</span>，入射角等于反射角，反射光沿直线 <span class="m">PF_{2}</span> 到达另一个焦点。抛物线、双曲线同理（抛物线用 <span class="m">|PF|=x_{0}+\dfrac{p}{2}</span>）。</p>
+</div>
+<div class="tag f">解题流程</div>
+<div class="flow"><p>认出曲线与焦点 → 画出入射光、反射光 → 找法线（椭圆：<span class="m">\angle F_{1}PF_{2}</span> 的平分线；双曲线：切线的垂线；抛物线：切线平分焦半径与轴方向）→ 由入射角等于反射角得共线或平行 → 转化为距离的和、差或角度计算</p></div>
+<div class="tag c">同类对比</div>
+<div class="card"><p class="first"><strong>三种曲线光学性质对照</strong></p><p>椭圆：从 <span class="m">F_{1}</span> 出发的光一定过 <span class="m">F_{2}</span>，路径长恒为 <span class="m">2a</span>（所以「从一个焦点到另一个焦点，所有反射路径一样长」）。生活原型：耳语廊、椭圆形的音乐厅、体外碎石。</p><p>抛物线：焦点出发 ⇄ 平行于轴。生活原型：手电筒、探照灯、汽车前灯的反光碗（焦点放光源）；卫星接收天线、太阳灶、雷达（平行光汇聚到焦点）。</p><p>双曲线：反射光的反向延长线过另一焦点，像从另一焦点发出。生活原型：卡塞格林望远镜用的双曲面副镜、双曲线导航系统。</p></div>
+<div class="card"><p class="first"><strong>在题目里怎么用</strong></p><p>读到「从焦点发出的光线经曲线反射」「反射光线经过另一焦点」「光线平行于轴线射出」等字眼，立刻写出：三点共线（或平行），并且入射角等于反射角，即光路关于法线对称。</p><p>椭圆：切线是 <span class="m">\angle F_{1}PF_{2}</span> 的外角平分线（法线是内角平分线），结合「到两焦点距离之和为 <span class="m">2a</span>」和角平分线定理，可以处理光路长度、角度相等、求最值等问题。</p><p>双曲线：切线是 <span class="m">\angle F_{1}PF_{2}</span> 的内角平分线，结合「到两焦点距离之差的绝对值为 <span class="m">2a</span>」使用。</p></div>
+<div class="card"><p class="first"><strong>与已学知识的联系</strong></p><p>光学性质与第六章「角度问题」中的角平分线翻译是同一件事：角相等可以翻译为斜率互为相反数或到两边距离相等。动画 10 中入射角与反射角的数值始终相等，可以拖动滑块动手验证。</p></div>
+<div class="note"><p>说明：本专题用来建立光学性质的直观理解与结论，题库中暂未收录已核对出处的光学性质真题，因此本章暂不配例题；后续核对到相关真题会在这里补充。</p></div>
+</section>
 </main>
 <script>
 (function () {
@@ -1558,4 +1589,126 @@ aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-da
 </script>
 <script src="assets/ip/widget.js" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:""}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+
+<script>
+(function () {
+  var cv = document.getElementById('c10'); if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  var sl = document.getElementById('t10'), out = document.getElementById('o10');
+  var btns = document.querySelectorAll('.cd-btn');
+  var mode = 'ellipse';
+  var VIEW = { ellipse: [-6.6, 6.6, -3.9, 3.9], parabola: [-2.6, 6.4, -3.5, 3.5], hyperbola: [-6.6, 6.6, -5.3, 5.3] };
+  var C = { curve: '#9C6634', inc: '#2B2724', ref: '#526e63', dash: '#8C857D', grid: '#EFE6D8', axis: '#B3ADA5', bg: '#FDFAF5', hl: '#704325' };
+  var v = VIEW.ellipse;
+  function X(x) { return (x - v[0]) / (v[1] - v[0]) * W; }
+  function Y(y) { return H - (y - v[2]) / (v[3] - v[2]) * H; }
+  function seg(ax, ay, bx, by, color, w, dash) {
+    ctx.save(); ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = w || 1.5;
+    ctx.beginPath(); ctx.moveTo(X(ax), Y(ay)); ctx.lineTo(X(bx), Y(by)); ctx.stroke(); ctx.restore();
+  }
+  function dot(x, y, color, r) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(X(x), Y(y), r || 5, 0, Math.PI * 2); ctx.fill(); }
+  function label(t, x, y, color, dx, dy) { ctx.fillStyle = color || '#2B2724'; ctx.font = '13px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(t, X(x) + (dx || 6), Y(y) + (dy || -6)); }
+  function arrow(ax, ay, bx, by, color) {
+    var ang = Math.atan2(Y(by) - Y(ay), X(bx) - X(ax)); var mx = (X(ax) + X(bx)) / 2, my = (Y(ay) + Y(by)) / 2; var s = 7;
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(mx + s * Math.cos(ang), my + s * Math.sin(ang));
+    ctx.lineTo(mx - s * Math.cos(ang - 0.42), my - s * Math.sin(ang - 0.42)); ctx.lineTo(mx - s * Math.cos(ang + 0.42), my - s * Math.sin(ang + 0.42)); ctx.closePath(); ctx.fill();
+  }
+  function plot(fn, xa, xb, color, w) {
+    ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath(); var started = false;
+    for (var px = 0; px <= W; px++) {
+      var x = v[0] + px / W * (v[1] - v[0]); var y = fn(x);
+      if (!isFinite(y)) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, Y(y)); started = true; } else ctx.lineTo(px, Y(y));
+    }
+    ctx.stroke();
+  }
+  function grid() {
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    for (var gx = Math.ceil(v[0]); gx <= v[1]; gx++) { ctx.beginPath(); ctx.moveTo(X(gx), 0); ctx.lineTo(X(gx), H); ctx.stroke(); }
+    for (var gy = Math.ceil(v[2]); gy <= v[3]; gy++) { ctx.beginPath(); ctx.moveTo(0, Y(gy)); ctx.lineTo(W, Y(gy)); ctx.stroke(); }
+    ctx.strokeStyle = C.axis; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.stroke();
+  }
+  function unit(ax, ay, bx, by) { var dx = bx - ax, dy = by - ay, l = Math.sqrt(dx * dx + dy * dy) || 1; return [dx / l, dy / l]; }
+  function ang(a, n) { var d = Math.abs(a[0] * n[0] + a[1] * n[1]); d = Math.min(1, d); return Math.acos(d) * 180 / Math.PI; }
+  function norm(x, y) { var l = Math.sqrt(x * x + y * y) || 1; return [x / l, y / l]; }
+  function arcAt(px, py, u1, u2, color) {
+    var a1 = Math.atan2(-u1[1], u1[0]), a2 = Math.atan2(-u2[1], u2[0]);
+    var diff = a2 - a1; while (diff > Math.PI) diff -= 2 * Math.PI; while (diff < -Math.PI) diff += 2 * Math.PI;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(X(px), Y(py), 34, a1, a1 + diff, diff < 0); ctx.stroke(); ctx.restore();
+  }
+  function draw() {
+    v = VIEW[mode];
+    grid();
+    var t = parseFloat(sl.value), P, F1, F2, F, n, din, dout, msg;
+    if (mode === 'ellipse') {
+      // x^2/25 + y^2/9 = 1, F1(-4,0), F2(4,0)
+      var a = 5, b = 3, c = 4;
+      plot(function (x) { return b * Math.sqrt(Math.max(0, 1 - x * x / (a * a))); }, -a, a, C.curve, 2.2);
+      plot(function (x) { return -b * Math.sqrt(Math.max(0, 1 - x * x / (a * a))); }, -a, a, C.curve, 2.2);
+      var th = 0.25 + t * (Math.PI * 2 - 0.5); P = [a * Math.cos(th), b * Math.sin(th)];
+      F1 = [-c, 0]; F2 = [c, 0];
+      n = norm(P[0] / (a * a), P[1] / (b * b));
+      var tg = [-n[1], n[0]];
+      din = unit(F1[0], F1[1], P[0], P[1]); dout = unit(P[0], P[1], F2[0], F2[1]);
+      seg(F1[0], F1[1], P[0], P[1], C.inc, 2); arrow(F1[0], F1[1], P[0], P[1], C.inc);
+      seg(P[0], P[1], F2[0] + dout[0] * 0.9, F2[1] + dout[1] * 0.9, C.ref, 2); arrow(P[0], P[1], F2[0] + dout[0] * 0.9, F2[1] + dout[1] * 0.9, C.ref);
+      seg(P[0] - n[0] * 1.7, P[1] - n[1] * 1.7, P[0] + n[0] * 1.7, P[1] + n[1] * 1.7, C.dash, 1.3, [5, 4]);
+      seg(P[0] - tg[0] * 1.9, P[1] - tg[1] * 1.9, P[0] + tg[0] * 1.9, P[1] + tg[1] * 1.9, C.hl, 1.3, [5, 4]);
+      dot(F1[0], F1[1], C.inc, 5); dot(F2[0], F2[1], C.ref, 5); dot(P[0], P[1], C.curve, 6);
+      label('F₁', F1[0], F1[1], C.inc, -22, 18); label('F₂', F2[0], F2[1], C.ref, 8, 18); label('P', P[0], P[1], C.curve, 8, -8);
+      arcAt(P[0], P[1], din, n, C.inc); arcAt(P[0], P[1], dout, n, C.ref);
+      msg = '椭圆：入射角 ' + ang(din, n).toFixed(1) + '° = 反射角 ' + ang(dout, n).toFixed(1) + '°，反射光经过 F₂；|PF₁|+|PF₂| = ' + (Math.hypot(P[0] - F1[0], P[1] - F1[1]) + Math.hypot(P[0] - F2[0], P[1] - F2[1])).toFixed(2) + ' = 2a（定值）';
+    } else if (mode === 'parabola') {
+      // y^2 = 4x, F(1,0)
+      plot(function (x) { return 2 * Math.sqrt(Math.max(0, x)); }, 0, 6.2, C.curve, 2.2);
+      plot(function (x) { return -2 * Math.sqrt(Math.max(0, x)); }, 0, 6.2, C.curve, 2.2);
+      seg(-1, -3.4, -1, 3.4, '#D8D2C9', 1, [4, 4]);
+      var y0 = -2.5 + 5 * t; P = [y0 * y0 / 4, y0]; F = [1, 0];
+      n = norm(-2, y0);
+      var tgp = [y0, 2];
+      din = unit(F[0], F[1], P[0], P[1]); dout = [1, 0];
+      seg(F[0], F[1], P[0], P[1], C.inc, 2); arrow(F[0], F[1], P[0], P[1], C.inc);
+      seg(P[0], P[1], P[0] + 2.6, P[1], C.ref, 2); arrow(P[0], P[1], P[0] + 2.6, P[1], C.ref);
+      seg(P[0] - n[0] * 1.6, P[1] - n[1] * 1.6, P[0] + n[0] * 1.6, P[1] + n[1] * 1.6, C.dash, 1.3, [5, 4]);
+      seg(P[0] - tgp[0] * 0.28, P[1] - tgp[1] * 0.28, P[0] + tgp[0] * 0.28, P[1] + tgp[1] * 0.28, C.hl, 1.3, [5, 4]);
+      dot(F[0], F[1], C.inc, 5); dot(P[0], P[1], C.curve, 6);
+      label('F', F[0], F[1], C.inc, -4, 18); label('P', P[0], P[1], C.curve, 8, -8); label('准线', -1, 3.3, C.dash, -30, 4);
+      arcAt(P[0], P[1], din, n, C.inc); arcAt(P[0], P[1], dout, n, C.ref);
+      msg = '抛物线：入射角 ' + ang(din, n).toFixed(1) + '° = 反射角 ' + ang(dout, n).toFixed(1) + '°，反射光线平行于 x 轴射出；|PF| = ' + Math.hypot(P[0] - 1, P[1]).toFixed(2) + ' = x₀ + p/2';
+    } else {
+      // x^2/9 - y^2/16 = 1, F1(-5,0), F2(5,0)
+      plot(function (x) { return 4 * Math.sqrt(Math.max(0, x * x / 9 - 1)); }, 3, 6.6, C.curve, 2.2);
+      plot(function (x) { return -4 * Math.sqrt(Math.max(0, x * x / 9 - 1)); }, 3, 6.6, C.curve, 2.2);
+      plot(function (x) { return 4 * Math.sqrt(Math.max(0, x * x / 9 - 1)); }, -6.6, -3, '#D8D2C9', 1.6);
+      plot(function (x) { return -4 * Math.sqrt(Math.max(0, x * x / 9 - 1)); }, -6.6, -3, '#D8D2C9', 1.6);
+      var u = 0.34 + t * 0.62; P = [3 * Math.cosh(u), 4 * Math.sinh(u)];
+      F1 = [-5, 0]; F2 = [5, 0];
+      n = norm(4 * Math.cosh(u), -3 * Math.sinh(u));
+      var tgh = [3 * Math.sinh(u), 4 * Math.cosh(u)];
+      din = unit(F1[0], F1[1], P[0], P[1]); dout = unit(F2[0], F2[1], P[0], P[1]);
+      seg(F1[0], F1[1], P[0], P[1], C.inc, 2); arrow(F1[0], F1[1], P[0], P[1], C.inc);
+      seg(P[0], P[1], P[0] + dout[0] * 1.9, P[1] + dout[1] * 1.9, C.ref, 2); arrow(P[0], P[1], P[0] + dout[0] * 1.9, P[1] + dout[1] * 1.9, C.ref);
+      seg(P[0], P[1], F2[0], F2[1], C.ref, 1.2, [4, 4]);
+      seg(P[0] - n[0] * 1.5, P[1] - n[1] * 1.5, P[0] + n[0] * 1.5, P[1] + n[1] * 1.5, C.dash, 1.3, [5, 4]);
+      seg(P[0] - tgh[0] * 0.45, P[1] - tgh[1] * 0.45, P[0] + tgh[0] * 0.45, P[1] + tgh[1] * 0.45, C.hl, 1.3, [5, 4]);
+      dot(F1[0], F1[1], C.inc, 5); dot(F2[0], F2[1], C.ref, 5); dot(P[0], P[1], C.curve, 6);
+      label('F₁', F1[0], F1[1], C.inc, -22, 18); label('F₂', F2[0], F2[1], C.ref, 8, 18); label('P', P[0], P[1], C.curve, 8, -8);
+      arcAt(P[0], P[1], din, n, C.inc); arcAt(P[0], P[1], dout, n, C.ref);
+      msg = '双曲线：入射角 ' + ang(din, n).toFixed(1) + '° = 反射角 ' + ang(dout, n).toFixed(1) + '°，反射光线的反向延长线（虚线）经过 F₂；|PF₁|−|PF₂| = ' + (Math.hypot(P[0] - F1[0], P[1] - F1[1]) - Math.hypot(P[0] - F2[0], P[1] - F2[1])).toFixed(2) + ' = 2a';
+    }
+    if (out) out.textContent = msg;
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].onclick = function () {
+      for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('on', btns[j] === this);
+      mode = this.getAttribute('data-cd'); draw();
+    };
+  }
+  sl.oninput = draw;
+  draw();
+})();
+</script>
 </body></html>
