@@ -39,11 +39,33 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
 
+  let mathQueue = Promise.resolve();
+
+  function mathReady() {
+    if (window.MathJax?.startup?.promise) return window.MathJax.startup.promise;
+    return new Promise(resolve => {
+      let tries = 0;
+      const timer = setInterval(() => {
+        if (window.MathJax?.startup?.promise) {
+          clearInterval(timer);
+          resolve(window.MathJax.startup.promise);
+        } else if (++tries >= 100) {
+          clearInterval(timer);
+          resolve(null);
+        }
+      }, 80);
+    });
+  }
+
   function typeset(element = app) {
-    if (window.MathJax?.typesetPromise) {
-      window.MathJax.typesetClear?.([element]);
-      window.MathJax.typesetPromise([element]).catch(() => {});
-    }
+    mathQueue = mathQueue
+      .then(() => mathReady())
+      .then(async () => {
+        if (!window.MathJax?.typesetPromise) return;
+        window.MathJax.typesetClear?.([element]);
+        await window.MathJax.typesetPromise([element]);
+      })
+      .catch(() => {});
   }
 
   function renderChapterNav() {

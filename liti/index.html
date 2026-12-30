@@ -8,7 +8,15 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     window.MathJax = {
-      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        macros: {
+          vec: ['\\overset{\\rightarrow}{#1}', 1],
+          overrightarrow: ['\\overset{\\longrightarrow}{#1}', 1]
+        }
+      },
+      startup: { typeset: false },
       options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
       chtml: { scale: 0.96 }
     };
