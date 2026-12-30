@@ -26,7 +26,7 @@ header .sub { margin-top:12px; }
 <body>
 <a class="back-home" href="index.html">← 返回入口页</a>
 <header>
-  <a class="brand" href="index.html" title="返回入口页" style="text-decoration:none;color:inherit;"><div class="logo">π</div><div class="wordmark">Math is Fun<small>讲义</small></div></a><img class="page-ip" src="assets/ip/baoshu.png" alt=""><p class="sub">每类题型按“方法讲解 → 解题流程 → 同类对比 → 真题精讲”展开，例题全部为已核对出处的高考真题，配有可交互动画。</p>
+  <a class="brand" href="index.html" title="返回入口页" style="text-decoration:none;color:inherit;"><div class="logo">π</div><div class="wordmark">Math is Fun<small>讲义</small></div></a><img class="page-ip" src="assets/ip/baoshu.webp" alt=""><p class="sub">每类题型按“方法讲解 → 解题流程 → 同类对比 → 真题精讲”展开，例题全部为已核对出处的高考真题，配有可交互动画。</p>
 </header>
 <main>
   <a class="card" href="daoshu.html">
@@ -55,4 +55,5 @@ header .sub { margin-top:12px; }
   </a>
 </main>
 <script src="assets/ip/widget.js" defer></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:""}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
 </body></html>

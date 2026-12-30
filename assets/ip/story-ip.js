@@ -19,7 +19,7 @@
     var img = document.createElement('img');
     img.className = 'mf-door-peek';
     img.alt = '';
-    img.src = base + 'door/door' + n + '.png';
+    img.src = base + 'door/door' + n + '.webp';
     article.appendChild(img);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
