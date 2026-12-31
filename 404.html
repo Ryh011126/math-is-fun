@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>骨小老师 · Math is Fun · 页面已迁移</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f5f0e5; color: #211c17; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; padding: 24px; }
+  .card { max-width: 520px; width: 100%; background: #fffdf8; border: 1px solid #e7decd; border-radius: 18px; padding: 36px 34px; box-shadow: 0 18px 44px -18px rgba(56, 38, 16, .2); text-align: center; }
+  .eyebrow { color: #a4531c; font-size: 11px; letter-spacing: .3em; margin: 0 0 8px; }
+  h1 { font-size: 24px; margin: 0 0 10px; font-family: Georgia, "Songti SC", "SimSun", serif; }
+  p { color: #6f6659; font-size: 14px; line-height: 1.8; margin: 8px 0; }
+  .links { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  a.btn { display: inline-block; padding: 9px 20px; border-radius: 999px; background: #a4531c; color: #fff; text-decoration: none; font-size: 14px; }
+  a.btn.ghost { background: #fffdf8; color: #7c3c11; border: 1px solid #d3c5ae; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="eyebrow">MATH IS FUN · 骨小老师</p>
+  <h1 id="tt">页面走丢了</h1>
+  <p id="msg">这个地址没有对应的页面。如果是从旧链接进来的，可能页面已经搬家。</p>
+  <div class="links">
+    <a class="btn" id="home" href="#">回到入口页</a>
+    <a class="btn ghost" id="pick" href="#">去讲义选择</a>
+  </div>
+</div>
+<script>
+(function () {
+  var path = location.pathname;
+  // 站点根目录（GitHub Pages 项目站点形如 /math-is-fun/，自定义域名为 /）
+  var i = path.indexOf('/math-is-fun/');
+  var base = i >= 0 ? path.slice(0, i + '/math-is-fun/'.length) : '/';
+  var home = document.getElementById('home');
+  var pick = document.getElementById('pick');
+  home.href = base + 'index.html';
+  pick.href = base + 'jiangyi.html';
+  // 旧地址兼容：/daoshu.html、/yuanzhui.html、/sanjiao.html、/shulie.html → 对应文件夹
+  var m = path.match(/^(.*\/)(daoshu|yuanzhui|sanjiao|shulie)\.html$/i);
+  if (m) {
+    var to = m[1] + m[2].toLowerCase() + '/index.html' + location.search + location.hash;
+    document.getElementById('tt').textContent = '页面已搬家，正在带你过去…';
+    document.getElementById('msg').textContent = '如果浏览器没有自动跳转，请点下面的按钮。';
+    home.textContent = '前往新地址';
+    home.href = to;
+    location.replace(to);
+  }
+})();
+</script>
+</body>
+</html>

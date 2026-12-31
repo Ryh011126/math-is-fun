@@ -117,13 +117,13 @@ main > section { display: none; }
 main > section.active { display: block; }
 aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-dark); font-weight: bold; }
 </style>
-<style>.mf-brand{flex-direction:row !important;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}.mf-brand .mf-ip{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(76,59,39,.18));}.mf-brand .mf-txt{display:flex;flex-direction:column;line-height:1.25;}.mf-brand:hover strong{color:#966038;}@media (max-width:700px){.mf-brand .mf-ip{height:40px;}.mf-brand .mf-txt small{display:none;}}</style><link rel="stylesheet" href="assets/v2-theme.css">
+<style>.mf-brand{flex-direction:row !important;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}.mf-brand .mf-ip{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(76,59,39,.18));}.mf-brand .mf-txt{display:flex;flex-direction:column;line-height:1.25;}.mf-brand:hover strong{color:#966038;}@media (max-width:700px){.mf-brand .mf-ip{height:40px;}.mf-brand .mf-txt small{display:none;}}</style><link rel="stylesheet" href="../assets/css/v2-theme.css">
 <script>try{if(localStorage.getItem("mf_dark")==="1")document.documentElement.classList.add("mf-dark");}catch(e){}</script>
 </head>
 <body><header class="site"><div class="mf-inner">
   <button class="mf-menu mf-actions-button" id="mf-menu" aria-label="题型目录" style="background:#fffdf9;border:1px solid #ded7ca;border-radius:6px;padding:7px 11px;color:#966038;font-size:15px;cursor:pointer;">☰</button>
-  <a class="mf-brand" href="index.html" title="返回入口页"><img decoding="async" class="mf-ip" src="assets/ip/ip-color-256.webp" alt="Math is Fun 个人 IP"><span class="mf-txt"><strong>Math is Fun</strong><small>骨小老师 · 高考三角函数与解三角形题型方法归纳</small></span></a>
-  <div class="mf-actions"><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button><a class="primary" href="jiangyi.html">← 讲义选择</a></div>
+  <a class="mf-brand" href="../index.html" title="返回入口页"><img decoding="async" class="mf-ip" src="../assets/ip/ip-color-256.webp" alt="Math is Fun 个人 IP"><span class="mf-txt"><strong>Math is Fun</strong><small>骨小老师 · 高考三角函数与解三角形题型方法归纳</small></span></a>
+  <div class="mf-actions"><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button><a class="primary" href="../jiangyi.html">← 讲义选择</a></div>
 </div></header>
 <aside class="chapters" id="mf-aside"><div class="cap"><span>讲义目录</span><small>SYLLABUS</small></div><nav><a href="#ch0">同角关系</a><a href="#ch1">恒等变换</a><a href="#ch2">图像与性质</a><a href="#ch3">图像变换</a><a href="#ch4">参数 ω</a><a href="#ch5">正余弦定理</a><a href="#ch6">范围与最值</a><a href="#ch7">解答题</a><a href="#ch8">测量与综合</a><a href="#ch9">补充真题</a><a href="#sources">题源一览</a></nav></aside>
 <main>
@@ -830,7 +830,7 @@ aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-da
   go(location.hash.slice(1));
 })();
 </script>
-<script src="assets/ip/widget.js" defer></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
-<script src="assets/v2.js" defer></script>
+<script src="../assets/ip/widget.js" defer></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"../"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+<script src="../assets/js/v2.js" defer></script>
 </body></html>
