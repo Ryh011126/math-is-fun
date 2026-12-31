@@ -298,3 +298,172 @@ math { font-size: 1.04em; }
 /* 故事卡片“阅读故事”按钮 */
 .grid .card .go, a.card .go { display: inline-flex; align-items: center; align-self: flex-start; margin-top: 10px; padding: 5px 16px !important; border-radius: 999px !important; background: var(--v2-accent-soft) !important; color: var(--v2-accent-deep) !important; font-weight: 600; font-size: 13px !important; box-shadow: none !important; }
 .grid .card:hover .go, a.card:hover .go { background: var(--v2-accent) !important; color: #ffffff !important; }
+
+/* ============================================================
+   夜间模式（由悬浮窗切换：html.mf-dark）
+   暖黑纸底 · 铜色高亮；图形/舞台保持浅色纸面，保证暗线条清晰
+   ============================================================ */
+html.mf-dark {
+  color-scheme: dark;
+  --v2-paper: #15120e; --v2-surface: #1e1a15; --v2-surface-2: #251f19;
+  --v2-ink: #e9e1d3; --v2-ink-2: #c8bcaa; --v2-mut: #9c9281;
+  --v2-line: #342c23; --v2-line-strong: #4b3f31;
+  --v2-accent: #d98a4e; --v2-accent-deep: #eaa76e; --v2-accent-soft: #3a2a1a;
+  --v2-sage: #8fb3a1; --v2-sage-soft: #1e2a25; --v2-gold: #d2a45c;
+  --v2-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 18px 44px -18px rgba(0, 0, 0, .6);
+  --paper: #15120e; --paper-deep: #1b1712; --card: #1e1a15; --ink: #e9e1d3; --muted: #9c9281;
+  --line: #342c23; --line-dark: #4b3f31; --accent: #d98a4e; --accent-dark: #eaa76e; --accent-soft: #3a2a1a;
+  --sage: #8fb3a1; --sage-soft: #1e2a25; --cream: #221c15; --amber-bg: #251e14; --amber-line: #4a3c26;
+  --blue: #8fb0d6; --blue-soft: #1e2833; --red: #e58e7f; --red-soft: #33201c;
+}
+html.mf-dark body {
+  background: #15120e !important;
+  background-image: radial-gradient(1100px 480px at 88% -140px, rgba(217, 138, 78, .10), transparent 68%), radial-gradient(900px 420px at -8% 18%, rgba(143, 179, 161, .06), transparent 64%) !important;
+}
+html.mf-dark ::selection { background: #5a4630; color: #f7efe2; }
+html.mf-dark * { scrollbar-color: #4b3f31 transparent; }
+html.mf-dark ::-webkit-scrollbar-thumb { background: #4b3f31; border-radius: 9px; border: 2px solid transparent; background-clip: padding-box; }
+
+/* 顶栏 / 品牌 / 动作按钮 */
+html.mf-dark header.site, html.mf-dark .site { background: rgba(24, 20, 16, .86) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset; }
+html.mf-dark .site-header { background: rgba(24, 20, 16, .88) !important; }
+html.mf-dark .mf-brand .mf-logo, html.mf-dark .mf-brand .mf-ip { background: linear-gradient(145deg, #2b241c, #221c15) !important; box-shadow: 0 0 0 1px var(--v2-line), 0 4px 10px -4px rgba(0, 0, 0, .5) !important; }
+html.mf-dark .mf-iplink { color: var(--v2-accent-deep) !important; }
+html.mf-dark .mf-iplink img { background: linear-gradient(145deg, #2b241c, #221c15) !important; }
+html.mf-dark .mf-actions a, html.mf-dark .mf-actions button { background: var(--v2-surface) !important; color: var(--v2-ink-2) !important; border-color: var(--v2-line-strong) !important; }
+html.mf-dark .mf-actions a:hover, html.mf-dark .mf-actions button:hover { background: #2a241d !important; color: var(--v2-accent-deep) !important; }
+html.mf-dark .mf-actions .primary { background: var(--v2-accent) !important; color: #1b1207 !important; border-color: var(--v2-accent) !important; }
+html.mf-dark .mf-actions .primary:hover { background: var(--v2-accent-deep) !important; border-color: var(--v2-accent-deep) !important; color: #1b1207 !important; }
+html.mf-dark .mf-menu { background: var(--v2-surface) !important; border-color: var(--v2-line) !important; }
+html.mf-dark .v2-top { background: rgba(30, 26, 21, .94) !important; border-color: var(--v2-line-strong) !important; color: var(--v2-accent-deep) !important; }
+
+/* 左侧章节目录 */
+html.mf-dark aside.chapters nav a:hover { background: rgba(217, 138, 78, .10) !important; color: var(--v2-accent-deep) !important; }
+html.mf-dark aside.chapters nav a.on { background: #2a231b !important; box-shadow: 0 0 0 1px var(--v2-line), 0 6px 16px -8px rgba(0, 0, 0, .5) !important; }
+
+/* 方法 / 题目 / 解析 / 动画区 */
+html.mf-dark .panel.method { background: linear-gradient(180deg, #231d16, #1f1a14) !important; border-color: #3a2f22 !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset !important; }
+html.mf-dark .panel.problem { background: #241d15 !important; border-color: #3c3021 !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 10px 24px -18px rgba(0, 0, 0, .6) !important; }
+html.mf-dark .reveal { background: linear-gradient(180deg, #1c2621, var(--v2-sage-soft)) !important; border-color: #2d3c34 !important; }
+html.mf-dark .sol p { color: #c8d5cc; }
+html.mf-dark .ans { background: #22322b !important; color: #cfe3d8 !important; border-color: #33473d !important; }
+html.mf-dark .ans strong { color: #e6f2ea !important; }
+html.mf-dark .sim, html.mf-dark .figure, html.mf-dark .lab { background: linear-gradient(180deg, #221c16, #1d1813) !important; border-color: #342b20 !important; }
+html.mf-dark tbody tr:hover td { background: #262019; }
+html.mf-dark .year-badge { background: #3a2f22 !important; color: #f0d7b6 !important; }
+html.mf-dark .filters button.on { background: var(--v2-accent) !important; color: #1b1207 !important; border-color: var(--v2-accent) !important; }
+html.mf-dark .chip.people { color: #a9c7b8 !important; }
+html.mf-dark .chip.odd { background: #33291a !important; color: #d9b77a !important; }
+html.mf-dark .grid .card, html.mf-dark a.card { box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 28px -20px rgba(0, 0, 0, .6) !important; }
+
+/* 强调色底 + 白字 → 暗底改为铜底深字，保证对比度 */
+html.mf-dark .ctl button, html.mf-dark .sim button, html.mf-dark .figure button,
+html.mf-dark .cd-btn.on, html.mf-dark .toggle:hover, html.mf-dark .solution-toggle:hover,
+html.mf-dark .pager button.on, html.mf-dark .filters button.on,
+html.mf-dark .grid .card:hover .go, html.mf-dark a.card:hover .go,
+html.mf-dark .mf-actions .primary, html.mf-dark .mf-actions .primary:hover,
+html.mf-dark .chapter-nav a.active, html.mf-dark .sphere-model-tab.active,
+html.mf-dark .sphere-action.primary, html.mf-dark .pill.type,
+html.mf-dark .chapcard .go, html.mf-dark .chips a:hover, html.mf-dark .mf-pick,
+html.mf-dark .ctl button.on, html.mf-dark header .mf-home { color: #1b1207 !important; }
+html.mf-dark .chapter-nav a.active .nav-number { color: rgba(27, 18, 7, .72) !important; }
+
+/* 故事汇遗留 */
+html.mf-dark article p { color: #d9d0c2 !important; }
+html.mf-dark article aside.box { background: linear-gradient(180deg, #231d16, #1f1a14) !important; border-color: #3a2f22 !important; }
+html.mf-dark article aside.think { border-color: #2d3c34 !important; }
+html.mf-dark blockquote { background: #231d17; border-left-color: #8a6a44; color: #c6bcae; }
+html.mf-dark blockquote cite { color: var(--v2-mut); }
+html.mf-dark nav.pager a { background: var(--v2-surface) !important; border-color: var(--v2-line) !important; color: var(--v2-ink-2) !important; }
+html.mf-dark .demo { color: var(--v2-mut); }
+html.mf-dark .mf-door-peek { padding: 4px 6px; background: #f6f0e6; border-radius: 14px; }
+
+/* 导数 / 圆锥 / 数列 / 三角 页面内联样式遗留 */
+html.mf-dark .index-line { background: #2a2118; color: var(--v2-accent-deep); }
+html.mf-dark .kv .box { background: #221c16; border-color: #342b20; }
+html.mf-dark .kv .box b { color: var(--v2-accent-deep); }
+html.mf-dark .card2 { border-bottom-color: var(--v2-line); }
+html.mf-dark .card2.first { border-left-color: var(--v2-accent); }
+html.mf-dark .card2 strong:first-child { color: var(--v2-accent-deep); }
+html.mf-dark tbody tr:nth-child(even) td { background: #221c16; }
+html.mf-dark .tip { background: #251e14; border-color: #4a3c26; }
+html.mf-dark .hl { background-image: linear-gradient(transparent 62%, rgba(217, 138, 78, .28) 62%); color: var(--v2-accent-deep); }
+html.mf-dark .out b { color: var(--v2-accent-deep); }
+html.mf-dark a.jump { color: var(--v2-accent-deep) !important; }
+html.mf-dark section h3 code { color: var(--v2-gold); }
+html.mf-dark .tag.f { background: #4a4038; }
+html.mf-dark .tag.s { background: #5f5a52; }
+
+/* 概率统计页遗留 */
+html.mf-dark .lead { background: linear-gradient(135deg, #241e17, #201a14) !important; border-color: #3a2f22 !important; }
+html.mf-dark .lead p { color: var(--v2-ink-2); }
+html.mf-dark .lead .stats span { background: #1e1a15; border-color: #3a2f22; color: var(--v2-ink-2); }
+html.mf-dark .chapcard { background: var(--v2-surface); border-color: var(--v2-line); }
+html.mf-dark .chapcard p { color: var(--v2-ink-2); }
+html.mf-dark .fcard { background: #221c16; border-color: var(--v2-line); }
+html.mf-dark .fcard .fn { color: var(--v2-mut); }
+html.mf-dark .panel.problem .sub { color: var(--v2-mut); }
+html.mf-dark .pill { background: #2a2219; color: #d5b48c; border-color: #42362a; }
+html.mf-dark .pill.src, html.mf-dark .pill.diff { background: var(--v2-surface); color: var(--v2-accent-deep); }
+html.mf-dark .pill.kp { background: var(--v2-sage-soft); color: #a9c7b8; border-color: #33473d; }
+html.mf-dark .ctl select, html.mf-dark .ctl input[type=number] { background: var(--v2-surface); color: var(--v2-ink); border-color: var(--v2-line-strong); }
+html.mf-dark .out { background: #221c16; border-color: #4a3c2a; }
+html.mf-dark .kbd { background: var(--v2-surface); border-color: var(--v2-line); color: var(--v2-accent-deep); }
+html.mf-dark .chips a { border-color: #42362a; }
+
+/* 立体几何页遗留 */
+html.mf-dark .top-nav a { color: var(--v2-ink-2); }
+html.mf-dark .top-nav a:hover, html.mf-dark .top-nav a.active { color: var(--v2-accent-deep); }
+html.mf-dark .search-box { background: var(--v2-surface) !important; border-color: var(--v2-line) !important; }
+html.mf-dark .search-box:focus-within { background: #262019; border-color: var(--v2-line-strong); }
+html.mf-dark .search-box kbd { background: var(--v2-surface-2); color: var(--v2-mut); border-color: var(--v2-line); }
+html.mf-dark .sidebar-heading small { color: var(--v2-mut); }
+html.mf-dark .chapter-nav a { color: var(--v2-ink-2); }
+html.mf-dark .chapter-nav a .nav-number { color: var(--v2-mut); }
+html.mf-dark .chapter-nav a:hover { color: var(--v2-accent-deep); background: rgba(255, 255, 255, .06); }
+html.mf-dark .sidebar-note, html.mf-dark .site-footer { color: var(--v2-mut); }
+html.mf-dark .text-link { color: var(--v2-accent-deep); border-color: var(--v2-line-strong); }
+html.mf-dark .secondary-button:hover, html.mf-dark .outline-button:hover { background: var(--v2-accent-soft); border-color: #5a452f; }
+html.mf-dark .hero { background: linear-gradient(135deg, #241e17 0%, #1b1611 100%) !important; }
+html.mf-dark .hero-stamp { color: var(--v2-mut); }
+html.mf-dark .stats-row { background: rgba(30, 26, 21, .55); }
+html.mf-dark .section-index { color: var(--v2-mut); }
+html.mf-dark .chapter-card:hover { border-color: var(--v2-line-strong); }
+html.mf-dark .chapter-card .card-number { color: #2e2720; }
+html.mf-dark .method-strip { background: #221c16; }
+html.mf-dark .method-step + .method-step { border-color: var(--v2-line); }
+html.mf-dark .method-step p { color: var(--v2-mut); }
+html.mf-dark .meta-chip { color: #cdb695; background: #2a2219; }
+html.mf-dark .knowledge-list li { color: var(--v2-ink-2); }
+html.mf-dark .formula-box, html.mf-dark .sphere-formula { background: #221c16 !important; color: var(--v2-accent-deep) !important; }
+html.mf-dark .pitfall { color: #d5b48c; background: #2a2118; border-color: #4a3a26; }
+html.mf-dark .question-topline { background: #241e17; border-color: var(--v2-line); }
+html.mf-dark .question-source, html.mf-dark .question-type, html.mf-dark .source-link, html.mf-dark .verification-note { color: var(--v2-mut); }
+html.mf-dark .solution { background: linear-gradient(180deg, #1c2621, var(--v2-sage-soft)) !important; border-color: #2d3c34 !important; }
+html.mf-dark .solution-steps li { color: #c8d5cc; }
+html.mf-dark .answer-line { background: #22322b !important; color: #cfe3d8 !important; }
+html.mf-dark .filter-panel { background: #221c16; }
+html.mf-dark .filter-field label { color: var(--v2-mut); }
+html.mf-dark .section-lab { background: #201a14 !important; border-color: var(--v2-line) !important; }
+html.mf-dark #section-demo { background: var(--v2-surface) !important; border-color: var(--v2-line) !important; }
+html.mf-dark .sphere-lab { background: linear-gradient(145deg, #221c16 0%, #1d1813 100%) !important; }
+html.mf-dark .lab-badge { border-color: #33473d; }
+html.mf-dark .sphere-model-group > span { color: var(--v2-ink-2); background: rgba(30, 26, 21, .65); border-color: var(--v2-line); }
+html.mf-dark .sphere-model-tab { color: var(--v2-ink-2); background: rgba(30, 26, 21, .5); border-color: var(--v2-line-strong); }
+html.mf-dark .sphere-model-tab:hover { color: var(--v2-accent-deep); background: #2a241d; border-color: #5a452f; }
+html.mf-dark .relation-chip { color: #a9c7b8; }
+html.mf-dark #sphere-angle { color: var(--v2-mut); }
+html.mf-dark .sphere-values { color: var(--v2-ink-2); }
+html.mf-dark .sphere-action { color: var(--v2-ink-2); border-color: var(--v2-line-strong); }
+html.mf-dark .sphere-action:hover { color: var(--v2-accent-deep); background: var(--v2-accent-soft); border-color: #5a452f; }
+html.mf-dark .sphere-check { color: var(--v2-mut); }
+html.mf-dark .toast { background: #2a231c; color: #f0e8db; }
+
+/* 图形 / 几何演示区保持浅色纸面（暗线条、固定配色） */
+html.mf-dark .question-figure { background: #f8f5ef !important; border-color: #c9bfae !important; }
+html.mf-dark .diagram-panel { background: #f8f5ef !important; border-color: #c9bfae !important; color: #3a332b; }
+html.mf-dark .diagram-panel .figure-caption, html.mf-dark .question-figure .figure-caption { color: #8a857c !important; }
+html.mf-dark .figure svg { background: #f8f5ef !important; border-color: #c9bfae !important; }
+html.mf-dark .sphere-stage-wrap { background: #fffdf9 !important; border-color: #c9bfae !important; color: #3a332b; }
+html.mf-dark .sphere-stage-wrap #sphere-angle, html.mf-dark .sphere-stage-wrap .lab-check, html.mf-dark .sphere-stage-wrap .stage-hint { color: #8a8175 !important; }
+html.mf-dark .sphere-stage-wrap .stage-hint { background: rgba(255, 253, 249, .88) !important; border-color: #e5ddd1 !important; }
