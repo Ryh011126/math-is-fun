@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Math is Fun：高中数学讲义与故事汇。导数、圆锥曲线、三角函数、概率统计、数列、立体几何，按题型归纳方法，配高考真题与交互动画。">
+<title>Math is Fun · 高中数学讲义与故事汇</title>
+<style>
+:root{
+  --paper:#f5f0e5; --surface:#fffdf8; --ink:#211c17; --ink2:#52493e; --mut:#8b8172;
+  --line:#e7decd; --line2:#d3c5ae; --accent:#a4531c; --accent-d:#7c3c11; --accent-s:#f7e8d6;
+  --sage:#4c685c; --sage-s:#eaf1ed; --gold:#c3903f;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong",Georgia,"SimSun",serif;
+  --shadow:0 1px 2px rgba(56,38,16,.04),0 18px 44px -18px rgba(56,38,16,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background:var(--paper);
+  background-image:radial-gradient(1100px 520px at 86% -160px,rgba(214,178,122,.34),transparent 68%),radial-gradient(900px 460px at -10% 22%,rgba(196,154,102,.12),transparent 64%);
+  background-attachment:fixed;}
+a{color:inherit;text-decoration:none}
+::selection{background:#ecd3b4}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* 顶栏 */
+.bar{position:fixed;inset:0 0 auto;height:64px;z-index:50;background:rgba(255,253,248,.82);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1120px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:40px;width:40px;object-fit:contain;border-radius:12px;background:linear-gradient(145deg,#fff8ec,#f3e3cc);padding:3px;box-shadow:0 0 0 1px var(--line),0 4px 10px -4px rgba(120,70,20,.25)}
+.brand b{font-family:var(--serif);font-size:19px;letter-spacing:.05em}
+.bar nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.bar nav a{padding:7px 14px;border-radius:999px;font-size:13.5px;color:var(--ink2);transition:all .15s}
+.bar nav a:hover{color:var(--accent-d);background:var(--accent-s)}
+.bar nav a.dark{background:var(--ink);color:#fbf6ec;margin-left:6px}
+.bar nav a.dark:hover{background:var(--accent);color:#fff}
+
+/* Hero */
+.hero{padding:128px 0 44px}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.3em;color:var(--accent);margin:0 0 14px}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.22;margin:0 0 16px;letter-spacing:.01em;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:linear-gradient(90deg,rgba(195,144,63,.35),rgba(195,144,63,.08));z-index:-1;border-radius:6px}
+.lead{font-size:16px;color:var(--ink2);max-width:560px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:600;transition:all .18s;border:1px solid transparent}
+.btn.p{background:var(--ink);color:#fbf6ec;box-shadow:0 10px 24px -12px rgba(33,28,23,.5)}
+.btn.p:hover{background:var(--accent);transform:translateY(-1px)}
+.btn.g{border-color:var(--line2);color:var(--ink);background:var(--surface)}
+.btn.g:hover{border-color:var(--accent);color:var(--accent-d)}
+.stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:18px;max-width:560px}
+.stats div{flex:1;padding-right:12px}
+.stats b{display:block;font-family:Georgia,var(--serif);font-size:28px;color:var(--ink);line-height:1.2}
+.stats span{font-size:12px;color:var(--mut);letter-spacing:.04em}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:330px}
+.hero-art::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdeed7,#f3ddbd 70%,#ecd0a8);filter:blur(2px);opacity:.9}
+.hero-art img{position:relative;height:320px;width:auto;filter:drop-shadow(0 18px 26px rgba(90,50,10,.25));animation:float 4.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.chip-f{position:absolute;font-family:Georgia,var(--serif);font-style:italic;font-size:15px;color:var(--accent-d);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:var(--shadow);white-space:nowrap}
+.chip-f.a{top:18px;left:2%}
+.chip-f.b{top:56%;right:0}
+.chip-f.c{bottom:2px;left:10%}
+
+/* 讲义 */
+.sec{padding:26px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sec-head h2{font-family:var(--serif);font-size:30px;margin:0;letter-spacing:.02em}
+.sec-head p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.sec-head a{color:var(--accent-d);font-size:14px;white-space:nowrap;border-bottom:1px dashed var(--line2);padding-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lc{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 24px 20px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;overflow:hidden}
+.lc:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 2px 4px rgba(56,38,16,.05),0 26px 46px -22px rgba(56,38,16,.34)}
+.lc .no{position:absolute;right:20px;top:14px;font-family:Georgia,serif;font-size:44px;line-height:1;color:#efe5d2;font-weight:700;letter-spacing:-.02em}
+.lc .gl{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:22px;background:var(--accent-s);color:var(--accent-d);margin-bottom:14px}
+.lc:nth-child(2) .gl{background:var(--sage-s);color:var(--sage)}
+.lc:nth-child(3) .gl{background:#f3ead7;color:#7a5a1f}
+.lc:nth-child(4) .gl{background:#e9eef6;color:#33507a}
+.lc:nth-child(5) .gl{background:#f5e7e2;color:#8c3a24}
+.lc:nth-child(6) .gl{background:#eeeae2;color:#4a4338}
+.lc h3{font-family:var(--serif);font-size:21px;margin:0 0 4px;letter-spacing:.01em}
+.lc .meta{font-size:12.5px;color:var(--accent-d);font-weight:600;margin:0 0 10px;letter-spacing:.02em}
+.lc p{margin:0 0 14px;color:var(--ink2);font-size:13.5px;line-height:1.75;flex:1}
+.lc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.lc .tags span{font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--surface-2,#fbf7ef)}
+.lc .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--accent-d)}
+.lc:hover .go{color:var(--accent)}
+.lc .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .18s}
+.lc:hover .go svg{transform:translateX(4px)}
+
+/* 故事汇横幅 */
+.story{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:linear-gradient(120deg,#fffaf0,#fbf2e0);border:1px solid var(--line);border-radius:22px;padding:26px 30px;box-shadow:var(--shadow);margin-top:6px;transition:transform .18s,border-color .18s}
+.story:hover{transform:translateY(-3px);border-color:var(--line2)}
+.story img{height:112px;width:auto}
+.story h3{font-family:var(--serif);font-size:24px;margin:0 0 6px}
+.story p{margin:0;color:var(--ink2);font-size:14px}
+.story .btn{height:42px;padding:0 22px;font-size:14px}
+
+/* 页脚 */
+footer{padding:44px 0 46px;color:var(--mut);font-size:13px;text-align:center}
+footer .line{width:60px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));margin:0 auto 16px}
+
+@media (max-width: 980px){
+  .hero{padding-top:102px}
+  .hero-in{grid-template-columns:1fr}
+  .hero-art{order:-1;min-height:230px}
+  .hero-art img{height:230px}
+  .hero h1{font-size:38px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .bar nav a:not(.dark){display:none}
+}
+@media (max-width: 640px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:31px}
+  .story{grid-template-columns:1fr;text-align:center}
+  .story img{margin:0 auto}
+  .sec-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="index.html"><img src="assets/ip/ip-color-256.webp" alt=""><b>Math is Fun</b></a>
+  <nav>
+    <a href="jiangyi.html">全部讲义</a>
+    <a href="gushihui/index.html">故事汇</a>
+    <a href="../index.html">旧版网站</a>
+    <a class="dark" href="jiangyi.html">开始学习 →</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <p class="eyebrow">GAOKAO MATH · 2007—2026</p>
+    <h1>把高中数学，<br>装进一张<em>知识地图</em>。</h1>
+    <p class="lead">六门讲义按题型归纳方法：先讲思路，再看流程，用高考真题检验。解析默认收起，点开才看答案；每个知识点都配了可以动手拖动的动画。</p>
+    <div class="cta">
+      <a class="btn p" href="jiangyi.html">浏览全部讲义 <span>→</span></a>
+      <a class="btn g" href="gushihui/index.html">去故事汇看看</a>
+    </div>
+    <div class="stats">
+      <div><b>6</b><span>门讲义 · 专题</span></div>
+      <div><b>294</b><span>道高考真题</span></div>
+      <div><b>50+</b><span>个交互动画</span></div>
+      <div><b>113</b><span>篇数学故事</span></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="assets/ip/mascot.webp" alt="Math is Fun 吉祥物">
+    <span class="chip-f a">f′(x) = 0</span>
+    <span class="chip-f b">x²/a² + y²/b² = 1</span>
+    <span class="chip-f c">Cₙᵏ · P(A|B)</span>
+  </div>
+</div></section>
+
+<main class="wrap">
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>讲义 · 六门专题</h2><p>每章按「方法讲解 → 解题流程 → 同类对比 → 真题精讲」展开，题目全部标注出处。</p></div>
+      <a href="jiangyi.html">进入讲义选择页</a>
+    </div>
+    <div class="grid">
+      <a class="lc" href="daoshu.html">
+        <span class="no">01</span><span class="gl">导</span>
+        <h3>导数</h3>
+        <p class="meta">12 类题型 · 56 道真题 · 9 个动画</p>
+        <p>切线、含参单调性、极值最值、零点与隐零点、恒成立与端点效应、不等式证明与放缩、极值点偏移、同构。</p>
+        <div class="tags"><span>切线</span><span>单调性</span><span>零点</span><span>端点效应</span><span>极值点偏移</span></div>
+        <span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+      <a class="lc" href="yuanzhui.html">
+        <span class="no">02</span><span class="gl">曲</span>
+        <h3>圆锥曲线</h3>
+        <p class="meta">13 类题型 · 27 道真题 · 10 个动画</p>
+        <p>定义与方程、设点设线与联立、轨迹、弦长与焦点弦、中点弦、最值与面积、定点定值、光学性质。</p>
+        <div class="tags"><span>定点定值</span><span>弦长</span><span>中点弦</span><span>光学性质</span></div>
+        <span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+      <a class="lc" href="sanjiao.html">
+        <span class="no">03</span><span class="gl">三</span>
+        <h3>三角函数与解三角形</h3>
+        <p class="meta">九章 · 62 道真题 · 按题型归纳</p>
+        <p>同角关系、恒等变换、图像与性质、图像变换、参数 ω、正余弦定理、范围与最值、测量与综合。</p>
+        <div class="tags"><span>恒等变换</span><span>图像性质</span><span>正余弦定理</span></div>
+        <span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+      <a class="lc" href="gailv/index.html">
+        <span class="no">04</span><span class="gl">概</span>
+        <h3>概率与统计</h3>
+        <p class="meta">九章 · 70 道真题 · 8 个动画</p>
+        <p>抽样与统计图表、用样本估计总体、计数原理、二项式定理、古典概型、分布列、二项分布与正态分布、成对数据分析。</p>
+        <div class="tags"><span>古典概型</span><span>分布列</span><span>正态分布</span><span>回归分析</span></div>
+        <span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+      <a class="lc" href="shulie.html">
+        <span class="no">05</span><span class="gl">列</span>
+        <h3>数列</h3>
+        <p class="meta">11 类题型 · 49 道真题 · 11 个动画</p>
+        <p>基本量知三求二、判定与证明、Sₙ 与 aₙ 的关系、递推求通项五种模型、前 n 项和最值、错位相减、裂项相消。</p>
+        <div class="tags"><span>递推通项</span><span>错位相减</span><span>裂项相消</span><span>数列不等式</span></div>
+        <span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+      <a class="lc" href="liti/index.html">
+        <span class="no">06</span><span class="gl">体</span>
+        <h3>立体几何</h3>
+        <p class="meta">八类题型 · 30 道真题典例 · 3D 实验室</p>
+        <p>结构三视图、度量与体积、球与切接模型（3D 旋转实验）、平行、垂直、空间角、距离转化、截面与动态。</p>
+        <div class="tags"><span>三视图</span><span>外接球</span><span>二面角</span><span>截面</span></div>
+        <span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:26px">
+    <a class="story" href="gushihui/index.html">
+      <img src="assets/ip/kafei.webp" alt="">
+      <div>
+        <h3>故事汇 · 113 篇数学故事</h3>
+        <p>知识点的由来 52 篇 · 数学家逸事 24 篇 · 奇闻异事 37 篇。每篇几分钟，读完顺便理解课本。</p>
+      </div>
+      <span class="btn p">进入故事汇 →</span>
+    </a>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="line"></div>Math is Fun · 讲义中的真题均标注年份与卷名，仅供教学使用。<br>v2 新界面 · <a href="../index.html" style="color:var(--accent-d)">返回旧版首页对比</a></div></footer >
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+</body>
+</html>
