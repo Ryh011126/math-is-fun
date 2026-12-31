@@ -1,71 +1,65 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math is Fun · 讲义</title>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math is Fun · 讲义选择</title>
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #F3EEE6; color: #2B2724; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.8; }
-header { background: #FBF6EE; border-bottom: 3px solid #A9713F; padding: 40px 24px 30px; text-align: center; }
-header h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
-header p { margin: 10px 0 0; color: #8C857D; font-size: 15px; }
-main { max-width: 1100px; margin: 0 auto; padding: 36px 16px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-.card { display: block; background: #FDFAF5; border: 1px solid #E9DAC7; border-radius: 12px; padding: 30px 28px; text-decoration: none; color: #2B2724; box-shadow: 0 4px 18px rgba(60,40,20,.08); transition: transform .12s; }
-.card:hover { border-color: #A9713F; transform: translateY(-2px); }
-.card h2 { margin: 0 0 10px; font-size: 24px; color: #9C6634; }
-.card p { margin: 6px 0; font-size: 15px; color: #595959; }
-.card .go { display: inline-block; margin-top: 14px; color: #fff; background: #9C6634; border-radius: 4px; padding: 7px 18px; font-size: 15px; }
-.back-home { position:fixed; left:14px; top:14px; z-index:20; background:#9C6634; color:#fff; text-decoration:none; padding:7px 14px; border-radius:20px; font-size:14px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
-.back-home:hover { background:#7a4f27; }
-@media (max-width: 700px) { main { grid-template-columns: 1fr; } }
-
-.brand { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
-.logo { width:58px; height:58px; border-radius:16px; background:linear-gradient(135deg,#A9713F,#9C6634 60%,#7a4f27); color:#FBF6EE; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:32px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(156,102,52,.35); transform:rotate(-6deg); }
-.wordmark { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-weight:bold; font-size:40px; letter-spacing:1px; line-height:1.1; background:linear-gradient(90deg,#9C6634,#C98A4B 55%,#9C6634); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.wordmark small { display:block; font-family:"Microsoft YaHei","PingFang SC",sans-serif; font-style:normal; font-weight:normal; font-size:14px; letter-spacing:6px; color:#8C857D; margin-top:6px; -webkit-text-fill-color:#8C857D; }
-header .sub { margin-top:12px; }
-</style><style>.page-ip{position:absolute;right:6%;top:18px;height:110px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(76,59,39,.15));}@media (max-width:820px){.page-ip{height:70px;right:10px;top:12px;}}</style></head>
+:root{--paper:#f5f0e5;--surface:#fffdf8;--ink:#211c17;--ink2:#52493e;--mut:#8b8172;--line:#e7decd;--line2:#d3c5ae;--accent:#a4531c;--accent-d:#7c3c11;--accent-s:#f7e8d6;--sage:#4c685c;--sage-s:#eaf1ed;--gold:#c3903f;
+--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong",Georgia,"SimSun",serif;
+--shadow:0 1px 2px rgba(56,38,16,.04),0 18px 44px -18px rgba(56,38,16,.16);}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;background:var(--paper);
+background-image:radial-gradient(1100px 520px at 88% -160px,rgba(214,178,122,.3),transparent 68%),radial-gradient(900px 460px at -10% 20%,rgba(196,154,102,.12),transparent 64%);background-attachment:fixed;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.top{padding:34px 0 6px;display:flex;align-items:center;gap:14px}
+.top a.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font-size:13px;transition:all .15s}
+.top a.back:hover{border-color:var(--accent);color:var(--accent-d)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top .right img{height:58px;width:58px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(90,50,10,.22))}
+.top .right b{font-family:var(--serif);font-size:19px;letter-spacing:.05em}
+.top .right small{display:block;font-size:11px;color:var(--mut);letter-spacing:.06em;font-weight:400}
+h1{font-family:var(--serif);font-size:40px;margin:14px 0 6px;letter-spacing:.02em}
+.lead{color:var(--ink2);max-width:640px;margin:0 0 26px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding-bottom:18px}
+.lc{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;overflow:hidden}
+.lc:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 2px 4px rgba(56,38,16,.05),0 26px 46px -22px rgba(56,38,16,.34)}
+.lc .no{position:absolute;right:22px;top:14px;font-family:Georgia,serif;font-size:52px;line-height:1;color:#efe5d2;font-weight:700}
+.lc .gl{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:23px;background:var(--accent-s);color:var(--accent-d);margin-bottom:14px}
+.lc:nth-child(2) .gl{background:var(--sage-s);color:var(--sage)}
+.lc:nth-child(3) .gl{background:#f3ead7;color:#7a5a1f}
+.lc:nth-child(4) .gl{background:#e9eef6;color:#33507a}
+.lc:nth-child(5) .gl{background:#f5e7e2;color:#8c3a24}
+.lc:nth-child(6) .gl{background:#eeeae2;color:#4a4338}
+.lc h2{font-family:var(--serif);font-size:23px;margin:0 0 4px}
+.lc .meta{font-size:13px;color:var(--accent-d);font-weight:600;margin:0 0 10px}
+.lc p{margin:0 0 18px;color:var(--ink2);font-size:13.5px;flex:1}
+.lc .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--accent-d)}
+.lc .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .18s}
+.lc:hover .go svg{transform:translateX(4px)}
+footer{padding:20px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
 <body>
-<a class="back-home" href="index.html">← 返回入口页</a>
-<header>
-  <a class="brand" href="index.html" title="返回入口页" style="text-decoration:none;color:inherit;"><div class="logo">π</div><div class="wordmark">Math is Fun<small>讲义</small></div></a><img decoding="async" class="page-ip" src="assets/ip/baoshu.webp" alt=""><p class="sub">每类题型按“方法讲解 → 解题流程 → 同类对比 → 真题精讲”展开，例题全部为已核对出处的高考真题，配有可交互动画。</p>
-</header>
-<main>
-  <a class="card" href="daoshu.html">
-    <h2>导数题型方法归纳</h2>
-    <p>十二类核心题型 · 56 道高考真题完整解析 · 9 个交互动画</p>
-    <p>切线、含参单调性、极值最值、零点、隐零点、恒成立与端点效应、不等式证明、极值点偏移、比大小、同构、任意与存在……</p>
-    <span class="go">进入导数讲义</span>
-  </a>
-  <a class="card" href="yuanzhui.html">
-    <h2>圆锥曲线题型方法归纳</h2>
-    <p>十二类核心题型 · 27 道已核对出处的真题 · 9 个交互动画</p>
-    <p>定义与方程、设点设线与联立、轨迹、弦长与焦点弦、中点弦、最值与面积、定点定值、共线向量、角度、双曲线、非对称韦达、存在性问题……</p>
-    <span class="go">进入圆锥曲线讲义</span>
-  </a>
-  <a class="card" href="sanjiao.html">
-    <h2>三角函数与解三角形题型方法归纳</h2>
-    <p>九章核心题型 · 56 道真题 · 按题型归纳方法与解题流程</p>
-    <p>同角关系、恒等变换、图像与性质、图像变换、参数 ω、正余弦定理、范围与最值、解答题、测量与综合。</p>
-    <span class="go">进入三角讲义</span>
-  </a>
-  <a class="card" href="liti/index.html">
-    <h2>立体几何题型方法归纳</h2>
-    <p>八类核心题型 · 30 道真题典例 · 参数化几何图 · 3D 切接球实验室</p>
-    <p>结构与视图、度量与体积、球与切接模型、平行关系、垂直关系、空间角、距离与转化、截面与动态。</p>
-    <span class="go">进入立体几何讲义</span>
-  </a>
-  <a class="card" href="shulie.html">
-    <h2>数列题型方法归纳</h2>
-    <p>十一类核心题型 · 49 道高考真题 · 11 个交互动画</p>
-    <p>基本量、判定与证明、Sₙ 与 aₙ 的关系、递推求通项、前 n 项和最值、错位相减、裂项相消、分组并项、数列与不等式、实际应用、新定义压轴。</p>
-    <span class="go">进入数列讲义</span>
-  </a>
-  <a class="card" href="gailv/index.html">
-    <h2>概率与统计题型方法归纳</h2>
-    <p>九章核心题型 · 70 道高考真题 · 8 个交互动画</p>
-    <p>抽样与统计图表、用样本估计总体、计数原理与排列组合、二项式定理、古典概型、分布列、二项分布与正态分布、成对数据统计分析、概率统计综合。</p>
-    <span class="go">进入概率统计讲义</span>
-  </a>
-</main>
-<script src="assets/ip/widget.js" defer></script>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← 返回首页</a>
+    <div class="right"><img src="assets/ip/ip-color-256.webp" alt=""><div><b>Math is Fun</b><small>高中数学 · 六门讲义</small></div></div>
+  </div>
+  <h1>选择一门讲义</h1>
+  <p class="lead">每门讲义按题型归纳方法，例题都是标注出处的高考真题；解析默认收起，点「展开解析」核对答案。进入后可用左侧目录按章切换。</p>
+  <main class="grid">
+    <a class="lc" href="daoshu.html"><span class="no">01</span><span class="gl">导</span><h2>导数题型方法归纳</h2><p class="meta">12 类题型 · 56 道真题 · 9 个动画</p><p>切线、含参单调性、极值最值、零点、隐零点、恒成立与端点效应、不等式证明、极值点偏移、比大小、同构、任意与存在。</p><span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+    <a class="lc" href="yuanzhui.html"><span class="no">02</span><span class="gl">曲</span><h2>圆锥曲线题型方法归纳</h2><p class="meta">13 类题型 · 27 道真题 + 2 道方法示例 · 10 个动画</p><p>定义与方程、设点设线与联立、轨迹、弦长与焦点弦、中点弦、最值与面积、定点定值、共线、角度、双曲线、非对称韦达、存在性、光学性质。</p><span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+    <a class="lc" href="sanjiao.html"><span class="no">03</span><span class="gl">三</span><h2>三角函数与解三角形题型方法归纳</h2><p class="meta">九章 · 62 道真题 · 按题型归纳</p><p>同角关系、恒等变换、图像与性质、图像变换、参数 ω、正余弦定理、范围与最值、解答题、测量与综合。</p><span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+    <a class="lc" href="gailv/index.html"><span class="no">04</span><span class="gl">概</span><h2>概率与统计题型方法归纳</h2><p class="meta">九章 · 70 道真题 · 8 个动画</p><p>抽样与统计图表、用样本估计总体、计数原理、二项式定理、古典概型、分布列、二项分布与正态分布、成对数据分析、综合压轴。</p><span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+    <a class="lc" href="shulie.html"><span class="no">05</span><span class="gl">列</span><h2>数列题型方法归纳</h2><p class="meta">11 类题型 · 49 道真题 · 11 个动画</p><p>基本量、判定与证明、Sₙ 与 aₙ 的关系、递推求通项、前 n 项和最值、错位相减、裂项相消、分组并项、数列与不等式、新定义压轴。</p><span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+    <a class="lc" href="liti/index.html"><span class="no">06</span><span class="gl">体</span><h2>立体几何题型方法归纳</h2><p class="meta">八类题型 · 30 道真题典例 · 3D 切接球实验室</p><p>结构与视图、度量与体积、球与切接模型、平行、垂直、空间角、距离与转化、截面与动态。</p><span class="go">进入讲义 <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a>
+  </main>
+</div>
+<footer>Math is Fun · v2 讲义选择页 · 真题均标注年份与卷名，仅供教学使用</footer>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
-</body></html>
+</body>
+</html>

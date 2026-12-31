@@ -189,7 +189,8 @@ main > section { display: none; }
 main > section.active { display: block; }
 aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-dark); font-weight: bold; }
 </style>
-<style>.mf-brand{flex-direction:row !important;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}.mf-brand .mf-ip{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(76,59,39,.18));}.mf-brand .mf-txt{display:flex;flex-direction:column;line-height:1.25;}.mf-brand:hover strong{color:#966038;}@media (max-width:700px){.mf-brand .mf-ip{height:40px;}.mf-brand .mf-txt small{display:none;}}</style></head>
+<style>.mf-brand{flex-direction:row !important;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}.mf-brand .mf-ip{height:60px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(76,59,39,.18));}.mf-brand .mf-txt{display:flex;flex-direction:column;line-height:1.25;}.mf-brand:hover strong{color:#966038;}@media (max-width:700px){.mf-brand .mf-ip{height:40px;}.mf-brand .mf-txt small{display:none;}}</style><link rel="stylesheet" href="assets/v2-theme.css">
+</head>
 <body>
 <header class="site"><div class="mf-inner">
   <button class="mf-menu mf-actions-button" id="mf-menu" aria-label="题型目录" style="background:#fffdf9;border:1px solid #ded7ca;border-radius:6px;padding:7px 11px;color:#966038;font-size:15px;cursor:pointer;">☰</button>
@@ -2544,4 +2545,5 @@ aside.chapters nav a.on { background: var(--accent-soft); color: var(--accent-da
 </script>
 <script src="assets/ip/widget.js" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+<script src="assets/v2.js" defer></script>
 </body></html>

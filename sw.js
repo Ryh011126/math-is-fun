@@ -1,5 +1,5 @@
 /* Math is Fun · Service Worker：HTML 网络优先（慢网 2.5 秒回退缓存，后台更新），静态资源缓存优先并后台更新 */
-var VER = 'mf-v2';
+var VER = 'mf-v3';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
