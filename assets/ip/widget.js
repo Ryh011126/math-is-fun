@@ -57,6 +57,7 @@
   try { if (localStorage.getItem(HKEY) === '1') setHidden(true); } catch (e) {}
 
   var btn = wrap.querySelector('.mf-ip-btn');
+  var greet = btn.querySelector('.mf-ip-greet'); if (greet) { greet.decoding = 'async'; greet.loading = 'lazy'; }
   var KEY = 'mf_ip_widget_pos';
   function applyPos(left, top) {
     var w = wrap.offsetWidth || 74, h = wrap.offsetHeight || 118;
