@@ -41,8 +41,7 @@
     ├── reflection.html       灵感 01：直线关于直线对称 · 一次矩阵乘法（reflection.css / .js）
     ├── tangents.html         灵感 02：圆公切线问题研究 · 交互式几何专题（tangents.css / .js）
     ├── centroid.html         灵感 03：重心之约 · 回归直线为什么总经过平均值中心（centroid.css / .js）
-    ├── fonts/                centroid 页自带的展示字体（Noto Serif/Sans SC、Fraunces、JetBrains Mono）
-    └── （新灵感沿用同一套皮肤：磨砂玻璃卡片 + 留白 + html.mf-dark 暗色；公式用 ../gailv/assets/katex）
+    └── （新灵感沿用同一套皮肤：磨砂玻璃卡片 + 留白 + html.mf-dark 暗色；公式用 ../gailv/assets/katex；文案字体走系统字体栈，不内嵌字体文件）
 ```
 
 ## 约定
