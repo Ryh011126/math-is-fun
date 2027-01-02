@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Math is Fun：高中数学讲义与故事汇。导数、圆锥曲线、三角函数、概率统计、数列、立体几何，按题型归纳方法，配高考真题与交互动画。">
-<title>骨小老师 · Math is Fun 高中数学讲义与故事汇</title>
+<meta name="description" content="Math is Fun：高中数学讲义、故事汇与 buff实验室。导数、圆锥曲线、三角函数、概率统计、数列、立体几何，按题型归纳方法，配高考真题与交互动画。">
+<title>骨小老师 · Math is Fun 高中数学讲义 · 故事汇 · buff实验室</title>
 <style>
 :root{
   --paper:#f5f0e5; --surface:#fffdf8; --ink:#211c17; --ink2:#52493e; --mut:#8b8172;
@@ -97,6 +97,19 @@ a{color:inherit;text-decoration:none}
 .story p{margin:0;color:var(--ink2);font-size:14px}
 .story .btn{height:42px;padding:0 22px;font-size:14px}
 
+/* buff实验室横幅 */
+.buff{position:relative;display:flex;align-items:center;justify-content:space-between;gap:26px;overflow:hidden;border-radius:22px;padding:30px 34px;color:#fff;text-decoration:none;background:radial-gradient(600px 300px at 100% 0%,rgba(61,79,214,.55),transparent 66%),radial-gradient(500px 260px at 0% 100%,rgba(13,143,130,.35),transparent 62%),linear-gradient(120deg,#101726,#121b2f 60%,#0f1625);box-shadow:0 30px 60px -34px rgba(15,22,37,.7),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .18s}
+.buff::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(520px 300px at 80% 30%,#000,transparent 80%);mask-image:radial-gradient(520px 300px at 80% 30%,#000,transparent 80%)}
+.buff:hover{transform:translateY(-3px)}
+.buff-main{position:relative;z-index:1;min-width:0}
+.buff-k{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.24em;color:#93a6ff}
+.buff h3{font-family:var(--serif);font-size:24px;margin:0 0 8px;letter-spacing:.02em}
+.buff p{margin:0;color:#c3cde0;font-size:14px;line-height:1.8;max-width:640px}
+.buff-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:14px;flex:none}
+.buff-eq{font-family:Georgia,serif;font-style:italic;font-size:26px;color:#8fa2ff;white-space:nowrap}
+.buff .btn.w{height:42px;padding:0 22px;font-size:14px;background:#fff;color:#0f1625;border-color:#fff}
+.buff:hover .btn.w{background:#93a6ff;border-color:#93a6ff;color:#0f1625}
+
 /* 页脚 */
 footer{padding:44px 0 46px;color:var(--mut);font-size:13px;text-align:center}
 footer .line{width:60px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));margin:0 auto 16px}
@@ -116,6 +129,8 @@ footer .line{width:60px;height:3px;border-radius:3px;background:linear-gradient(
   .story{grid-template-columns:1fr;text-align:center}
   .story img{margin:0 auto}
   .sec-head{flex-direction:column;align-items:flex-start}
+  .buff{flex-direction:column;align-items:flex-start;padding:24px 22px}
+  .buff-side{align-items:flex-start}
 }
 </style>
 </head>
@@ -125,6 +140,7 @@ footer .line{width:60px;height:3px;border-radius:3px;background:linear-gradient(
   <nav>
     <a href="jiangyi.html">全部讲义</a>
     <a href="gushihui/index.html">故事汇</a>
+    <a href="buff/index.html">buff实验室</a>
     <a class="dark" href="jiangyi.html">开始学习 →</a>
   </nav>
 </div></header>
@@ -143,6 +159,7 @@ footer .line{width:60px;height:3px;border-radius:3px;background:linear-gradient(
       <div><b>294</b><span>道高考真题</span></div>
       <div><b>50+</b><span>个交互动画</span></div>
       <div><b>113</b><span>篇数学故事</span></div>
+      <div><b>1</b><span>个 buff 灵感</span></div>
     </div>
   </div>
   <div class="hero-art">
@@ -219,6 +236,20 @@ footer .line{width:60px;height:3px;border-radius:3px;background:linear-gradient(
         <p>知识点的由来 52 篇 · 数学家逸事 24 篇 · 奇闻异事 37 篇。每篇几分钟，读完顺便理解课本。</p>
       </div>
       <span class="btn p">进入故事汇 →</span>
+    </a>
+  </section>
+
+  <section class="sec" style="padding-top:16px">
+    <a class="buff" href="buff/index.html">
+      <div class="buff-main">
+        <p class="buff-k">BUFF LAB · 骨小老师</p>
+        <h3>buff实验室 · 做题时的小灵感</h3>
+        <p>不按题型，只收灵光一现的巧解。第一条：直线关于直线对称——一次 3×3 矩阵乘法就够了，附可拖动的交互实验室与完整证明。</p>
+      </div>
+      <div class="buff-side">
+        <span class="buff-eq">l′ = Rᵀl</span>
+        <span class="btn w">进入实验室 →</span>
+      </div>
     </a>
   </section>
 </main>

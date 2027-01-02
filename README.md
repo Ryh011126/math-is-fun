@@ -1,6 +1,6 @@
 # 骨小老师 · Math is Fun
 
-高中数学讲义与故事汇（个人教学站点）：导数 / 圆锥曲线 / 三角 / 数列 / 概率统计 / 立体几何 六门题型讲义 + 113 篇数学故事。
+高中数学讲义、故事汇与 buff实验室（个人教学站点）：导数 / 圆锥曲线 / 三角 / 数列 / 概率统计 / 立体几何 六门题型讲义 + 113 篇数学故事 + 做题小灵感。
 
 ## 目录结构
 
@@ -29,11 +29,18 @@
 │   ├── index.html
 │   └── assets/{css,js,katex}
 │
-└── gushihui/             故事汇
+├── gushihui/             故事汇
     ├── index.html            故事列表（筛选/搜索/分页）
     ├── style.css
     ├── story-nav.js          上一篇/下一篇翻页转场
     └── stories/*.html        113 篇故事正文
+
+└── buff/                 buff实验室（做题小灵感）
+    ├── index.html            灵感列表（磨砂玻璃卡片）
+    ├── buff.css              列表页样式（含暗色适配）
+    ├── reflection.html       灵感 01：直线关于直线对称 · 一次矩阵乘法
+    ├── reflection.css / .js  该篇样式（含高级感皮肤与暗色）与交互脚本
+    └── （公式用 gailv/assets/katex 渲染）
 ```
 
 ## 约定

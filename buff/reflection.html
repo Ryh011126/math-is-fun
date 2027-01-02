@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直线关于直线对称 · 一次矩阵乘法 | buff实验室 · 骨小老师</title>
+<meta name="description" content="从齐次坐标、反射矩阵与对偶变换出发，用一次 3×3 矩阵乘法统一解决直线关于直线对称问题。含完整证明、可拖动的交互实验室与动画演示。">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23172033'/%3E%3Cpath d='M8 29L32 11' stroke='%23e4572e' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9 13L21 17M20 28L32 20' stroke='%2336d1b8' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9 21L18 13' stroke='%238fa2ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../gailv/assets/katex/katex.min.css">
+<link rel="stylesheet" href="reflection.css">
+<script>document.documentElement.classList.add('js');</script>
+<script>try{if(localStorage.getItem("mf_dark")==="1")document.documentElement.classList.add("mf-dark");}catch(e){}</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="buff实验室 · 返回灵感列表">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#172033"/>
+        <path d="M8 29L32 11" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 13L21 17M20 28L32 20" stroke="#36d1b8" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 21L18 13" stroke="#8fa2ff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">buff实验室<small>Buff Lab · 骨小老师</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#problem">问题</a>
+      <a href="#model">建模</a>
+      <a href="#lab">实验室</a>
+      <a href="#proof">证明</a>
+      <a href="#cases">特殊情形</a>
+      <a href="#verify">验证</a>
+      <a href="#extend">推广</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse-dot"></span>线性代数 × 解析几何 · 研究展示</p>
+      <h1>直线关于直线对称<br><span class="line2"><em>一次矩阵乘法</em>就够了</span></h1>
+      <p class="lead">把对称看成仿射变换：直线是三维齐次向量，轴对称是一个<strong>秩一更新</strong>的<span class="nowrap">3×3</span> 矩阵 $R$。像直线不过是 $l'=R^{\mathsf T}l$——相交、平行、垂直、重合，全被同一个公式接住。</p>
+
+      <div class="formula-card hero-formula">
+        <div class="formula-tag">核心公式</div>
+        $$l'=R^{\mathsf T}l=\Big(I_3-\frac{2}{s}\,\mathbf m\mathbf m_0^{\mathsf T}\Big)l=l-\frac{2(au+bv)}{s}\,\mathbf m$$
+        <div class="formula-legend">轴 $m:ux+vy+w=0$　$\mathbf m=(u,v,w)^{\mathsf T}$　$\mathbf m_0=(u,v,0)^{\mathsf T}$　$s=u^2+v^2$</div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#lab">进入交互实验室
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#proof">阅读证明</a>
+      </div>
+
+      <ul class="hero-stats">
+        <li><b>1</b><span>次 3×3 矩阵乘法</span></li>
+        <li><b>0</b><span>次分类讨论</span></li>
+        <li><b>10<sup>−14</sup></b><span>量级数值残差</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-canvas-card">
+        <canvas id="heroCanvas" aria-label="点关于轴对称并落在像直线上的循环动画">你的浏览器需要支持 Canvas 才能观看动画。</canvas>
+        <div class="canvas-caption">
+          <span><i class="swatch indigo"></i>原直线 l</span>
+          <span><i class="swatch coral"></i>对称轴 m</span>
+          <span><i class="swatch teal"></i>像直线 l′</span>
+        </div>
+        <span class="float-chip chip-1">R² = I</span>
+        <span class="float-chip chip-2">det R = −1</span>
+        <span class="float-chip chip-3">l′ = Rᵀl</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 01 问题 -->
+<section class="section" id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">01 / 问题</p>
+      <h2>三种传统解法，各有各的“例外”</h2>
+      <p class="sub">求 $l:ax+by+c=0$ 关于 $m:ux+vy+w=0$ 的对称直线 $l'$。方法很多，但每一种都要在特殊位置面前停下来分类。</p>
+    </div>
+
+    <div class="problem-grid stagger">
+      <article class="card problem-card">
+        <div class="problem-top">
+          <svg class="problem-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#eef0ff"/>
+            <path d="M10 34L36 16" stroke="#3d4fd6" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="17" cy="29" r="2.6" fill="#3d4fd6"/><circle cx="30" cy="20" r="2.6" fill="#3d4fd6"/>
+            <path d="M17 36v-7h7M30 13v7h-7" stroke="#8791b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="problem-index">01</span>
+        </div>
+        <h3>斜率法</h3>
+        <p>先求 $l$ 的斜率，再由夹角或到角关系求 $l'$ 的斜率，最后用交点或中点确定截距。</p>
+        <p class="weak-tag">需要分类：斜率不存在 · 平行 · 垂直 · 重合</p>
+      </article>
+
+      <article class="card problem-card">
+        <div class="problem-top">
+          <svg class="problem-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#fff0e9"/>
+            <path d="M10 36L38 14M11 14L37 36" stroke="#e4572e" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="25" r="3.2" fill="#fff" stroke="#e4572e" stroke-width="2.2"/>
+          </svg>
+          <span class="problem-index">02</span>
+        </div>
+        <h3>交点法</h3>
+        <p>联立 $l$ 与 $m$ 求交点，再取 $l$ 上一点求它的对称点，由两点确定像直线。</p>
+        <p class="weak-tag">失效：$l\parallel m$ 时没有交点</p>
+      </article>
+
+      <article class="card problem-card">
+        <div class="problem-top">
+          <svg class="problem-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#e5f6f2"/>
+            <path d="M12 32L36 16" stroke="#0d8f82" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+            <circle cx="14" cy="20" r="2.8" fill="#3d4fd6"/><circle cx="34" cy="29" r="2.8" fill="#0d8f82"/>
+            <path d="M17 22l14 5.5" stroke="#8b95ab" stroke-width="1.4" stroke-dasharray="2 3"/>
+          </svg>
+          <span class="problem-index">03</span>
+        </div>
+        <h3>相关点法</h3>
+        <p>设 $P(x,y)$ 在 $l$ 上、$P'(x',y')$ 是它的对称点，由中点与垂直条件反解 $x,y$ 再代回 $l$。</p>
+        <p class="weak-tag">繁琐：方程展开长，容易漏掉特殊情形</p>
+      </article>
+    </div>
+
+    <div class="pivot-banner reveal">
+      <div class="pivot-copy">
+        <p class="kicker light">换个视角</p>
+        <h3>不再“分类求线”，而是“给平面施加一次变换”</h3>
+        <p>对称是平面上的仿射等距变换 $T$。用齐次坐标把它写成矩阵 $R$，直线作为对偶向量随点一起变换，于是所有位置关系被同一个公式统一接住。</p>
+      </div>
+      <div class="pivot-flow" aria-hidden="true">
+        <span class="flow-node indigo">l</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-matrix">Rᵀ</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node teal">l′</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 02 建模 -->
+<section class="section section-tint" id="model">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">02 / 建模</p>
+      <h2>四步，把几何变成一次乘法</h2>
+      <p class="sub">点与线都写成齐次列向量；对称写成 $3\times3$ 矩阵；对偶变换负责把“点的搬运”翻译成“线的搬运”。</p>
+    </div>
+
+    <div class="steps-grid stagger">
+      <article class="card step-card">
+        <div class="step-head"><span class="step-label">STEP 01</span><span class="step-num">1</span></div>
+        <h3>齐次化：点与线用同一把尺</h3>
+        <p>给点补上齐次分量，把直线系数直接当作三维向量。点在线上的条件变成一次内积。</p>
+        <div class="formula-strip">$$\tilde X=(x,y,1)^{\mathsf T},\qquad l=(a,b,c)^{\mathsf T}$$$$l^{\mathsf T}\tilde X=ax+by+c=0$$</div>
+        <p class="step-note">相差非零常数倍的向量表示同一条直线；直线因此成为射影平面里的“对偶点”。</p>
+      </article>
+
+      <article class="card step-card">
+        <div class="step-head"><span class="step-label">STEP 02</span><span class="step-num">2</span></div>
+        <h3>构造反射矩阵：Householder 进平面</h3>
+        <p>设轴的单位法向 $\mathbf n=(p,q)^{\mathsf T}=(u,v)^{\mathsf T}/\sqrt s$，$d=w/\sqrt s$，则点到轴的有向距离为 $\mathbf n^{\mathsf T}x+d$。沿法向反射：</p>
+        <div class="formula-strip">$$\begin{aligned}T(x)&=x-2(\mathbf n^{\mathsf T}x+d)\mathbf n\\&=(I_2-2\mathbf n\mathbf n^{\mathsf T})x-2d\,\mathbf n\end{aligned}$$</div>
+        <p>记 $H=I_2-2\mathbf n\mathbf n^{\mathsf T}$，把 $T$ 写成齐次矩阵 $R$ 并展开：</p>
+        <div class="formula-strip">$$R=\begin{pmatrix}H&-2d\,\mathbf n\\ 0^{\mathsf T}&1\end{pmatrix},\qquad H=I_2-2\mathbf n\mathbf n^{\mathsf T}$$$$R=\begin{pmatrix}1-2p^2&-2pq&-2pd\\ -2pq&1-2q^2&-2qd\\ 0&0&1\end{pmatrix}$$</div>
+        <p class="step-note">等价紧凑形式：$R=I_3-\frac{2}{s}\mathbf m_0\mathbf m^{\mathsf T}$，其中 $\mathbf m=(u,v,w)^{\mathsf T}$、$\mathbf m_0=(u,v,0)^{\mathsf T}$。</p>
+      </article>
+
+      <article class="card step-card">
+        <div class="step-head"><span class="step-label">STEP 03</span><span class="step-num">3</span></div>
+        <h3>对偶推导：直线怎么跟着变？</h3>
+        <p>若 $\tilde X$ 在 $l$ 上，则像 $\tilde X'=R\tilde X$ 在 $l'$ 上。代入 $\tilde X=R^{-1}\tilde X'$：</p>
+        <div class="formula-strip">$$l^{\mathsf T}R^{-1}\tilde X'=(R^{-\mathsf T}l)^{\mathsf T}\tilde X'=0\;\Longrightarrow\; l'=R^{-\mathsf T}l$$</div>
+        <p>反射是二维对合（下文证明 $R^2=I_3$），所以 $R^{-1}=R$：</p>
+        <div class="formula-strip accent-teal">$$l'=R^{\mathsf T}l$$</div>
+        <div class="warning">
+          <strong>易错提示</strong>　$R$ 一般不是对称矩阵（轴不过原点时平移列非零），线变换矩阵是 $R^{\mathsf T}$，不能写成 $Rl$；只有轴过原点时二者才恰好相同。
+        </div>
+      </article>
+
+      <article class="card step-card">
+        <div class="step-head"><span class="step-label">STEP 04</span><span class="step-num">4</span></div>
+        <h3>显式公式：一个 λ 搞定</h3>
+        <p>把 $R^{\mathsf T}=I_3-\frac{2}{s}\mathbf m\mathbf m_0^{\mathsf T}$ 作用在 $l$ 上，记 $\lambda=\frac{2(au+bv)}{s}$：</p>
+        <div class="formula-strip accent-teal">$$l'=l-\lambda\mathbf m,\qquad \lambda=\frac{2(au+bv)}{s}$$$$(a',b',c')=(a-\lambda u,\;b-\lambda v,\;c-\lambda w)$$</div>
+        <ul class="check-list">
+          <li>只需 1 次除法与常数次乘加</li>
+          <li>没有 if / else，没有“斜率是否存在”</li>
+          <li>输出 $(a',b')\neq(0,0)$ 自动成立</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="dual-panel card reveal">
+      <div class="dual-head">
+        <span class="kicker">对偶之镜</span>
+        <h3>同一次反射，在两个空间里互为转置</h3>
+      </div>
+      <div class="dual-grid">
+        <div class="dual-side">
+          <div class="dual-label"><i class="side-dot amber"></i>点空间 · 矩阵 R</div>
+          <div class="formula-strip">$$\tilde X'=\Big(I_3-\frac{2}{s}\mathbf m_0\mathbf m^{\mathsf T}\Big)\tilde X$$</div>
+          <p>列向量左乘 $R$：把点沿轴的法向搬运两倍距离。</p>
+        </div>
+        <div class="dual-join" aria-hidden="true"><span>互为转置</span><b>$R\leftrightarrow R^{\mathsf T}$</b></div>
+        <div class="dual-side">
+          <div class="dual-label"><i class="side-dot indigo"></i>线空间 · 矩阵 $R^{\mathsf T}$</div>
+          <div class="formula-strip">$$l'=\Big(I_3-\frac{2}{s}\mathbf m\mathbf m_0^{\mathsf T}\Big)l$$</div>
+          <p>直线是对偶向量，按 $R^{-\mathsf T}$（此处即 $R^{\mathsf T}$）变换。</p>
+        </div>
+      </div>
+      <p class="dual-foot">两项只交换了 $\mathbf m$ 与 $\mathbf m_0$ 的次序：一个秩一更新的转置。这就是为什么直线的对称公式与点的对称公式如此相像。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 实验室 -->
+<section class="section" id="lab">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">03 / 交互实验室</p>
+      <h2>拖动直线，看见 $R^{\mathsf T}$ 在工作</h2>
+      <p class="sub">拖动橙色端点 A、B 移动对称轴，拖动蓝色端点 C、D 移动原直线。像直线、位置关系、矩阵与系数全部实时重算——背后始终是同一个公式。</p>
+    </div>
+
+    <div class="lab card reveal">
+      <div class="lab-canvas-wrap">
+        <canvas id="labCanvas" tabindex="0" aria-label="可拖动的直线对称交互演示：拖动 A、B 移动对称轴，拖动 C、D 移动原直线">你的浏览器需要支持 Canvas 才能使用交互实验室。</canvas>
+        <div class="lab-toolbar">
+          <div class="preset-group" role="group" aria-label="位置关系预设">
+            <span class="toolbar-label">预设</span>
+            <button type="button" class="chip-btn is-active" data-preset="intersect" aria-pressed="true">一般相交</button>
+            <button type="button" class="chip-btn" data-preset="perp" aria-pressed="false">垂直</button>
+            <button type="button" class="chip-btn" data-preset="parallel" aria-pressed="false">平行</button>
+            <button type="button" class="chip-btn" data-preset="coincident" aria-pressed="false">重合</button>
+            <button type="button" class="chip-btn" data-preset="origin" aria-pressed="false">轴过原点</button>
+          </div>
+          <div class="action-group">
+            <button type="button" class="btn btn-primary btn-sm" id="playFlip">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.4v9.2L10.5 6z"/></svg>演示对称
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetLab">重置</button>
+          </div>
+        </div>
+        <div class="lab-hint">
+          <span><i class="hint-dot coral"></i>拖动 <b>A</b>、<b>B</b> 移动对称轴</span>
+          <span><i class="hint-dot indigo"></i>拖动 <b>C</b>、<b>D</b> 移动原直线</span>
+          <span class="lab-hint-tip">点「演示对称」看采样点沿垂线落到 l′ 上</span>
+        </div>
+      </div>
+
+      <aside class="lab-panel" aria-label="实时计算结果">
+        <div class="relation-row">
+          <span class="panel-label">当前位置关系</span>
+          <span class="relation-badge" id="relationBadge" data-rel="intersect">一般相交</span>
+        </div>
+
+        <div class="live-eq">
+          <div class="eq-row"><span class="eq-tag indigo">l</span><span class="eq-text" id="eqL">…</span></div>
+          <div class="eq-row"><span class="eq-tag coral">m</span><span class="eq-text" id="eqM">…</span></div>
+          <div class="eq-row"><span class="eq-tag teal">l′</span><span class="eq-text" id="eqLp">…</span></div>
+        </div>
+
+        <div class="lambda-box">
+          $l'=l-\lambda\mathbf m,\qquad \lambda=\frac{2(au+bv)}{s}=$ <b id="lambdaVal">…</b>
+          <span class="lambda-note">（实时面板中轴已归一化，$s=1$）</span>
+        </div>
+
+        <div class="matrix-pair">
+          <div class="matrix-card">
+            <div class="matrix-title"><i class="side-dot teal"></i>线变换矩阵 $R^{\mathsf T}$</div>
+            <div class="matrix" id="matRT" aria-label="线变换矩阵 R 转置"></div>
+          </div>
+          <div class="matrix-card">
+            <div class="matrix-title"><i class="side-dot coral"></i>点变换矩阵 $R$</div>
+            <div class="matrix" id="matR" aria-label="点变换矩阵 R"></div>
+          </div>
+        </div>
+
+        <div class="vector-card">
+          <div><span class="vec-name indigo">l</span> = (<span id="vecL">…</span>)</div>
+          <div><span class="vec-name coral">m</span> = (<span id="vecM">…</span>) <small>单位法向</small></div>
+          <div><span class="vec-name teal">l′</span> = (<span id="vecLp">…</span>)</div>
+        </div>
+
+        <p class="panel-note">无论四个端点怎样拖动，输出始终由同一个公式给出；位置关系只是对结果的事后解释。</p>
+      </aside>
+    </div>
+
+    <div class="lab-tip reveal">
+      <span class="lab-tip-badge">试一试</span>
+      <p>把 $l$ 拖到与轴<strong>垂直</strong>——$l'$ 与 $l$ 重合；拖到与轴<strong>平行</strong>——像直线等距翻到轴的另一侧；拖到与轴<strong>重合</strong>——公式输出系数反号，仍是同一条线。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 证明 -->
+<section class="section section-tint" id="proof">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">04 / 证明</p>
+      <h2>每一步都可检验</h2>
+      <p class="sub">从齐次坐标到特征空间，六个命题把整条推导链补全。左侧目录会跟随滚动高亮当前命题。</p>
+    </div>
+
+    <div class="proof-layout">
+      <aside class="proof-rail" aria-label="证明目录">
+        <a href="#proof-1" class="rail-item is-active"><span>01</span>齐次化</a>
+        <a href="#proof-2" class="rail-item"><span>02</span>反射矩阵</a>
+        <a href="#proof-3" class="rail-item"><span>03</span>对偶推导</a>
+        <a href="#proof-4" class="rail-item"><span>04</span>对合 R² = I</a>
+        <a href="#proof-5" class="rail-item"><span>05</span>显式公式</a>
+        <a href="#proof-6" class="rail-item"><span>06</span>结构与共轭</a>
+      </aside>
+
+      <div class="proof-body">
+        <article class="card proof-card reveal" id="proof-1">
+          <div class="proof-head"><span class="proof-no">命题 01</span><h3>齐次坐标把关联写成内积</h3></div>
+          <div class="proof-content">
+            <p>平面点 $X=(x,y)^{\mathsf T}$ 补上齐次分量 $\tilde X=(x,y,1)^{\mathsf T}$；直线 $ax+by+c=0$ 的系数组成向量 $l=(a,b,c)^{\mathsf T}$。于是“点在直线上”等价于一次内积：</p>
+            <div class="formula-strip">$$l^{\mathsf T}\tilde X=ax+by+c=0 .$$</div>
+            <p>相差非零常数倍的 $l$ 表示同一条直线。对称轴 $m$ 的齐次法向量记为 $\mathbf m=(u,v,w)^{\mathsf T}$，并记 $\mathbf m_0=(u,v,0)^{\mathsf T}$、$s=u^2+v^2$。</p>
+            <div class="proof-result"><span>点、线关联被写成一次内积；接下来只需研究点变换矩阵 $R$，直线变换由对偶自动给出。</span><i class="qed"></i></div>
+          </div>
+        </article>
+
+        <article class="card proof-card reveal" id="proof-2">
+          <div class="proof-head"><span class="proof-no">命题 02</span><h3>反射矩阵的构造</h3></div>
+          <div class="proof-content">
+            <p>令 $s=u^2+v^2$，轴的单位法向 $\mathbf n=(p,q)^{\mathsf T}=(u,v)^{\mathsf T}/\sqrt s$，$d=w/\sqrt s$。轴方程成为 $\mathbf n^{\mathsf T}x+d=0$，而点 $x$ 到轴的有向距离正是 $\mathbf n^{\mathsf T}x+d$。</p>
+            <p>沿法向把点搬运两倍距离，得到对称点：</p>
+            <div class="formula-strip">$$\begin{aligned}T(x)&=x-2(\mathbf n^{\mathsf T}x+d)\,\mathbf n\\&=(I_2-2\mathbf n\mathbf n^{\mathsf T})x-2d\,\mathbf n .\end{aligned}$$</div>
+            <p>记 $H=I_2-2\mathbf n\mathbf n^{\mathsf T}$，它满足 $H^{\mathsf T}=H$、$H^2=I_2$、$H\mathbf n=-\mathbf n$。在齐次坐标下 $\tilde X'=R\tilde X$：</p>
+            <div class="formula-strip">$$\begin{aligned}R&=\begin{pmatrix}H&-2d\mathbf n\\ 0^{\mathsf T}&1\end{pmatrix}\\&=\begin{pmatrix}1-2p^2&-2pq&-2pd\\ -2pq&1-2q^2&-2qd\\ 0&0&1\end{pmatrix}.\end{aligned}$$</div>
+            <div class="proof-result"><span>轴对称被写成一次 $3\times3$ 齐次矩阵乘法 $\tilde X'=R\tilde X$。</span><i class="qed"></i></div>
+          </div>
+        </article>
+
+        <article class="card proof-card reveal" id="proof-3">
+          <div class="proof-head"><span class="proof-no">命题 03</span><h3>直线按逆转置变换（对偶）</h3></div>
+          <div class="proof-content">
+            <p>设 $\tilde X$ 是 $l$ 上任意一点：$l^{\mathsf T}\tilde X=0$。它的像 $\tilde X'=R\tilde X$ 必须落在像直线 $l'$ 上，即 $l'^{\mathsf T}\tilde X'=0$。</p>
+            <div class="derive-line"><span class="derive-no">①</span><div>用 $\tilde X=R^{-1}\tilde X'$ 代入：</div></div>
+            <div class="formula-strip">$$0=l^{\mathsf T}\tilde X=l^{\mathsf T}R^{-1}\tilde X'=(R^{-\mathsf T}l)^{\mathsf T}\tilde X' .$$</div>
+            <div class="derive-line"><span class="derive-no">②</span><div>上式对像直线上的一切点成立，而 $R$ 可逆，因此</div></div>
+            <div class="formula-strip accent-teal">$$l'=R^{-\mathsf T}l .$$</div>
+            <p>这是一般可逆齐次变换下直线的变换规律：<strong>点按 $R$，线按 $R^{-\mathsf T}$</strong>。</p>
+            <div class="warning"><strong>为什么不能是 $Rl$？</strong>　对偶空间中的变换是点空间变换的逆转置。轴不过原点时 $R\neq R^{\mathsf T}$，写成 $Rl$ 会得到错误的直线；只有轴过原点时二者才恰好一致。</div>
+            <div class="proof-result"><span>对偶公式：直线的像由 $l'=R^{-\mathsf T}l$ 给出。</span><i class="qed"></i></div>
+          </div>
+        </article>
+
+        <article class="card proof-card reveal" id="proof-4">
+          <div class="proof-head"><span class="proof-no">命题 04</span><h3>反射是对合：R² = I</h3></div>
+          <div class="proof-content">
+            <p>用不归一化的记号 $\mathbf m=(u,v,w)^{\mathsf T}$、$\mathbf m_0=(u,v,0)^{\mathsf T}$、$s=u^2+v^2$，反射矩阵可写成秩一更新的形式：</p>
+            <div class="formula-strip">$$R=I_3-\frac{2}{s}\mathbf m_0\mathbf m^{\mathsf T}.$$</div>
+            <p>直接展开，并利用 $\mathbf m^{\mathsf T}\mathbf m_0=u^2+v^2=s$：</p>
+            <div class="formula-strip">$$\begin{aligned}R^2&=\Big(I_3-\frac{2}{s}\mathbf m_0\mathbf m^{\mathsf T}\Big)^2\\&=I_3-\frac{4}{s}\mathbf m_0\mathbf m^{\mathsf T}+\frac{4}{s^2}\mathbf m_0\,s\,\mathbf m^{\mathsf T}\\&=I_3 .\end{aligned}$$</div>
+            <p>几何上，反射两次回到原位；代数上，$R^{-1}=R$。因此命题 03 中的 $R^{-\mathsf T}l$ 化简为 $R^{\mathsf T}l$：</p>
+            <div class="formula-strip accent-teal">$$l'=R^{\mathsf T}l .$$</div>
+            <div class="proof-result"><span>对合性把对偶公式闭合为一次普通矩阵乘法，并且 $l'$ 再反射一次必回到 $l$。</span><i class="qed"></i></div>
+          </div>
+        </article>
+
+        <article class="card proof-card reveal" id="proof-5">
+          <div class="proof-head"><span class="proof-no">命题 05</span><h3>显式公式与秩一结构</h3></div>
+          <div class="proof-content">
+            <p>把 $R^{\mathsf T}=I_3-\frac{2}{s}\mathbf m\mathbf m_0^{\mathsf T}$ 作用在 $l=(a,b,c)^{\mathsf T}$ 上。注意 $\mathbf m_0^{\mathsf T}l=au+bv$：</p>
+            <div class="formula-strip">$$l'=l-\frac{2}{s}\mathbf m\big(\mathbf m_0^{\mathsf T}l\big)=l-\frac{2(au+bv)}{s}\mathbf m$$ $$l'=l-\lambda\mathbf m,\qquad \lambda=\frac{2(au+bv)}{s}.$$</div>
+            <p>逐分量写开：</p>
+            <div class="formula-strip accent-teal">$$\boxed{\;(a',b',c')=(a-\lambda u,\quad b-\lambda v,\quad c-\lambda w)\;}$$</div>
+            <p>点与线的公式互为转置的秩一更新：</p>
+            <div class="formula-strip">$$\begin{aligned}R&=I_3-\frac{2}{s}\mathbf m_0\mathbf m^{\mathsf T}\\ R^{\mathsf T}&=I_3-\frac{2}{s}\mathbf m\mathbf m_0^{\mathsf T}.\end{aligned}$$</div>
+            <div class="proof-result"><span>计算只需一次除法；公式对一切非退化轴与直线恒等成立，位置关系无需单独处理。</span><i class="qed"></i></div>
+          </div>
+        </article>
+
+        <article class="card proof-card reveal" id="proof-6">
+          <div class="proof-head"><span class="proof-no">命题 06</span><h3>特征空间与平移共轭</h3></div>
+          <div class="proof-content">
+            <p><strong>特征值。</strong>由 $R-I_3=-\frac{2}{s}\mathbf m_0\mathbf m^{\mathsf T}$ 的秩为 1，特征值 $1$ 的几何重数为 2，其核满足 $\mathbf m^{\mathsf T}\tilde X=0$——正是对称轴的齐次方程。又</p>
+            <div class="formula-strip">$$\begin{aligned}R\mathbf m_0&=\mathbf m_0-\frac{2}{s}\mathbf m_0(\mathbf m^{\mathsf T}\mathbf m_0)=-\mathbf m_0,\\ \operatorname{tr}R&=3-\frac{2}{s}(\mathbf m^{\mathsf T}\mathbf m_0)=1,\\ \det R&=1-\frac{2}{s}(\mathbf m^{\mathsf T}\mathbf m_0)=-1,\end{aligned}$$</div>
+            <p>所以第三个特征值为 $-1$，特征向量 $\mathbf m_0$ 正是轴法向的无穷远点：</p>
+            <div class="formula-strip">$$\operatorname{spec}(R)=\{1,1,-1\}$$ $$\ker(R-I_3)=\{\tilde X:\ \mathbf m^{\mathsf T}\tilde X=0\}$$ $$\ker(R+I_3)=\operatorname{span}\{\mathbf m_0\}$$</div>
+            <p>这里 $\ker(R-I_3)$ 正是对称轴的齐次方程。</p>
+            <p><strong>对偶空间。</strong>转置矩阵 $R^{\mathsf T}$ 的特征值相同：$R^{\mathsf T}l=l\iff au+bv=0$，即垂直于轴的整条直线族逐条不变；而 $R^{\mathsf T}\mathbf m=-\mathbf m$，轴自身是射影意义下的不动直线。</p>
+            <p><strong>平移共轭。</strong>取轴上一点 $x_0=-d\,\mathbf n$，则 $T=\tau_{x_0}\circ H\circ\tau_{-x_0}$：</p>
+            <div class="formula-strip">$$R=\begin{pmatrix}I_2&x_0\\ 0^{\mathsf T}&1\end{pmatrix}\begin{pmatrix}H&0\\ 0^{\mathsf T}&1\end{pmatrix}\begin{pmatrix}I_2&-x_0\\ 0^{\mathsf T}&1\end{pmatrix}.$$</div>
+            <div class="proof-result"><span>不过原点的轴反射 = 把轴平移到原点做线性 Householder 反射，再平移回来。</span><i class="qed"></i></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 特殊情形 -->
+<section class="section" id="cases">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">05 / 特殊情形</p>
+      <h2>没有 if，只有结果</h2>
+      <p class="sub">下面四种位置关系全部由同一个公式计算。点击任意卡片上的按钮，可把这组图形载入实验室并继续拖动。</p>
+    </div>
+
+    <div class="cases-grid stagger">
+      <article class="card case-card">
+        <div class="case-top"><span class="case-badge indigo">相交</span><code class="case-cond">k ≠ 0 且 (a,b) ∦ (p,q)</code></div>
+        <canvas class="case-canvas" data-case="intersect" aria-label="一般相交的示意图"></canvas>
+        <h3>交点是共同的不动点</h3>
+        <p>$l$ 与轴的交点在轴上，反射后不动，因此也在 $l'$ 上。$l'$ 是另一条过该交点的直线。</p>
+        <div class="case-formula">$$(a',b')=(a,b)-2k\mathbf n$$</div>
+        <button type="button" class="btn btn-ghost btn-sm goto-preset" data-goto-preset="intersect">在实验室中打开 →</button>
+      </article>
+
+      <article class="card case-card">
+        <div class="case-top"><span class="case-badge coral">垂直</span><code class="case-cond">k = 0</code></div>
+        <canvas class="case-canvas" data-case="perp" aria-label="垂直的示意图"></canvas>
+        <h3>整条直线与自身重合</h3>
+        <p>此时 $(a',b')=(a,b)$ 且 $c'=c$，系数完全不变。沿轴翻折后，整条直线仍落在原来的位置。</p>
+        <div class="case-formula">$$l'=l$$</div>
+        <button type="button" class="btn btn-ghost btn-sm goto-preset" data-goto-preset="perp">在实验室中打开 →</button>
+      </article>
+
+      <article class="card case-card">
+        <div class="case-top"><span class="case-badge teal">平行</span><code class="case-cond">(a,b)=μ(p,q)，δ=c−μd≠0</code></div>
+        <canvas class="case-canvas" data-case="parallel" aria-label="平行的示意图"></canvas>
+        <h3>翻到轴的另一侧，等距</h3>
+        <p>法向反号，常数项 $c'=c-2\mu d$。原直线与像直线分居轴的两侧，到轴的距离相等。</p>
+        <div class="case-formula">$$c'=c-2\mu d$$</div>
+        <button type="button" class="btn btn-ghost btn-sm goto-preset" data-goto-preset="parallel">在实验室中打开 →</button>
+      </article>
+
+      <article class="card case-card">
+        <div class="case-top"><span class="case-badge amber">重合</span><code class="case-cond">δ = 0，即 c = μd</code></div>
+        <canvas class="case-canvas" data-case="coincident" aria-label="重合的示意图"></canvas>
+        <h3>系数反号，直线不变</h3>
+        <p>轴自身是不动直线：公式输出 $(-a,-b,-c)$，与 $(a,b,c)$ 表示同一条直线。</p>
+        <div class="case-formula">$$(a',b',c')=(-a,-b,-c)$$</div>
+        <button type="button" class="btn btn-ghost btn-sm goto-preset" data-goto-preset="coincident">在实验室中打开 →</button>
+      </article>
+    </div>
+
+    <div class="why-banner card reveal">
+      <div class="why-head">
+        <span class="kicker">为什么没有 if？</span>
+        <h3>退化情形不是“例外”，而是同一个恒等式的特例</h3>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><span class="why-no">①</span><h4>关联保持</h4><p>反射是可逆射影变换，保持共线、平行与交点：平行线仍变为平行线，交点仍映射为交点。</p></div>
+        <div class="why-item"><span class="why-no">②</span><h4>连续过渡</h4><p>垂直、平行、重合都是参数空间中的特殊切片，而矩阵恒等式在其上处处成立，没有“分母为零”的断点。</p></div>
+        <div class="why-item"><span class="why-no">③</span><h4>无分支计算</h4><p>算法只做一次除法（$s>0$）与常数次乘加，天然覆盖四种位置关系，数值上也没有除零风险。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 数值验证 -->
+<section class="section section-dark" id="verify">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">06 / 数值验证</p>
+      <h2>用 20 000 个采样点检验它</h2>
+      <p class="sub">点击按钮，在浏览器里现场重跑随机试验：随机生成轴与直线，把 $l$ 上的点反射过去，再检查落点到 $l'$ 的距离。</p>
+    </div>
+
+    <div class="stat-grid stagger">
+      <div class="stat-card">
+        <div class="stat-num" id="statCases">5 000</div>
+        <div class="stat-label">组随机轴—直线对</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statPts">20 000</div>
+        <div class="stat-label">个反射采样点</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-num" id="statMaxRes">1.4×10⁻¹⁴</div>
+        <div class="stat-label">最大残差（点到 l′ 的距离）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10 / 10</div>
+        <div class="stat-label">特殊位置构造检验通过</div>
+      </div>
+    </div>
+
+    <div class="verify-grid">
+      <div class="dark-card hist-card reveal">
+        <div class="dark-card-head">
+          <h3>残差分布（log₁₀ 刻度）</h3>
+          <button type="button" class="btn btn-light btn-sm" id="rerunBtn">重新运行随机实验</button>
+        </div>
+        <canvas id="histCanvas" aria-label="随机实验残差对数值的分布直方图">你的浏览器需要支持 Canvas 才能查看直方图。</canvas>
+        <div class="live-metrics">
+          <div><span>对合误差</span><b id="mInv">…</b></div>
+          <div><span>保距误差</span><b id="mDist">…</b></div>
+          <div><span>连线 ⊥ 轴</span><b id="mPerp">…</b></div>
+          <div><span>二次反射回原线</span><b id="mTwice">…</b></div>
+        </div>
+      </div>
+
+      <div class="dark-card doc-card reveal">
+        <h3>报告中的 Node.js 独立验证</h3>
+        <table>
+          <thead><tr><th>检验指标</th><th>最大误差</th></tr></thead>
+          <tbody>
+            <tr><td>像点落在 $l'$ 上的距离</td><td>$1.42\times10^{-14}$</td></tr>
+            <tr><td>对合误差 $\max\|T(T(P))-P\|$</td><td>$1.52\times10^{-14}$</td></tr>
+            <tr><td>到对称轴距离的保持误差</td><td>$1.07\times10^{-14}$</td></tr>
+            <tr><td>对称点连线与轴法向夹角的正弦</td><td>$1.25\times10^{-13}$</td></tr>
+            <tr><td>$l'$ 再反射回 $l$ 的系数偏差</td><td>$6.66\times10^{-15}$</td></tr>
+            <tr><td>矩阵算例 $\|R^2-I\|_\infty$</td><td>$2.22\times10^{-16}$</td></tr>
+            <tr><td>样本规模</td><td>5000 组 × 4 点</td></tr>
+          </tbody>
+        </table>
+        <p class="dark-note">同一算法的两套独立实现（Node.js 脚本与浏览器实验）给出一致量级的结果；误差与双精度机器精度 $\varepsilon\approx2.2\times10^{-16}$ 同阶。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead-light reveal">特殊位置构造检验（同一公式，无分支）</h3>
+    <div class="table-wrap dark-table reveal">
+      <table>
+        <thead>
+          <tr><th>对称轴 m</th><th>原直线 l</th><th>期望 l′</th><th>公式输出</th><th>位置关系</th><th>结果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$y=x+1$</td><td>$y=0$</td><td>$x=-1$</td><td>$x=-1$</td><td>一般相交</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$x=1$</td><td>$y=2$</td><td>$y=2$（自身）</td><td>$y=2$</td><td>垂直</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y=0$</td><td>$y=2$</td><td>$y=-2$</td><td>$y=-2$</td><td>平行不重合</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y=2x+1$</td><td>$y=2x+4$</td><td>$y=2x-2$</td><td>$y=2x-2$</td><td>平行不重合（斜轴）</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y=2x+1$</td><td>$y=2x+1$</td><td>自身</td><td>自身</td><td>重合</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y=x$</td><td>$y=-x+2$</td><td>自身</td><td>自身</td><td>垂直</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y=x$</td><td>$x=0$</td><td>$y=0$</td><td>$y=0$</td><td>轴过原点</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$x$ 轴</td><td>$2x+3y-6=0$</td><td>$2x-3y-6=0$</td><td>$2x-3y-6=0$</td><td>坐标轴</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y$ 轴</td><td>$2x+3y-6=0$</td><td>$-2x+3y-6=0$</td><td>$-2x+3y-6=0$</td><td>坐标轴</td><td><span class="pass-badge">通过</span></td></tr>
+          <tr><td>$y=2$</td><td>$3x-y+1=0$</td><td>$3x+y-3=0$</td><td>$3x+y-3=0$</td><td>水平轴</td><td><span class="pass-badge">通过</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 推广 -->
+<section class="section section-tint" id="extend">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">07 / 推广</p>
+      <h2>同一副骨架，走得更远</h2>
+      <p class="sub">秩一更新、对合、转置对偶——这三个结构特征让方法自然延伸到高维、三维与一般曲线。</p>
+    </div>
+
+    <div class="extend-grid stagger">
+      <article class="card extend-card extend-3d">
+        <div class="extend-copy">
+          <span class="extend-tag teal">三维</span>
+          <h3>绕轴旋转 π：空间里的“线对称”</h3>
+          <p>三维中通常把“直线关于直线的对称”理解为绕轴旋转半周。设轴过原点、单位方向 $\mathbf a$，则</p>
+          <div class="mini-formula">$$S=2\mathbf a\mathbf a^{\mathsf T}-I_3$$</div>
+          <p>直线 $\ell:P+t\mathbf d$ 的像为 $SP+tS\mathbf d$，仍是一条直线，$O(1)$ 可得。轴不过原点时先平移到轴上一点，再旋转，最后平移回去。</p>
+          <p class="extend-note">$S^{\mathsf T}=S$，$S^2=I_3$，$\det S=+1$，特征值 $1,-1,-1$。若改指关于含轴平面的镜面反射，则结果依赖所选平面，需额外给定该平面。</p>
+        </div>
+        <div class="extend-visual">
+          <canvas id="demo3d" aria-label="直线绕轴旋转 180 度的三维动画">你的浏览器需要支持 Canvas 才能观看三维动画。</canvas>
+          <div class="canvas-caption">
+            <span><i class="swatch coral"></i>轴</span>
+            <span><i class="swatch indigo"></i>原直线 ℓ</span>
+            <span><i class="swatch teal"></i>旋转中的像</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card extend-card extend-nd">
+        <span class="extend-tag indigo">n 维</span>
+        <h3>Householder 超平面反射</h3>
+        <p>在 $\mathbb R^n$ 中，关于超平面 $u^{\mathsf T}x+w=0$ 的反射为 $T(x)=x-\frac{2(u^{\mathsf T}x+w)}{s}u$。令 $\mathbf q=(u,w)$、$\mathbf q_0=(u,0)$，齐次化后仍是同一个秩一更新的对合矩阵：</p>
+        <div class="mini-formula">$$R=I_{n+1}-\frac{2}{s}\mathbf q_0\mathbf q^{\mathsf T},\qquad R^2=I_{n+1}$$</div>
+        <ul class="proj-list">
+          <li>线性部分 $H=I_n-2uu^{\mathsf T}/s$ 是标准 Householder 矩阵。</li>
+          <li>超平面的对偶公式仍是 $l'=R^{\mathsf T}l$。</li>
+          <li>平面直线对称只是 $n=2$ 的特例。</li>
+        </ul>
+      </article>
+
+      <article class="card extend-card extend-curve">
+        <div class="extend-copy">
+          <span class="extend-tag amber">曲线</span>
+          <h3>从直线到任意曲线</h3>
+          <p>若 $R$ 是对合的齐次点变换，曲线 $F(x,y)=0$ 的像为</p>
+          <div class="mini-formula">$$F(R\tilde X)=0$$</div>
+          <p>取 $F(\tilde X)=l^{\mathsf T}\tilde X$，立刻得到 $l'=R^{\mathsf T}l$——“把变换代入方程”与“对偶变换”是同一件事。</p>
+          <p class="extend-note">圆、抛物线、一般代数曲线的对称都可以先写出 $R$，再作代换。</p>
+        </div>
+        <div class="curve-visual" aria-hidden="true">
+          <svg viewBox="0 0 220 170" role="presentation">
+            <defs>
+              <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="1.2" cy="1.2" r="1.2" fill="#ded8ca"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="220" height="170" rx="12" fill="#fbfaf6"/>
+            <rect x="12" y="12" width="196" height="146" rx="8" fill="url(#dotGrid)" opacity=".8"/>
+            <line x1="8" y1="8" x2="162" y2="162" stroke="#e4572e" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 6"/>
+            <path d="M66 28 C 96 14, 132 34, 126 62 C 120 86, 146 96, 158 78" fill="none" stroke="#3d4fd6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M66 28 C 96 14, 132 34, 126 62 C 120 86, 146 96, 158 78" fill="none" stroke="#0d8f82" stroke-width="2.6" stroke-linecap="round" transform="matrix(0 1 1 0 0 0)"/>
+            <circle cx="66" cy="28" r="3.4" fill="#3d4fd6"/><circle cx="28" cy="66" r="3.4" fill="#0d8f82"/>
+            <path d="M66 28L28 66" stroke="#8b95ab" stroke-width="1.3" stroke-dasharray="2.5 3"/>
+            <circle cx="47" cy="47" r="2.6" fill="#fff" stroke="#e4572e" stroke-width="1.8"/>
+            <text x="130" y="42" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#3d4fd6">F = 0</text>
+            <text x="34" y="136" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#0d8f82">F(RX̃) = 0</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card extend-card extend-proj">
+        <span class="extend-tag coral">射影</span>
+        <h3>齐次坐标与对偶原理</h3>
+        <div class="mini-formula">$$\tilde X'=R\tilde X,\qquad l'=R^{-\mathsf T}l$$</div>
+        <ul class="proj-list">
+          <li>齐次坐标把平移也变成矩阵乘法，因此“轴不过原点”不再特殊。</li>
+          <li>点按 $R$、直线按 $R^{-\mathsf T}$ 变换：同一个射影变换在点空间与对偶空间上的两种表示。</li>
+          <li>$R$ 的最后一行为 $(0,0,1)$，保持无穷远直线，所以它是仿射变换——平行关系不会丢失。</li>
+          <li>射影变换保持关联：平行、相交、重合在射影层面是同一类关系，这正是“无需分类”的根源。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 结论 -->
+<section class="section conclusion" id="conclusion">
+  <div class="container">
+    <div class="conclusion-head reveal">
+      <p class="kicker">08 / 结论</p>
+      <h2>可行，而且更优雅。</h2>
+      <p class="sub">从理论、算法、数值到推广，直线关于直线对称的问题都可以被同一套线性代数语言干净地处理。</p>
+    </div>
+    <div class="feas-grid stagger">
+      <div class="card feas-card">
+        <span class="feas-check">✓</span>
+        <h3>理论可行</h3>
+        <p>闭式公式 $l'=R^{\mathsf T}l$ 对任意非退化轴与直线成立，四种位置关系自动覆盖。</p>
+      </div>
+      <div class="card feas-card">
+        <span class="feas-check">✓</span>
+        <h3>结构清晰</h3>
+        <p>$R^2=I$、$\det R=-1$、特征值 $1,1,-1$；点、线公式互为转置的秩一更新。</p>
+      </div>
+      <div class="card feas-card">
+        <span class="feas-check">✓</span>
+        <h3>算法可行</h3>
+        <p>$O(1)$ 时间、无分支、无除零风险；$s>0$ 时一次除法即可完成。</p>
+      </div>
+      <div class="card feas-card">
+        <span class="feas-check">✓</span>
+        <h3>数值可行</h3>
+        <p>5000 组随机实验与 10 组特殊情形全部通过，误差稳定在 $10^{-14}$ 量级。</p>
+      </div>
+      <div class="card feas-card">
+        <span class="feas-check">✓</span>
+        <h3>推广可行</h3>
+        <p>Householder 超平面反射、三维绕轴旋转、曲线对称与射影对偶都在同一框架内。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="buff实验室 · 返回灵感列表">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#172033"/>
+          <path d="M8 29L32 11" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9 13L21 17M20 28L32 20" stroke="#36d1b8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9 21L18 13" stroke="#8fa2ff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">反射实验室<small>Reflection · Linear Algebra</small></span>
+      </a>
+      <p>把几何问题写成矩阵，把分类讨论交给线性代数。</p>
+    </div>
+    <div>
+      <h4>参考资料</h4>
+      <ul class="ref-list">
+        <li>G. Strang. <i>Introduction to Linear Algebra</i>. Wellesley-Cambridge Press.</li>
+        <li>D. C. Lay. <i>Linear Algebra and Its Applications</i>. Pearson.</li>
+        <li>G. H. Golub, C. F. Van Loan. <i>Matrix Computations</i>. Johns Hopkins University Press.</li>
+        <li>M. Berger. <i>Geometry I</i>. Springer.</li>
+        <li>同济大学数学系：《线性代数》，高等教育出版社。</li>
+      </ul>
+    </div>
+    <div>
+      <h4>关于本页面</h4>
+      <ul class="ref-list">
+        <li>收录于 buff实验室 · 骨小老师。公式由 KaTeX 渲染，交互与实验全部在浏览器本地完成。</li>
+        <li>由交互式研究展示《直线关于直线对称的线性代数角度可行化研究》构建。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>buff实验室 · 骨小老师 · Math is Fun</span>
+    <span class="footer-math">R² = I　·　det R = −1　·　l′ = Rᵀl</span>
+  </div>
+</footer>
+
+<script src="../gailv/assets/katex/katex.min.js"></script>
+<script src="../gailv/assets/katex/auto-render.min.js"></script>
+<script src="reflection.js"></script>
+<script src="../assets/ip/widget.js" defer></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"../"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+</body>
+</html>
