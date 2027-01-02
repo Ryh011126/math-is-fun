@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重心之约 · 为什么回归直线总经过平均值中心？ | buff实验室 · 骨小老师</title>
+  <meta name="description" content="一场关于平均数与线性回归的交互式数学特展：用最小二乘、正交投影、极大似然与大数定律，证明回归直线为何必过平均值中心，并用可拖动的动画实验把证明变成直觉。">
+  <meta name="theme-color" content="#f3f1ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314231F'/%3E%3Cpath d='M10 46 L54 18' stroke='%23F5EFE2' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23D9552A' stroke='%23F5EFE2' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../gailv/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="centroid.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script>try{if(localStorage.getItem("mf_dark")==="1")document.documentElement.classList.add("mf-dark");}catch(e){}</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="buff实验室 · 返回灵感列表">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="42" rx="11" fill="#14231F"/>
+          <path d="M8 31 L36 13" stroke="#F5EFE2" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="22" cy="22" r="5.4" fill="#D9552A" stroke="#F5EFE2" stroke-width="2.6"/>
+          <path d="M22 28v7" stroke="#D9552A" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 4"/>
+        </svg>
+        <span class="brand-text">
+          <strong>buff实验室</strong>
+          <small>BUFF LAB · 骨小老师</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="章节导航">
+        <a href="#mean" data-nav="mean"><span>01</span>平均数</a>
+        <a href="#regression" data-nav="regression"><span>02</span>回归线</a>
+        <a href="#proof" data-nav="proof"><span>03</span>证明</a>
+        <a href="#probability" data-nav="probability"><span>04</span>概率统计</a>
+        <a href="#sandbox" data-nav="sandbox"><span>05</span>沙盒</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="menu-label">目录</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#mean"><span>01</span><div><strong>平均数</strong><small>平方误差的谷底</small></div></a>
+      <a href="#regression"><span>02</span><div><strong>回归线</strong><small>绕着重心旋转</small></div></a>
+      <a href="#proof"><span>03</span><div><strong>证明剧场</strong><small>三种视角，同一个结论</small></div></a>
+      <a href="#probability"><span>04</span><div><strong>概率统计</strong><small>为什么值得托付</small></div></a>
+      <a href="#sandbox"><span>05</span><div><strong>开放沙盒</strong><small>亲手制造一条回归线</small></div></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================================================== HERO -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orbit orbit-a"></span>
+        <span class="orbit orbit-b"></span>
+        <span class="orbit-dot od-a"></span>
+        <span class="orbit-dot od-b"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>数理可视化特展 · 01</span>
+            <span class="eyebrow-en">THE MEAN ANCHOR</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="line-kicker">为什么回归直线</span></span>
+            <span class="line">总经过</span>
+            <span class="line">
+              <span class="accent-word">平均值中心<svg class="scribble" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 15 C 86 5, 168 20, 246 11 S 372 8, 414 14"/><path d="M24 21 C 122 14, 260 22, 396 16"/></svg></span><span class="qmark">？</span>
+            </span>
+          </h1>
+
+          <p class="hero-lede">从一维的平均数，到二维的回归直线——用<strong>最小二乘</strong>、<strong>正交投影</strong>与<strong>概率统计</strong>，把一条“理所当然”的结论，拆成看得见、拖得动的等式与图形。</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#mean">
+              开始探索
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#proof">直接看证明 <span class="arr">↘</span></a>
+          </div>
+
+          <ul class="hero-facts" aria-label="展览速览">
+            <li><strong>1</strong><span>个共同原理<br>最小二乘 L2</span></li>
+            <li><strong>3</strong><span>种证明视角<br>分析 · 配方 · 几何</span></li>
+            <li><strong>4</strong><span>个互动实验<br>拖动 · 旋转 · 抽样</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-slab" aria-hidden="true"></div>
+          <div class="instrument-card hero-instrument">
+            <div class="instrument-top">
+              <div class="instrument-title-wrap">
+                <span class="mono-tag">FIG. 01</span>
+                <span class="instrument-title">绕着重心旋转的回归直线</span>
+              </div>
+              <div class="sse-pill"><span>SSE</span><strong id="heroSse">—</strong></div>
+            </div>
+            <div class="hero-canvas-wrap">
+              <canvas id="hero-canvas" aria-label="动画：回归直线绕平均值中心来回旋转，残差平方和随之变化"></canvas>
+            </div>
+            <div class="instrument-bottom">
+              <div class="formula-chip">\( \hat{y}-\bar{y}=\hat{\beta}_1\,(x-\bar{x}) \)</div>
+              <div class="drag-hint">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M7 6l-4 4 4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                拖动直线试试
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-sticker" aria-hidden="true">
+            <span class="sticker-formula">Σe<sub>i</sub> = 0</span>
+            <span class="sticker-label">残差和恒为零</span>
+          </div>
+
+          <div class="hero-annotation" aria-hidden="true">
+            <span>MEAN ANCHOR</span><i></i><span>2027</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>LEAST SQUARES</span><i>✦</i><span>Σe<sub>i</sub> = 0</span><i>✦</i><span>CENTROID (x̄, ȳ)</span><i>✦</i><span>ORTHOGONAL PROJECTION</span><i>✦</i><span>E[X̄] = μ</span><i>✦</i><span>VAR(X̄) = σ²/n</span><i>✦</i><span>MAXIMUM LIKELIHOOD</span><i>✦</i><span>BLUE</span><i>✦</i>
+          <span>LEAST SQUARES</span><i>✦</i><span>Σe<sub>i</sub> = 0</span><i>✦</i><span>CENTROID (x̄, ȳ)</span><i>✦</i><span>ORTHOGONAL PROJECTION</span><i>✦</i><span>E[X̄] = μ</span><i>✦</i><span>VAR(X̄) = σ²/n</span><i>✦</i><span>MAXIMUM LIKELIHOOD</span><i>✦</i><span>BLUE</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== PROLOGUE -->
+    <section class="section prologue" id="prologue">
+      <div class="container">
+        <div class="prologue-grid">
+          <div class="prologue-copy reveal">
+            <span class="folio">序 · PROLOGUE</span>
+            <h2>两个问题，<br>其实是<span class="accent">同一个答案</span>。</h2>
+            <p>把 \(n\) 个数画在数轴上，我们想找一个数 \(c\) 来代表它们；把 \(n\) 对数据画在平面上，我们想找一条直线 \(\hat y=a+bx\) 来拟合它们。</p>
+            <p>一个在找“重心”，一个在找“转轴”。看似隔了一个维度，最小二乘却给出了同一种眼光：<strong>让残差向量的平均值为零，让残差与常数方向正交。</strong></p>
+            <blockquote class="pull-quote">“谁让残差平方和最小，谁就坐在重心的位置上。”</blockquote>
+          </div>
+
+          <div class="duality-wrap reveal" style="--reveal-delay:.12s">
+            <div class="duality-card">
+              <div class="duality-row">
+                <span class="d-code">0D</span>
+                <div class="d-main">
+                  <div class="d-meta"><span>一维世界 · 常数模型</span><span class="d-model">\( \hat y=c \)</span></div>
+                  <div class="d-objective">\[ \min_{c\in\mathbb R}\; Q(c)=\sum_{i=1}^n(x_i-c)^2 \]</div>
+                </div>
+                <div class="d-result"><span>谷底</span><strong>\( c^{*}=\bar x \)</strong></div>
+              </div>
+
+              <div class="duality-bridge">
+                <span class="bridge-line"></span>
+                <span class="bridge-pill"><i></i>同一把尺子：残差平方和 L2</span>
+                <span class="bridge-line"></span>
+              </div>
+
+              <div class="duality-row">
+                <span class="d-code">1D</span>
+                <div class="d-main">
+                  <div class="d-meta"><span>二维世界 · 线性模型</span><span class="d-model">\( \hat y=a+bx \)</span></div>
+                  <div class="d-objective">\[ \min_{a,b}\; Q(a,b)=\sum_{i=1}^n(y_i-a-bx_i)^2 \]</div>
+                </div>
+                <div class="d-result"><span>直线必过</span><strong>\( a+b\bar x=\bar y \)</strong></div>
+              </div>
+
+              <p class="duality-foot">从 0 维到 1 维，再到 \(n\) 维：只要模型里有截距，最小二乘解就穿过样本重心。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 01 MEAN -->
+    <section class="section section-mean" id="mean">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="sec-meta">
+            <span class="sec-no">01</span><span class="sec-line"></span>
+            <span class="sec-kicker">一维世界 · ONE DIMENSION</span>
+          </div>
+          <h2>平均数，是<span class="nowrap">平方误差的<span class="accent">谷底</span></span></h2>
+          <p class="lede">把数据点想成数轴上的等质量质点，再选一个数 \(c\) 来代表它们。用什么尺子丈量“代表得好不好”，决定了谁坐稳代表的位置。</p>
+        </header>
+
+        <!-- LAB 01 -->
+        <div class="lab-card reveal" id="labMean">
+          <div class="lab-top">
+            <div class="lab-heading">
+              <span class="lab-tag"><i></i>互动实验 01</span>
+              <h3>寻找一维数据的平衡支点</h3>
+              <p>拖动橙色支点 \(c\)，或直接拖动数据点；右侧的损失曲线会同步呼吸。</p>
+            </div>
+            <div class="lab-toolbar">
+              <div class="seg-control" role="group" aria-label="选择损失函数">
+                <button type="button" class="seg-btn active" data-loss="l2">平方损失 <span>L2</span></button>
+                <button type="button" class="seg-btn" data-loss="l1">绝对损失 <span>L1</span></button>
+              </div>
+              <div class="preset-control" role="group" aria-label="选择样本">
+                <button type="button" class="chip-btn active" data-preset="balanced">均衡样本</button>
+                <button type="button" class="chip-btn" data-preset="outlier">含离群值</button>
+                <button type="button" class="chip-btn" data-preset="symmetric">对称分布</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mean-stage">
+            <div class="canvas-panel mean-line-panel">
+              <div class="panel-tag"><span>FIG. 01‑A</span><span class="tag-text">数轴 · 误差杠杆与平方块</span></div>
+              <div class="state-badge" id="meanBadge"><i></i><span>尚未平衡</span></div>
+              <canvas id="mean-line-canvas" aria-label="数轴上的数据点、候选代表值 c、误差杠杆与平方误差块"></canvas>
+            </div>
+            <div class="canvas-panel mean-loss-panel">
+              <div class="panel-tag"><span>FIG. 01‑B</span><span class="tag-text">损失曲线 \(f(c)\)</span></div>
+              <canvas id="mean-loss-canvas" aria-label="损失函数随候选值 c 变化的曲线及切线"></canvas>
+              <div class="loss-foot" id="meanLossFoot">二次函数开口向上，谷底唯一：\(c=\bar x\)。</div>
+            </div>
+          </div>
+
+          <div class="mean-console">
+            <div class="torque-meter" id="meanGauge">
+              <div class="torque-head">
+                <span id="meanGaugeTitle">净力矩 Σ(x<sub>i</sub> − c)</span>
+                <strong id="meanGaugeValue">0.00</strong>
+              </div>
+              <div class="torque-track">
+                <span class="torque-zero"></span>
+                <span class="torque-needle" id="meanNeedle"></span>
+              </div>
+              <div class="torque-ends"><span id="meanGaugeLeft">← 偏左</span><span id="meanGaugeMid">平衡</span><span id="meanGaugeRight">偏右 →</span></div>
+            </div>
+
+            <div class="metric-strip mean-metrics">
+              <div class="metric"><span class="metric-label">支点 c</span><strong id="meanC">4.60</strong></div>
+              <div class="metric"><span class="metric-label" id="meanOptLabel">平均数 x̄</span><strong id="meanOpt">4.27</strong></div>
+              <div class="metric"><span class="metric-label" id="meanLossLabel">平方误差和 Q(c)</span><strong id="meanLoss">—</strong></div>
+              <div class="metric"><span class="metric-label">距最小值还差</span><strong id="meanGap">—</strong></div>
+            </div>
+
+            <div class="lab-actions">
+              <button class="btn btn-primary btn-sm" id="meanAuto" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9l4.5 4.5L14.5 9M4 17h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                自动落到谷底
+              </button>
+              <button class="btn btn-text btn-sm" id="meanReset" type="button">重置实验</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <article class="proof-card-light reveal">
+            <div class="card-eyebrow"><span>证明 · 求导</span><span class="card-no">P.01</span></div>
+            <h3>为什么谷底恰好是平均数？</h3>
+            <div class="proof-steps">
+              <div class="pstep">
+                <span class="step-n">1</span>
+                <div><p>写出“总平方误差”作为 \(c\) 的函数：</p>\[ f(c)=\sum_{i=1}^n(x_i-c)^2. \]</div>
+              </div>
+              <div class="pstep">
+                <span class="step-n">2</span>
+                <div><p>对 \(c\) 求导，并把 \(n\) 个 \(c\) 合并：</p>\[ f'(c)=-2\sum_{i=1}^n(x_i-c)=2\left(nc-\sum_{i=1}^n x_i\right)=2n(c-\bar x). \]</div>
+              </div>
+              <div class="pstep">
+                <span class="step-n">3</span>
+                <div><p>令一阶导数为零，得唯一驻点 \(c=\bar x\)；又因二阶导数 \(f''(c)=2n>0\) 恒成立，所以它是全局最小值点。</p></div>
+              </div>
+            </div>
+            <div class="identity-strip">
+              <span class="strip-label">配方恒等式 · 与回归的误差分解同构</span>
+              \[ \sum_{i=1}^n(x_i-c)^2=\underbrace{\sum_{i=1}^n(x_i-\bar x)^2}_{\text{最小平方误差}}+\underbrace{n(c-\bar x)^2}_{\text{偏离谷底的代价}}. \]
+            </div>
+          </article>
+
+          <aside class="aside-stack">
+            <div class="note-card reveal" style="--reveal-delay:.08s">
+              <span class="note-tag">力学翻译</span>
+              <h4>力矩平衡</h4>
+              <p>把每个 \(x_i\) 看成等质量的质点，\(c\) 是支点。净力矩为零，当且仅当</p>
+              \[ \sum_{i=1}^n(x_i-\bar x)=0. \]
+              <p>平均数，就是这组质点的<strong>物理重心</strong>：左右两边没有净拉扯。</p>
+            </div>
+            <div class="note-card note-card-accent reveal" style="--reveal-delay:.14s">
+              <span class="note-tag">选择的代价</span>
+              <h4>不是唯一，而是恰好</h4>
+              <p>平方损失会放大离群值，所以平均数会被极端值“拽走”；换用绝对损失（L1），最优代表就变成<strong>中位数</strong>。</p>
+              <p>没有天然最好的代表，只有与损失函数最匹配的那一个。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 02 REGRESSION -->
+    <section class="section section-regression" id="regression">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="sec-meta">
+            <span class="sec-no">02</span><span class="sec-line"></span>
+            <span class="sec-kicker">二维世界 · TWO DIMENSIONS</span>
+          </div>
+          <h2>回归直线，绕着重心<span class="accent">旋转</span></h2>
+          <p class="lede">现在有 \(x\)、\(y\) 两个变量。最小二乘想找一条直线，让所有竖直残差的平方和最小。令人惊讶的是：无论数据长什么样，这条直线都被钉在样本重心 \((\bar x,\bar y)\) 上。</p>
+        </header>
+
+        <!-- LAB 02 -->
+        <div class="lab-card lab-card-reg reveal" id="labReg">
+          <div class="lab-top">
+            <div class="lab-heading">
+              <span class="lab-tag"><i></i>互动实验 02</span>
+              <h3>平移，再旋转：两步找到回归线</h3>
+              <p>在图中直接拖动直线，或使用右侧滑块。先让截距归位，再让斜率入谷。</p>
+            </div>
+            <div class="seg-control reg-mode-switch" role="group" aria-label="选择回归实验模式">
+              <button type="button" class="seg-btn active" data-reg-mode="translate"><i>①</i>平移 · 定截距</button>
+              <button type="button" class="seg-btn" data-reg-mode="rotate"><i>②</i>旋转 · 定斜率</button>
+            </div>
+          </div>
+
+          <div class="reg-stage">
+            <div class="canvas-panel reg-canvas-panel">
+              <div class="panel-tag"><span>FIG. 02</span><span class="tag-text">散点 · 直线 · 残差平方块</span></div>
+              <div class="state-badge" id="regBadge"><i></i><span>直线未过重心</span></div>
+              <canvas id="reg-canvas" aria-label="散点图与回归直线：平移模式下上下拖动直线，旋转模式下绕重心旋转直线，残差平方块随误差变化"></canvas>
+              <div class="canvas-legend">
+                <span><i class="lg-dot teal"></i>样本点</span>
+                <span><i class="lg-dot orange"></i>重心 (x̄, ȳ)</span>
+                <span><i class="lg-line gold"></i>残差 e<sub>i</sub></span>
+                <span><i class="lg-square"></i>方块面积 ∝ e<sub>i</sub>²</span>
+              </div>
+            </div>
+
+            <aside class="reg-side">
+              <div class="reg-step">
+                <span class="step-chip" id="regStepChip">STEP 01 · 平移自由度</span>
+                <h4 id="regStepTitle">先让直线经过重心</h4>
+                <p id="regStepDesc">锁住最优斜率，只让直线上下平移。只有经过 \((\bar x,\bar y)\) 时，平均残差 \(\bar e\) 才为零，平方误差和触底。</p>
+              </div>
+
+              <div class="reg-eq-card">
+                <span class="reg-eq-label">当前直线</span>
+                <div class="reg-eq" id="regEquation"></div>
+                <div class="reg-mini-metrics">
+                  <div><span id="regParamLabel">当前截距 a</span><strong id="regParamVal">—</strong></div>
+                  <div><span id="regTargetLabel">最优截距 a*</span><strong id="regTargetVal">—</strong></div>
+                  <div><span id="regAuxLabel">残差均值 ē</span><strong id="regAuxVal">—</strong></div>
+                  <div><span>平方误差和 SSE</span><strong id="regSSEVal">—</strong><small id="regSSESub">最小 —</small></div>
+                </div>
+              </div>
+
+              <div class="reg-loss-wrap">
+                <div class="reg-loss-head">
+                  <span id="regLossTitle">平方误差和 SSE 随截距 a 的变化</span>
+                  <span class="mini-pill" id="regLossMin">最小 —</span>
+                </div>
+                <canvas id="reg-loss-canvas" aria-label="平方误差和随参数变化的抛物线，谷底为最优参数"></canvas>
+              </div>
+
+              <div class="reg-controls">
+                <label class="slider-label" for="regSlider"><span id="regSliderLabel">截距 a</span><output id="regSliderOut">—</output></label>
+                <input class="range" type="range" id="regSlider" min="0" max="1" step="0.001" value="0.5" aria-label="调节截距或斜率">
+                <div class="reg-actions">
+                  <button class="btn btn-primary btn-sm" id="regAuto" type="button">自动求最优</button>
+                  <button class="btn btn-outline btn-sm" id="regNewData" type="button">换一组数据</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="lab-footnote">
+            <span class="pulse-dot"></span>
+            <p id="regFootnote">平移时，残差均值 \(\bar e=\bar y-(a+\hat b\bar x)\) 衡量直线偏离重心多少；\(\bar e=0\) 时平方误差和最小。</p>
+          </div>
+        </div>
+
+        <div class="hinge-banner reveal">
+          <div class="hinge-text">
+            <span class="note-tag">点斜式改写</span>
+            <h3>重心，就是回归直线的转轴</h3>
+            <p>把 \(\hat a=\bar y-\hat b\bar x\) 代回方程，截距消失了：回归只剩下“过重心”与“斜率”两件事。</p>
+          </div>
+          <div class="hinge-formula">
+            \[ \hat y-\bar y=\hat\beta_1\,(x-\bar x),\qquad \hat\beta_1=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2}=\frac{S_{xy}}{S_{xx}}. \]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 03 PROOF THEATRE -->
+    <section class="section section-dark proof-theatre" id="proof">
+      <div class="container">
+        <header class="section-head section-head-dark reveal">
+          <div class="sec-meta">
+            <span class="sec-no">03</span><span class="sec-line"></span>
+            <span class="sec-kicker">证明剧场 · PROOF THEATRE</span>
+          </div>
+          <h2>把直觉，写成<span class="nowrap"><span class="accent-warm">无懈可击</span>的等式</span></h2>
+          <p class="lede">同一个结论，三种视角：微积分的一阶条件、代数的配方分解、高维几何的正交投影。它们最后说的是同一句话。</p>
+        </header>
+
+        <div class="proof-workbench reveal">
+          <div class="proof-tabs" role="tablist" aria-label="选择证明方法" aria-orientation="vertical">
+            <button class="proof-tab active" type="button" role="tab" id="proof-tab-derivative" aria-controls="proof-panel-derivative" aria-selected="true" data-proof="derivative">
+              <span class="tab-no">01</span>
+              <span class="tab-body"><strong>偏导法</strong><small>一阶条件 · 分析视角</small></span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="proof-tab" type="button" role="tab" id="proof-tab-decomp" aria-controls="proof-panel-decomp" aria-selected="false" tabindex="-1" data-proof="decomp">
+              <span class="tab-no">02</span>
+              <span class="tab-body"><strong>配方法</strong><small>平移 + 旋转 · 代数视角</small></span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="proof-tab" type="button" role="tab" id="proof-tab-projection" aria-controls="proof-panel-projection" aria-selected="false" tabindex="-1" data-proof="projection">
+              <span class="tab-no">03</span>
+              <span class="tab-body"><strong>正交投影</strong><small>残差 ⊥ 常数向量 · 几何视角</small></span>
+              <span class="tab-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <div class="proof-tab-note">
+              <strong>三种证明的公共内核</strong><br>
+              最小二乘的残差向量 \(e\) 必须与常数向量 \(\mathbf 1\) 正交，也就是 \(\sum e_i=0\)。这正等价于“直线经过平均值中心”。
+            </div>
+          </div>
+
+          <div class="proof-panels">
+            <!-- Proof 1 -->
+            <article class="proof-panel active" id="proof-panel-derivative" role="tabpanel" aria-labelledby="proof-tab-derivative">
+              <div class="proof-panel-head">
+                <div>
+                  <span class="proof-kicker">证法一 · 微积分</span>
+                  <h3>对截距求偏导：平均残差必须为零</h3>
+                </div>
+                <span class="proof-stamp">ANALYSIS</span>
+              </div>
+
+              <div class="proof-body">
+                <div class="setup-box">
+                  <p>设样本为 \((x_1,y_1),\dots,(x_n,y_n)\)，回归直线为 \(\hat y_i=a+bx_i\)，残差为 \(e_i=y_i-\hat y_i\)。最小二乘的目标是</p>
+                  \[ Q(a,b)=\sum_{i=1}^n (y_i-a-bx_i)^2=\sum_{i=1}^n e_i^2. \]
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">1</span>
+                  <div>
+                    <h4>对截距 \(a\) 求偏导，并令其为零</h4>
+                    \[ \frac{\partial Q}{\partial a}=-2\sum_{i=1}^n(y_i-a-bx_i)=0 \iff \sum_{i=1}^n e_i=0. \]
+                    <p class="step-note">一阶条件的第一句话：残差之和为零，即平均残差 \(\bar e=0\)。模型不能系统性地偏高或偏低。</p>
+                  </div>
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">2</span>
+                  <div>
+                    <h4>展开求和，解出截距</h4>
+                    \[ \sum_{i=1}^n y_i-na-b\sum_{i=1}^n x_i=0 \implies a=\bar y-b\bar x. \]
+                    <p class="step-note">两边同除以 \(n\)，立刻得到 \(\bar y-a-b\bar x=0\)。</p>
+                  </div>
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">3</span>
+                  <div>
+                    <h4>把 \(x=\bar x\) 代入直线</h4>
+                    \[ \hat y(\bar x)=a+b\bar x=(\bar y-b\bar x)+b\bar x=\bar y. \]
+                    <p class="step-note">所以回归直线必过平均值中心 \((\bar x,\bar y)\)，并且这一结论对任意斜率 \(b\) 都成立：只要截距取最优，直线就绕着重心。</p>
+                  </div>
+                </div>
+
+                <div class="proof-highlight">
+                  <span class="hl-icon">∴</span>
+                  <p><strong>结论：</strong>直线过重心，不是巧合，而是“截距最优”的直接翻译——\(\partial Q/\partial a=0\iff \bar e=0\iff a+b\bar x=\bar y\)。</p>
+                </div>
+
+                <div class="rigor-grid">
+                  <div class="rigor-card">
+                    <h5>斜率由第二个方程确定</h5>
+                    \[ \frac{\partial Q}{\partial b}=0 \implies \hat b=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}. \]
+                    <p>需 \(S_{xx}>0\)，即 \(x_i\) 不全相同。</p>
+                  </div>
+                  <div class="rigor-card">
+                    <h5>为什么是全局最小？</h5>
+                    \[ H=\nabla^2 Q=2\begin{pmatrix}n & \sum x_i\\ \sum x_i & \sum x_i^2\end{pmatrix},\quad \det H=4nS_{xx}>0. \]
+                    <p>\(H\) 正定 \(\Rightarrow Q\) 严格凸 \(\Rightarrow\) 驻点即唯一全局最小值点。</p>
+                  </div>
+                </div>
+                <p class="proof-lab-link"><span>对应实验</span>锁住斜率，在实验 02 的「平移」模式里上下拖动直线：只有经过 \((\bar x,\bar y)\) 时，残差均值 \(\bar e\) 才归零。</p>
+              </div>
+            </article>
+
+            <!-- Proof 2 -->
+            <article class="proof-panel" id="proof-panel-decomp" role="tabpanel" aria-labelledby="proof-tab-decomp" hidden>
+              <div class="proof-panel-head">
+                <div>
+                  <span class="proof-kicker">证法二 · 代数配方</span>
+                  <h3>先平移，再旋转：两个非负项各司其职</h3>
+                </div>
+                <span class="proof-stamp">ALGEBRA</span>
+              </div>
+
+              <div class="proof-body">
+                <div class="setup-box">
+                  <p>把每个残差拆成“中心化部分”与“整体偏移”两部分：</p>
+                  \[ y_i-a-bx_i=\underbrace{\big[(y_i-\bar y)-b(x_i-\bar x)\big]}_{u_i}+\underbrace{\big[(\bar y-b\bar x)-a\big]}_{\delta}. \]
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">1</span>
+                  <div>
+                    <h4>平方求和，交叉项恰好消失</h4>
+                    \[ \sum_{i=1}^n u_i=\sum_{i=1}^n(y_i-\bar y)-b\sum_{i=1}^n(x_i-\bar x)=0-0=0. \]
+                    \[ Q(a,b)=\sum_{i=1}^n(u_i+\delta)^2=\sum_{i=1}^n u_i^2+2\delta\underbrace{\sum_{i=1}^n u_i}_{=0}+n\delta^2. \]
+                  </div>
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">2</span>
+                  <div>
+                    <h4>先平移：让第二项归零</h4>
+                    \[ Q(a,b)=\sum_{i=1}^n\big[(y_i-\bar y)-b(x_i-\bar x)\big]^2+n\big[a-(\bar y-b\bar x)\big]^2. \]
+                    <p class="step-note">第一项与 \(a\) 无关。第二项非负，且仅在 \(a=\bar y-b\bar x\)，也就是直线经过 \((\bar x,\bar y)\) 时取到 \(0\)。</p>
+                  </div>
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">3</span>
+                  <div>
+                    <h4>再旋转：对斜率 \(b\) 求导</h4>
+                    \[ \frac{\mathrm d}{\mathrm db}\sum_{i=1}^n\big[(y_i-\bar y)-b(x_i-\bar x)\big]^2=0 \implies \hat b=\frac{S_{xy}}{S_{xx}}. \]
+                    <p class="step-note">二阶导数为 \(2S_{xx}>0\)，所以这是唯一谷底；即使斜率固定为其他值，只要截距自由，最优直线仍过重心。</p>
+                  </div>
+                </div>
+
+                <div class="rigor-card rigor-wide">
+                  <h5>顺带得到最小残差平方和与决定系数</h5>
+                  \[ \mathrm{SSE}_{\min}=S_{yy}-\frac{S_{xy}^2}{S_{xx}}=(1-r^2)S_{yy},\qquad R^2=1-\frac{\mathrm{SSE}}{\mathrm{SST}}=r^2, \]
+                  <p>其中 \(S_{yy}=\sum(y_i-\bar y)^2\)，\(r=S_{xy}/\sqrt{S_{xx}S_{yy}}\) 是样本相关系数。平方误差和因此可以写成完全平方：</p>
+                  \[ \mathrm{SSE}(b)=\mathrm{SSE}_{\min}+S_{xx}(b-\hat b)^2. \]
+                </div>
+
+                <div class="proof-highlight">
+                  <span class="hl-icon">✓</span>
+                  <p><strong>与实验 02 一一对应：</strong>「平移」模式在最小化第二项 \(n(a-a^*)^2\)；「旋转」模式在最小化第一项 \(S_{xx}(b-\hat b)^2\)。</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proof 3 -->
+            <article class="proof-panel" id="proof-panel-projection" role="tabpanel" aria-labelledby="proof-tab-projection" hidden>
+              <div class="proof-panel-head">
+                <div>
+                  <span class="proof-kicker">证法三 · 高维几何</span>
+                  <h3>回归，是一次正交投影</h3>
+                </div>
+                <span class="proof-stamp">GEOMETRY</span>
+              </div>
+
+              <div class="proof-body">
+                <div class="setup-box">
+                  <p>把整列数据看成 \(\mathbb R^n\) 中的向量：\(y=(y_1,\dots,y_n)^\top\)，\(\mathbf 1=(1,\dots,1)^\top\)，\(x=(x_1,\dots,x_n)^\top\)。带截距的回归，就是用 \(\operatorname{span}\{\mathbf 1,x\}\) 去逼近 \(y\)：</p>
+                  \[ \hat y=a\mathbf 1+bx,\qquad e=y-\hat y. \]
+                </div>
+
+                <div class="projection-grid">
+                  <div class="projection-copy">
+                    <div class="proof-step">
+                      <span class="proof-step-no">1</span>
+                      <div>
+                        <h4>残差同时垂直于两个方向</h4>
+                        <p>最小二乘让 \(\hat y\) 成为 \(y\) 在平面 \(\operatorname{span}\{\mathbf 1,x\}\) 上的正交投影，因此</p>
+                        \[ e\perp\mathbf 1,\qquad e\perp x. \]
+                      </div>
+                    </div>
+                    <div class="proof-step">
+                      <span class="proof-step-no">2</span>
+                      <div>
+                        <h4>只用 \(e\perp\mathbf 1\)，就得到“过重心”</h4>
+                        \[ e^\top\mathbf 1=0 \iff \sum_{i=1}^n e_i=0 \iff \bar y-(a+b\bar x)=0. \]
+                        <p class="step-note">即 \(a+b\bar x=\bar y\)：直线经过 \((\bar x,\bar y)\)。截距把这个“均值方向”完全吸收。</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <figure class="projection-figure">
+                    <svg viewBox="0 0 440 300" role="img" aria-label="正交投影示意图：y_c 投影到 x_c 方向得到 b x_c，残差 e 垂直于 x_c">
+                      <defs>
+                        <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#6BC0B4"/></marker>
+                        <marker id="arrowWarm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#F3A173"/></marker>
+                        <marker id="arrowDim" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#8C9A94"/></marker>
+                      </defs>
+                      <line x1="58" y1="244" x2="408" y2="244" stroke="#8C9A94" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#arrowDim)"/>
+                      <text x="300" y="274" fill="#A9B6B0" font-size="12" font-family="JetBrains Mono, monospace">中心化平面 ⊥ 1</text>
+                      <line x1="58" y1="244" x2="54" y2="28" stroke="#F3A173" stroke-width="1.4" stroke-dasharray="4 6" marker-end="url(#arrowWarm)"/>
+                      <text x="24" y="26" fill="#F3A173" font-size="12" font-family="JetBrains Mono, monospace">1</text>
+                      <line x1="58" y1="244" x2="330" y2="86" stroke="#6BC0B4" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+                      <text x="186" y="142" fill="#8ED4CA" font-size="14" font-style="italic" font-family="Georgia, serif">y_c</text>
+                      <line x1="58" y1="244" x2="330" y2="244" stroke="#F5EFE2" stroke-width="3.6" marker-end="url(#arrowWarm)"/>
+                      <text x="172" y="232" fill="#F5EFE2" font-size="13.5" font-family="JetBrains Mono, monospace">b x_c</text>
+                      <line x1="330" y1="244" x2="330" y2="90" stroke="#F3A173" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arrowWarm)"/>
+                      <text x="344" y="172" fill="#F3A173" font-size="14" font-style="italic" font-family="Georgia, serif">e</text>
+                      <path d="M330 226 h18 v18" fill="none" stroke="#F5EFE2" stroke-width="1.6"/>
+                      <circle cx="58" cy="244" r="4.5" fill="#11211D" stroke="#F5EFE2" stroke-width="2"/>
+                      <text x="38" y="268" fill="#A9B6B0" font-size="12" font-family="JetBrains Mono, monospace">O</text>
+                      <text x="58" y="42" fill="#F5EFE2" font-size="12.5" font-family="JetBrains Mono, monospace">y_c = b x_c + e</text>
+                    </svg>
+                    <figcaption>中心化后：\(y_c\) 向 \(x_c\) 方向投影得到 \(\hat b\,x_c\)，残差 \(e\perp x_c\)。</figcaption>
+                  </figure>
+                </div>
+
+                <div class="proof-step">
+                  <span class="proof-step-no">3</span>
+                  <div>
+                    <h4>中心化坐标：斜率是投影系数，勾股定理就是方差分解</h4>
+                    \[ x_c=x-\bar x\mathbf 1,\quad y_c=y-\bar y\mathbf 1,\qquad \hat b=\frac{x_c^\top y_c}{x_c^\top x_c}=\frac{S_{xy}}{S_{xx}}. \]
+                    \[ \underbrace{\|y_c\|^2}_{\mathrm{SST}}=\underbrace{\|\hat b\,x_c\|^2}_{\mathrm{SSR}}+\underbrace{\|e\|^2}_{\mathrm{SSE}},\qquad R^2=\frac{\mathrm{SSR}}{\mathrm{SST}}=r^2. \]
+                  </div>
+                </div>
+
+                <div class="proof-highlight">
+                  <span class="hl-icon">⊥</span>
+                  <p><strong>一句话总结：</strong>过重心来自 \(e\perp\mathbf 1\)（平均残差为零）；最优斜率来自 \(e\perp x_c\)（中心化后的正交投影）。若模型不含截距，就少了 \(e\perp\mathbf 1\) 这条约束，直线一般不再经过重心。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 04 PROBABILITY -->
+    <section class="section section-probability" id="probability">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="sec-meta">
+            <span class="sec-no">04</span><span class="sec-line"></span>
+            <span class="sec-kicker">概率统计之眼 · PROBABILITY &amp; STATISTICS</span>
+          </div>
+          <h2>平均数，<span class="nowrap">为什么值得<span class="accent">托付</span>？</span></h2>
+          <p class="lede">最小二乘解释了平均数的“最优”，概率统计则回答它的“可信”：当数据来自随机抽样，样本均值 \(\bar X\) 凭什么代表总体期望 \(\mu\)？</p>
+        </header>
+
+        <!-- LAB 03 -->
+        <div class="lab-card lab-card-sampling reveal" id="labSampling">
+          <div class="lab-top">
+            <div class="lab-heading">
+              <span class="lab-tag"><i></i>互动实验 03</span>
+              <h3>样本均值，会落在哪里？</h3>
+              <p>总体可以右偏、可以双峰，单次抽样往往很偏；但样本均值的分布，始终围着 \(\mu\) 收紧。</p>
+            </div>
+          </div>
+
+          <div class="sampling-toolbar">
+            <div class="tb-group">
+              <span class="tb-label">总体分布</span>
+              <div class="seg-control" id="popSwitch" role="group" aria-label="选择总体分布">
+                <button type="button" class="seg-btn active" data-pop="skew">右偏总体</button>
+                <button type="button" class="seg-btn" data-pop="bimodal">双峰总体</button>
+                <button type="button" class="seg-btn" data-pop="uniform">均匀总体</button>
+              </div>
+            </div>
+            <div class="tb-group tb-n">
+              <label class="tb-label" for="sampleNSlider"><span>样本容量 n</span><output id="sampleNOut">12</output></label>
+              <input class="range" type="range" id="sampleNSlider" min="2" max="60" step="1" value="12">
+            </div>
+            <div class="tb-actions">
+              <button class="btn btn-primary btn-sm" id="sampBatch" type="button">抽 200 组</button>
+              <button class="btn btn-outline btn-sm" id="sampOne" type="button">抽 1 组</button>
+              <button class="btn btn-text btn-sm" id="sampClear" type="button">清空</button>
+            </div>
+          </div>
+
+          <div class="sampling-grid">
+            <div class="sampling-panel pop-panel">
+              <div class="sp-head">
+                <div>
+                  <span class="panel-tag plain">POPULATION</span>
+                  <h4 id="popTitle">总体分布 · 右偏</h4>
+                </div>
+                <span class="pop-meta" id="popMeta">μ = 2.50 · σ = 1.94</span>
+              </div>
+              <canvas id="pop-canvas" aria-label="总体分布曲线与总体均值 μ"></canvas>
+              <p class="sp-note" id="popNote">单个样本 Xᵢ 的分布明显右偏，大多数值挤在左侧，但期望 μ 仍是 2.50。</p>
+              <div class="se-formula">
+                \[ \begin{aligned}\mathbb E(\bar X)&=\mu\\[2pt] \operatorname{SE}(\bar X)&=\frac{\sigma}{\sqrt n}\end{aligned} \]
+              </div>
+            </div>
+
+            <div class="sampling-panel hist-panel">
+              <div class="sp-head">
+                <div>
+                  <span class="panel-tag plain">SAMPLING DISTRIBUTION</span>
+                  <h4>样本均值 X̄ 的分布</h4>
+                </div>
+                <div class="chart-legend">
+                  <span><i class="lg-bar"></i>模拟频数</span>
+                  <span><i class="lg-line"></i>理论曲线 N(μ, σ²/n)</span>
+                </div>
+              </div>
+              <canvas id="hist-canvas" aria-label="样本均值的模拟直方图与理论正态曲线对比"></canvas>
+              <div class="samp-metrics">
+                <div class="metric"><span class="metric-label">已模拟</span><strong><span id="sampCount">0</span><small> 组</small></strong></div>
+                <div class="metric"><span class="metric-label">样本均值的平均</span><strong id="sampMean">—</strong></div>
+                <div class="metric"><span class="metric-label">理论标准误 σ/√n</span><strong id="sampSE">—</strong></div>
+                <div class="metric"><span class="metric-label">实际标准差</span><strong id="sampSD">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-footnote">
+            <span class="pulse-dot"></span>
+            <p>拖动 \(n\)，看直方图如何变窄：<strong>中心不动，宽度按 \(1/\sqrt n\) 收缩</strong>。这是大数定律的“形状”，也是中心极限定理的起点。</p>
+          </div>
+        </div>
+
+        <!-- FOUR REASONS -->
+        <div class="stat-grid">
+          <article class="stat-card reveal">
+            <div class="stat-head"><span class="stat-no">01</span><span class="stat-tag">无偏 · UNBIASED</span></div>
+            <h3>不系统偏高，也不系统偏低</h3>
+            <div class="stat-formula">\[ \mathbb E(\bar X)=\frac1n\sum_{i=1}^n\mathbb E(X_i)=\frac1n\cdot n\mu=\mu \]</div>
+            <p>只要每个 \(X_i\) 的期望是 \(\mu\)、抽样是随机的，样本均值的期望就精确等于总体均值。它不是“每次都中”，而是“平均而言不偏”。</p>
+            <div class="stat-visual" aria-hidden="true">
+              <svg class="viz-svg" viewBox="0 0 320 74">
+                <line x1="18" y1="38" x2="302" y2="38" stroke="rgba(20,35,31,.14)" stroke-width="1.2" stroke-dasharray="3 5"/>
+                <line x1="160" y1="8" x2="160" y2="64" stroke="#D9552A" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <circle cx="160" cy="38" r="25" fill="none" stroke="rgba(28,107,99,.2)" stroke-width="1.3"/>
+                <circle cx="160" cy="38" r="13" fill="none" stroke="rgba(28,107,99,.36)" stroke-width="1.3"/>
+                <g fill="#1C6B63">
+                  <circle cx="122" cy="24" r="3.4"/><circle cx="190" cy="18" r="3.4"/><circle cx="212" cy="42" r="3.4"/>
+                  <circle cx="138" cy="54" r="3.4"/><circle cx="188" cy="57" r="3.4"/><circle cx="102" cy="45" r="3.4"/>
+                  <circle cx="176" cy="38" r="3.4"/><circle cx="145" cy="20" r="3.4"/><circle cx="221" cy="26" r="3.4"/>
+                </g>
+                <circle cx="160" cy="38" r="5.4" fill="#D9552A"/>
+                <text x="169" y="17" class="viz-label">μ</text>
+                <text x="18" y="68">样本均值围绕 μ 摆动，期望恰好落在 μ</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card reveal" style="--reveal-delay:.06s">
+            <div class="stat-head"><span class="stat-no">02</span><span class="stat-tag">一致 · CONSISTENT</span></div>
+            <h3>样本越多，越靠近真相</h3>
+            <div class="stat-formula">\[ \bar X_n\xrightarrow{\;P\;}\mu\quad(n\to\infty) \]</div>
+            <p>辛钦大数定律：独立同分布、期望有限，样本均值就依概率收敛到 \(\mu\)。若方差有限，切比雪夫不等式给出具体的收敛速度：</p>
+            <div class="stat-formula slim">\[ \mathbb P\big(|\bar X-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\,\varepsilon^2}\longrightarrow 0 \]</div>
+            <div class="stat-visual" aria-hidden="true">
+              <svg class="viz-svg" viewBox="0 0 320 76">
+                <line x1="20" y1="48" x2="300" y2="48" stroke="#D9552A" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <text x="276" y="39" class="viz-label warm">μ</text>
+                <path d="M20 18 L28 58 L36 26 L44 54 L52 32 L60 50 L68 38 L76 53 L84 40 L92 46 L100 43 L108 50 L116 45 L124 49 L132 44 L140 48 L148 46 L156 49 L164 47 L172 48 L180 46 L188 48 L196 47 L204 48 L212 47 L220 48 L228 47 L236 48 L244 48 L252 47 L260 48 L268 48 L276 48 L284 48 L292 48 L300 48" fill="none" stroke="#1C6B63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="20" y="70">n = 1</text>
+                <text x="286" y="70">n → ∞</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card reveal" style="--reveal-delay:.04s">
+            <div class="stat-head"><span class="stat-no">03</span><span class="stat-tag">有效 · EFFICIENT</span></div>
+            <h3>平均，把方差缩小 n 倍</h3>
+            <div class="stat-formula">\[ \operatorname{Var}(\bar X)=\frac{\sigma^2}{n},\qquad \operatorname{Var}(X_i)=\sigma^2 \]</div>
+            <p>独立让方差可以直接相加。在正态总体 \(N(\mu,\sigma^2)\) 下，\(\bar X\) 的方差 \(\sigma^2/n\) 恰好达到 Cramér–Rao 下界，因此它是一致最小方差无偏估计（UMVUE）。</p>
+            <div class="stat-visual">
+              <div class="eff-bars" aria-hidden="true">
+                <div class="eff-row"><span>n = 1</span><div class="eff-track"><i style="width:100%"></i></div><b>σ</b></div>
+                <div class="eff-row"><span>n = 4</span><div class="eff-track"><i style="width:50%"></i></div><b>σ/2</b></div>
+                <div class="eff-row"><span>n = 9</span><div class="eff-track"><i style="width:33.3%"></i></div><b>σ/3</b></div>
+                <div class="eff-row"><span>n = 16</span><div class="eff-track"><i style="width:25%"></i></div><b>σ/4</b></div>
+              </div>
+              <p class="viz-caption">抽样分布的宽度 ∝ 1/√n：想精确一倍，样本量要变成四倍。</p>
+            </div>
+          </article>
+
+          <article class="stat-card reveal" style="--reveal-delay:.1s">
+            <div class="stat-head"><span class="stat-no">04</span><span class="stat-tag">极大似然 · MLE</span></div>
+            <h3>正态噪声下，它自然浮现</h3>
+            <div class="stat-formula">\[ \ell(\mu,\sigma^2)=-\frac n2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2 \]</div>
+            <p>对 \(\mu\) 求导并令其为零：</p>
+            <div class="stat-formula slim">\[ \frac{\partial\ell}{\partial\mu}=\frac1{\sigma^2}\sum_{i=1}^n(x_i-\mu)=0 \iff \hat\mu_{\mathrm{MLE}}=\bar x \]</div>
+            <p>最大化似然，等价于最小化平方和。给回归模型加上正态误差，极大似然与最小二乘就是同一件事——回归直线也因此过重心。</p>
+            <div class="stat-visual" aria-hidden="true">
+              <svg class="viz-svg" viewBox="0 0 320 72">
+                <path d="M22 58 C 92 58, 106 12, 160 12 C 214 12, 228 58, 298 58" fill="rgba(28,107,99,.08)" stroke="#1C6B63" stroke-width="2"/>
+                <line x1="160" y1="8" x2="160" y2="60" stroke="#D9552A" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="160" cy="12" r="4.2" fill="#D9552A"/>
+                <g fill="#5E6C66">
+                  <circle cx="72" cy="58" r="2.6"/><circle cx="94" cy="58" r="2.6"/><circle cx="118" cy="58" r="2.6"/>
+                  <circle cx="142" cy="58" r="2.6"/><circle cx="188" cy="58" r="2.6"/><circle cx="214" cy="58" r="2.6"/><circle cx="248" cy="58" r="2.6"/>
+                </g>
+                <text x="168" y="24" class="viz-label warm">μ̂ = x̄</text>
+                <text x="22" y="70">让它最高的位置，正是样本的平均</text>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <div class="law-grid">
+          <div class="law-card law-card-dark reveal">
+            <span class="law-icon">BLUE</span>
+            <div>
+              <h3>Gauss–Markov 定理</h3>
+              <p>在线性回归中，若误差零均值、同方差、互不相关，最小二乘估计 \((\hat a,\hat b)\) 在所有线性无偏估计中方差最小（Best Linear Unbiased Estimator）。若再假设误差服从正态分布，它同时还是极大似然估计。</p>
+            </div>
+          </div>
+          <div class="law-card reveal" style="--reveal-delay:.06s">
+            <span class="law-icon warm">E[Y]</span>
+            <div>
+              <h3>总体回归，也过总体重心</h3>
+              <p>若 \(Y=a+bX+\varepsilon\) 且 \(\mathbb E(\varepsilon)=0\)，两边取期望得 \(\mathbb E(Y)=a+b\,\mathbb E(X)\)。总体回归直线穿过 \((\mathbb E X,\mathbb E Y)\)；样本版本只是用样本重心 \((\bar x,\bar y)\) 替换了它。最小二乘所做的，正是对条件期望 \(\mathbb E(Y\mid X)\) 的线性逼近。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="nuance-grid">
+          <div class="nuance-copy reveal">
+            <span class="note-tag">边界与辨析</span>
+            <h3>平均数不是“万能代表”</h3>
+            <p>它之所以成为默认，是因为我们默认用<strong>平方误差</strong>丈量世界。换一把尺子，最佳代表就会换人。</p>
+            <p>理解这一点，比背下“平均数”三个字更重要：<strong>先问损失函数，再谈最优代表。</strong></p>
+          </div>
+          <div class="loss-table-wrap reveal" style="--reveal-delay:.08s">
+            <table class="loss-table">
+              <thead>
+                <tr><th>你在意什么</th><th>损失函数</th><th>最优代表</th><th>典型场景</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td data-label="你在意什么">大偏差特别痛</td>
+                  <td data-label="损失函数">\(\sum(x_i-c)^2\) <span class="tbl-tag">L2</span></td>
+                  <td data-label="最优代表"><span><strong>平均数</strong> \(\bar x\)</span></td>
+                  <td data-label="典型场景">期望、方差、最小二乘、正态噪声</td>
+                </tr>
+                <tr>
+                  <td data-label="你在意什么">只关心距离</td>
+                  <td data-label="损失函数">\(\sum|x_i-c|\) <span class="tbl-tag">L1</span></td>
+                  <td data-label="最优代表"><strong>中位数</strong></td>
+                  <td data-label="典型场景">含离群值、稳健统计、分位数回归</td>
+                </tr>
+                <tr>
+                  <td data-label="你在意什么">只看对错</td>
+                  <td data-label="损失函数">\(\sum \mathbf 1[c\ne x_i]\) <span class="tbl-tag">0‑1</span></td>
+                  <td data-label="最优代表"><strong>众数</strong></td>
+                  <td data-label="典型场景">类别数据、投票、推荐</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 05 SANDBOX -->
+    <section class="section section-sandbox" id="sandbox">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="sec-meta">
+            <span class="sec-no">05</span><span class="sec-line"></span>
+            <span class="sec-kicker">开放沙盒 · PLAYGROUND</span>
+          </div>
+          <h2>亲手拨动，<span class="accent nowrap">制造一条回归线</span></h2>
+          <p class="lede">数据由你定义。拖动散点、双击空白添加、选中后按 Delete 删除——观察重心和回归直线怎样像被一根无形的轴连在一起。</p>
+        </header>
+
+        <!-- LAB 04 -->
+        <div class="lab-card lab-card-sandbox reveal" id="labSandbox">
+          <div class="lab-top">
+            <div class="lab-heading">
+              <span class="lab-tag"><i></i>互动实验 04</span>
+              <h3>自由散点沙盒</h3>
+              <p>拖动数据点；双击空白处或点击「添加点」新增；选中后按 Delete 删除。</p>
+            </div>
+            <div class="preset-control" role="group" aria-label="选择沙盒预设数据">
+              <button type="button" class="chip-btn active" data-sb-preset="class">课堂样本</button>
+              <button type="button" class="chip-btn" data-sb-preset="outlier">加一个离群点</button>
+              <button type="button" class="chip-btn" data-sb-preset="flat">几乎不相关</button>
+              <button type="button" class="chip-btn" data-sb-preset="random">随机一组</button>
+            </div>
+          </div>
+
+          <div class="sandbox-stage">
+            <div class="canvas-panel sb-canvas-panel">
+              <div class="panel-tag"><span>FIG. 04</span><span class="tag-text">你的数据 · 实时最小二乘拟合</span></div>
+              <div class="state-badge" id="sbBadge"><i></i><span>拖动数据点试试</span></div>
+              <canvas id="sandbox-canvas" tabindex="0" aria-label="可交互的散点沙盒：拖动点改变回归直线，双击空白添加点，Delete 删除选中点"></canvas>
+              <div class="canvas-legend">
+                <span><i class="lg-dot teal"></i>数据点（可拖动）</span>
+                <span><i class="lg-dot orange"></i>重心 (x̄, ȳ)</span>
+                <span><i class="lg-square"></i>方块面积 ∝ e<sub>i</sub>²</span>
+              </div>
+            </div>
+
+            <aside class="sb-side">
+              <div class="sb-eq-card">
+                <span class="reg-eq-label">实时回归方程</span>
+                <div class="sb-eq" id="sbEquation"></div>
+                <div class="sb-eq-sub" id="sbPointSlope"></div>
+              </div>
+
+              <div class="sb-metrics">
+                <div class="metric"><span class="metric-label">样本量 n</span><strong id="sbN">—</strong></div>
+                <div class="metric"><span class="metric-label">重心 (x̄, ȳ)</span><strong id="sbCenter">—</strong></div>
+                <div class="metric"><span class="metric-label">斜率 b̂</span><strong id="sbSlope">—</strong></div>
+                <div class="metric"><span class="metric-label">相关系数 r</span><strong id="sbR">—</strong></div>
+                <div class="metric"><span class="metric-label">决定系数 R²</span><strong id="sbR2">—</strong></div>
+                <div class="metric"><span class="metric-label">平方误差和 SSE</span><strong id="sbSSE">—</strong></div>
+              </div>
+
+              <div class="sb-actions">
+                <button class="btn btn-outline btn-sm" id="sbAdd" type="button">＋ 添加点</button>
+                <button class="btn btn-outline btn-sm" id="sbDelete" type="button" disabled>删除选中点</button>
+                <button class="btn btn-text btn-sm" id="sbReset" type="button">恢复初始数据</button>
+              </div>
+
+              <div class="sb-tip">
+                <span class="tip-icon">i</span>
+                <p>试着把一个点拖得很远：重心会被拉过去，直线也会跟着倾斜——这就是最小二乘对离群点的敏感。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== CLOSING -->
+    <section class="closing" id="closing">
+      <div class="container">
+        <div class="closing-hero reveal">
+          <span class="folio">尾声 · EPILOGUE</span>
+          <h2>所谓回归，不过是把“平均数”<br>升级成了一条<span class="accent">会旋转的直线</span>。</h2>
+          <p>从一维的支点，到二维的转轴，再到概率世界里的无偏估计——三个看似不同的故事，最终都落在“让残差与常数方向正交”这一件事上。</p>
+        </div>
+
+        <div class="takeaway-grid">
+          <article class="takeaway reveal">
+            <span class="take-no">01</span>
+            <span class="take-tag">分析之眼 · CALCULUS</span>
+            <h3>截距的一阶条件 = 平均残差为零</h3>
+            <div class="take-math">\[ \frac{\partial Q}{\partial a}=0 \iff \sum_{i=1}^n e_i=0 \iff a+b\bar x=\bar y \]</div>
+            <p>不管斜率怎么变，只要截距取最优，最小二乘直线就一定穿过 \((\bar x,\bar y)\)。</p>
+          </article>
+
+          <article class="takeaway dark reveal" style="--reveal-delay:.07s">
+            <span class="take-no">02</span>
+            <span class="take-tag">几何之眼 · GEOMETRY</span>
+            <h3>回归，是中心化之后的正交投影</h3>
+            <div class="take-math">\[ \hat y-\bar y=\hat b\,(x-\bar x),\qquad e\perp\mathbf 1,\ e\perp x_c \]</div>
+            <p>把数据平移到重心为原点，直线只剩绕原点的旋转；斜率是投影系数，勾股定理就是 \(R^2\)。</p>
+          </article>
+
+          <article class="takeaway reveal" style="--reveal-delay:.14s">
+            <span class="take-no">03</span>
+            <span class="take-tag">统计之眼 · STATISTICS</span>
+            <h3>平均数是 L2 世界里的最佳常数估计</h3>
+            <div class="take-math">\[ c^{*}=\arg\min_c\sum_{i=1}^n(x_i-c)^2=\bar x \]</div>
+            <p>它是总体期望的无偏、一致、有效估计；在正态噪声下还是极大似然估计。换成 L1 或 0‑1 损失，代表就换成中位数或众数。</p>
+          </article>
+        </div>
+
+        <div class="boundary-block reveal">
+          <div class="boundary-head">
+            <span class="note-tag">边界与延伸</span>
+            <h3>结论成立，也有它的前提</h3>
+          </div>
+          <div class="boundary-grid">
+            <article>
+              <span class="b-no">A</span>
+              <h4>必须含截距项</h4>
+              <p>若强行令直线过原点 \(\hat y=bx\)，最优斜率为 \(b=\sum x_i y_i/\sum x_i^2\)，残差和一般不为零，直线也不必经过 \((\bar x,\bar y)\)。</p>
+            </article>
+            <article>
+              <span class="b-no">B</span>
+              <h4>加权最小二乘</h4>
+              <p>给每个点权重 \(w_i>0\)，最优直线经过<strong>加权重心</strong> \((\bar x_w,\bar y_w)\)，其中 \(\bar x_w=\sum w_i x_i/\sum w_i\)，\(\bar y_w=\sum w_i y_i/\sum w_i\)。</p>
+            </article>
+            <article>
+              <span class="b-no">C</span>
+              <h4>多元线性回归</h4>
+              <p>带截距的多元回归 \(\hat y=\hat\beta_0+\hat\beta_1x_1+\cdots+\hat\beta_px_p\) 同样经过样本质心 \((\bar x_1,\dots,\bar x_p,\bar y)\)。</p>
+            </article>
+            <article>
+              <span class="b-no">D</span>
+              <h4>离群值会拉扯一切</h4>
+              <p>均值与最小二乘都使用平方惩罚，对极端值敏感；当数据“脏”或重尾时，中位数回归、稳健回归或截尾均值更合适。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="final-quote reveal">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>让残差与常数向量正交，让直线穿过数据的重心。<br>最小二乘，把“平均”写成了几何。</p>
+          <div class="quote-formula">\[ \boxed{\;\sum_{i=1}^n e_i=0\quad\Longleftrightarrow\quad \hat y(\bar x)=\bar y\;} \]</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="index.html" aria-label="buff实验室 · 返回灵感列表">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="42" rx="11" fill="#F5EFE2"/>
+            <path d="M8 31 L36 13" stroke="#14231F" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="22" cy="22" r="5.4" fill="#D9552A" stroke="#14231F" stroke-width="2.6"/>
+            <path d="M22 28v7" stroke="#D9552A" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 4"/>
+          </svg>
+          <span class="brand-text"><strong>重心之约</strong><small>MATH EXHIBIT · 01</small></span>
+        </a>
+        <p>一场关于平均数、最小二乘与回归直线的可视化特展。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#mean">01 · 平均数</a>
+        <a href="#regression">02 · 回归线</a>
+        <a href="#proof">03 · 证明剧场</a>
+        <a href="#probability">04 · 概率统计</a>
+        <a href="#sandbox">05 · 开放沙盒</a>
+        <a href="#top">↑ 回到顶部</a>
+      </nav>
+      <div class="footer-note">
+        <p>图形与数值均在浏览器本地实时计算；公式由 KaTeX 排版，不依赖网络。</p>
+        <p>知识线索：一元最小二乘与正规方程、样本均值的性质、辛钦大数定律、极大似然估计、<span class="nowrap">Cramér–Rao</span> 不等式、<span class="nowrap">Gauss–Markov</span> 定理。</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>buff实验室 · 骨小老师 · Math is Fun</span>
+      <span>用最小二乘，把直觉变成证明。</span>
+    </div>
+  </footer>
+
+  
+  <script src="../gailv/assets/katex/katex.min.js"></script>
+  <script src="../gailv/assets/katex/auto-render.min.js"></script>
+  <script src="centroid.js"></script>
+  <script src="../assets/ip/widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"../"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+</body>
+</html>
