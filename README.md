@@ -38,9 +38,9 @@
 └── buff/                 buff实验室（做题小灵感）
     ├── index.html            灵感列表（磨砂玻璃卡片）
     ├── buff.css              列表页样式（含暗色适配）
-    ├── reflection.html       灵感 01：直线关于直线对称 · 一次矩阵乘法
-    ├── reflection.css / .js  该篇样式（含高级感皮肤与暗色）与交互脚本
-    └── （公式用 gailv/assets/katex 渲染）
+    ├── reflection.html       灵感 01：直线关于直线对称 · 一次矩阵乘法（reflection.css / .js）
+    ├── tangents.html         灵感 02：圆公切线问题研究 · 交互式几何专题（tangents.css / .js）
+    └── （新灵感沿用同一套皮肤：磨砂玻璃卡片 + 留白 + html.mf-dark 暗色；公式用 ../gailv/assets/katex）
 ```
 
 ## 约定

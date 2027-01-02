@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>圆公切线问题研究 · 交互式几何专题 | buff实验室 · 骨小老师</title>
+  <meta name="description" content="一份关于两圆公切线的交互式研究笔记：五种位置关系、外公切线与内公切线长公式的动画证明、互动实验室、例题精讲与随堂检测。">
+  <meta name="theme-color" content="#f3f1ec">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxNzI1MmQiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjM1IiByPSIxMi41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNmYxZTYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iMjkiIHI9IjguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzg0NTJjIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cGF0aCBkPSJNOCAxOSBMNTcgNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UwYjQ2MyIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <link rel="stylesheet" href="tangents.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script>try{if(localStorage.getItem("mf_dark")==="1")document.documentElement.classList.add("mf-dark");}catch(e){}</script>
+</head>
+<body id="top">
+
+
+  <!-- SVG 图标与标志 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 40 40">
+      <circle cx="14.5" cy="23" r="8.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <circle cx="27" cy="18.5" r="5.6" fill="none" stroke="#c8452c" stroke-width="2.6"/>
+      <path d="M3.5 12.5 L36.5 31" fill="none" stroke="#e0b463" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="buff实验室 · 返回灵感列表">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo-mark"></use></svg>
+        <span class="brand-text"><strong>buff实验室</strong><span>Buff Lab · 骨小老师</span></span>
+      </a>
+      <nav class="nav" aria-label="章节导航">
+        <a href="#concepts" data-nav="concepts">分类</a>
+        <a href="#lab" data-nav="lab">实验室</a>
+        <a href="#proofs" data-nav="proofs">证明</a>
+        <a href="#equations" data-nav="equations">方程</a>
+        <a href="#examples" data-nav="examples">例题</a>
+        <a href="#quiz" data-nav="quiz">检测</a>
+      </nav>
+      <a class="nav-cta" href="#lab">开始探究 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  </header>
+
+  <noscript><div class="noscript-note">本页的互动图形、证明动画与随堂检测需要启用 JavaScript；文字与证明内容仍可正常阅读。</div></noscript>
+
+  <main>
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-no">几何专题</span><span class="kicker-line" aria-hidden="true"></span><span>交互式研究笔记</span></p>
+          <h1 id="hero-title">
+            <span class="h1-top">圆公切线</span>
+            <span class="h1-bottom">问题研究<span class="h1-dot">。</span>
+              <svg class="h1-scribble" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true"><path d="M5 12 C 88 3, 196 3, 292 9 S 390 14, 415 6" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>
+            </span>
+          </h1>
+          <p class="hero-lead">两圆之间，最多藏着<strong>四条公切线</strong>。从位置关系出发，用<strong>同一个直角三角形</strong>贯通公切线的条数、长度与夹角——这是一份可以拖动、可以逐帧播放的几何研究笔记。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#lab">进入互动实验室 <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#proofs"><span class="btn-play" aria-hidden="true">▶</span> 观看证明动画</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>5</dt><dd>种位置关系</dd></div>
+            <div><dt>4</dt><dd>条公切线（最多）</dd></div>
+            <div><dt>2</dt><dd>条核心公式</dd></div>
+            <div><dt>3</dt><dd>个关键证明</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-board card graph-paper">
+            <div class="board-pill" id="heroRelation" data-rel="separate">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="heroRelationText">外离 · 4 条公切线</span>
+            </div>
+            <div class="auto-flag"><i aria-hidden="true"></i>自动演示</div>
+            <canvas id="heroCanvas" role="img" aria-label="两圆公切线动态演示：圆心距循环变化，公切线条数随之从 4 条变为 3、2、1、0 条，再恢复"></canvas>
+            <div class="board-legend">
+              <span><i class="swatch swatch-ink" aria-hidden="true"></i>外公切线</span>
+              <span><i class="swatch swatch-green" aria-hidden="true"></i>内公切线</span>
+              <span class="board-legend-note">自动循环演示</span>
+            </div>
+          </div>
+          <div class="formula-strip">
+            <div class="formula-note">
+              <span>外公切线长 · d ≥ |r₁ − r₂|</span>
+              <b>l<sub>外</sub> = √(d² − (r₁ − r₂)²)</b>
+            </div>
+            <div class="formula-note">
+              <span>内公切线长 · d ≥ r₁ + r₂</span>
+              <b>l<sub>内</sub> = √(d² − (r₁ + r₂)²)</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 研究问题 ===================== -->
+    <section class="questions" aria-labelledby="questions-title">
+      <div class="container questions-grid">
+        <div class="questions-intro">
+          <span class="mini-label">研究主线</span>
+          <h2 id="questions-title">三个问题，<br>一条逻辑链</h2>
+        </div>
+        <a class="question-card" href="#concepts">
+          <span class="q-no">Q1</span>
+          <div>
+            <h3>条数之谜</h3>
+            <p>两圆的位置关系，如何精确决定公切线的条数？</p>
+          </div>
+          <span class="q-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="question-card" href="#proofs" data-open-proof="ext">
+          <span class="q-no">Q2</span>
+          <div>
+            <h3>长度公式</h3>
+            <p>外公、内公切线的长度，能否统一用 d、r₁、r₂ 表示？</p>
+          </div>
+          <span class="q-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="question-card" href="#proofs" data-open-proof="centers">
+          <span class="q-no">Q3</span>
+          <div>
+            <h3>交点与比例</h3>
+            <p>两条外公切线交于何处？连心线为何平分夹角？</p>
+          </div>
+          <span class="q-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== 01 概念与分类 ===================== -->
+    <section class="section" id="concepts">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-no" aria-hidden="true">01</div>
+          <div class="section-heading">
+            <p class="eyebrow">概念与分类</p>
+            <h2>五种位置关系，<br>决定公切线的条数</h2>
+          </div>
+          <p class="section-lead">公切线，就是同时与两个圆相切的直线。分清“外公”与“内公”，再比较圆心距 <span class="m">d</span> 与 <span class="m">r₁ + r₂</span>、<span class="m">|r₁ − r₂|</span>，条数便一清二楚。</p>
+        </header>
+
+        <div class="definition-grid">
+          <div class="def-card card reveal">
+            <span class="def-label">定义 · 公切线</span>
+            <p>和两个圆都<strong>相切</strong>的直线，叫做<strong>公切线</strong>；两个切点间的线段，叫做<strong>公切线段</strong>。</p>
+            <ul class="def-list">
+              <li><i class="swatch swatch-ink" aria-hidden="true"></i><span><b>外公切线</b>：两圆在公切线的<strong>同侧</strong>。</span></li>
+              <li><i class="swatch swatch-green" aria-hidden="true"></i><span><b>内公切线</b>：两圆在公切线的<strong>异侧</strong>。</span></li>
+            </ul>
+            <p class="def-tip">提示：公切线是直线；题目中所求的“公切线长”，指的是两个切点之间公切线段的长。</p>
+          </div>
+          <div class="def-card card def-card-accent reveal" style="--delay: 90ms">
+            <span class="def-label">判定 · 先比距离</span>
+            <p>设两圆半径为 <span class="m">r₁、r₂</span>，圆心距为 <span class="m">d = O₁O₂</span>。把 <span class="m">d</span> 依次与 <span class="m">r₁ + r₂</span>、<span class="m">|r₁ − r₂|</span> 比较：</p>
+            <div class="rule-line">
+              <span>d &gt; r₁ + r₂ → 外离</span>
+              <span>d = r₁ + r₂ → 外切</span>
+              <span>|r₁ − r₂| &lt; d &lt; r₁ + r₂ → 相交</span>
+              <span>d = |r₁ − r₂| → 内切</span>
+              <span>d &lt; |r₁ − r₂| → 内含</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rel-grid" aria-label="五种位置关系与公切线条数">
+          <button class="rel-card reveal" type="button" data-preset="separate" style="--delay: 0ms" aria-label="外离，4 条公切线，点击载入互动实验室">
+            <span class="rel-fig graph-paper">
+              <canvas class="mini-canvas" data-rel="separate" aria-hidden="true"></canvas>
+              <span class="rel-count">4 条</span>
+            </span>
+            <span class="rel-body">
+              <span class="rel-title-row"><span class="rel-title">外离</span></span>
+              <span class="rel-cond">d &gt; r₁ + r₂</span>
+              <span class="rel-comp"><span class="rel-chip">外公 2</span><span class="rel-chip int">内公 2</span></span>
+              <span class="rel-cta"><span>在实验室中查看</span><span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+
+          <button class="rel-card reveal" type="button" data-preset="touch-out" style="--delay: 70ms" aria-label="外切，3 条公切线，点击载入互动实验室">
+            <span class="rel-fig graph-paper">
+              <canvas class="mini-canvas" data-rel="touch-out" aria-hidden="true"></canvas>
+              <span class="rel-count">3 条</span>
+            </span>
+            <span class="rel-body">
+              <span class="rel-title-row"><span class="rel-title">外切</span></span>
+              <span class="rel-cond">d = r₁ + r₂</span>
+              <span class="rel-comp"><span class="rel-chip">外公 2</span><span class="rel-chip int">内公 1</span></span>
+              <span class="rel-cta"><span>在实验室中查看</span><span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+
+          <button class="rel-card reveal" type="button" data-preset="intersect" style="--delay: 140ms" aria-label="相交，2 条公切线，点击载入互动实验室">
+            <span class="rel-fig graph-paper">
+              <canvas class="mini-canvas" data-rel="intersect" aria-hidden="true"></canvas>
+              <span class="rel-count">2 条</span>
+            </span>
+            <span class="rel-body">
+              <span class="rel-title-row"><span class="rel-title">相交</span></span>
+              <span class="rel-cond">|r₁ − r₂| &lt; d &lt; r₁ + r₂</span>
+              <span class="rel-comp"><span class="rel-chip">外公 2</span><span class="rel-chip none">内公 0</span></span>
+              <span class="rel-cta"><span>在实验室中查看</span><span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+
+          <button class="rel-card reveal" type="button" data-preset="touch-in" style="--delay: 210ms" aria-label="内切，1 条公切线，点击载入互动实验室">
+            <span class="rel-fig graph-paper">
+              <canvas class="mini-canvas" data-rel="touch-in" aria-hidden="true"></canvas>
+              <span class="rel-count">1 条</span>
+            </span>
+            <span class="rel-body">
+              <span class="rel-title-row"><span class="rel-title">内切</span></span>
+              <span class="rel-cond">d = |r₁ − r₂|　(r₁ ≠ r₂)</span>
+              <span class="rel-comp"><span class="rel-chip">外公 1</span><span class="rel-chip none">内公 0</span></span>
+              <span class="rel-cta"><span>在实验室中查看</span><span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+
+          <button class="rel-card reveal" type="button" data-preset="contained" style="--delay: 280ms" aria-label="内含，0 条公切线，点击载入互动实验室">
+            <span class="rel-fig graph-paper">
+              <canvas class="mini-canvas" data-rel="contained" aria-hidden="true"></canvas>
+              <span class="rel-count">0 条</span>
+            </span>
+            <span class="rel-body">
+              <span class="rel-title-row"><span class="rel-title">内含</span></span>
+              <span class="rel-cond">d &lt; |r₁ − r₂|</span>
+              <span class="rel-comp"><span class="rel-chip none">外公 0</span><span class="rel-chip none">内公 0</span></span>
+              <span class="rel-cta"><span>在实验室中查看</span><span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="insight-card reveal">
+          <div class="insight-icon" aria-hidden="true">?</div>
+          <div class="insight-copy">
+            <h3>为什么条数恰好是 4、3、2、1、0？</h3>
+            <p>把 <span class="m">d</span> 看作直角三角形的斜边：外公切线对应直角边 <span class="m">|r₁ − r₂|</span>，内公切线对应直角边 <span class="m">r₁ + r₂</span>。只有 <span class="m">d² − (r₁ − r₂)²</span> 或 <span class="m">d² − (r₁ + r₂)²</span> 非负，对应的公切线才存在；等于 0 时，两条切线恰好合并成一条。另有特例：<span class="m">d = 0</span> 且 <span class="m">r₁ = r₂</span> 时两圆重合，任意切线都是公切线，共 <b>无数条</b>。</p>
+          </div>
+          <a class="insight-link" href="#proofs">看公式的证明 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 互动实验室 ===================== -->
+    <section class="section section-lab" id="lab">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-no" aria-hidden="true">02</div>
+          <div class="section-heading">
+            <p class="eyebrow">互动实验室</p>
+            <h2>拖动两圆，<br>让公切线“长”出来</h2>
+          </div>
+          <p class="section-lead">调半径、拉距离，公切线会随之转动、合并、消失。打开叠加图层，还能看到公式背后的辅助直角三角形与两个位似中心。</p>
+        </header>
+
+        <div class="lab-grid">
+          <div class="lab-stage card graph-paper reveal">
+            <div class="stage-pill" id="labStagePill" data-rel="separate">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="labStageRelation">外离 · 4 条公切线</span>
+            </div>
+            <div class="stage-tip"><span class="tip-long">拖动圆 O₂ 可改变圆心距 d</span><span class="tip-short">拖动 O₂ 改变 d</span></div>
+            <div class="lab-canvas-holder">
+              <canvas id="labCanvas" aria-label="两圆公切线互动实验室：拖动圆 O2 或使用右侧滑块，观察公切线、条数、长度与夹角的变化"></canvas>
+            </div>
+            <div class="stage-legend">
+              <span><i class="swatch swatch-blue" aria-hidden="true"></i>圆 O₁</span>
+              <span><i class="swatch swatch-red" aria-hidden="true"></i>圆 O₂</span>
+              <span><i class="swatch swatch-ink" aria-hidden="true"></i>外公切线</span>
+              <span><i class="swatch swatch-green" aria-hidden="true"></i>内公切线</span>
+              <span><i class="swatch swatch-gold" aria-hidden="true"></i>辅助三角形 / 位似中心</span>
+            </div>
+          </div>
+
+          <aside class="lab-panel">
+            <div class="panel-card card reveal" style="--delay: 80ms">
+              <div class="panel-head">
+                <h3>参数调节</h3>
+                <button class="text-btn" id="labReset" type="button">重置</button>
+              </div>
+
+              <div class="slider-row" style="--slider-color: var(--blue)">
+                <div class="slider-top">
+                  <label for="r1Range">圆 O₁ 半径 <span class="sym">r₁</span></label>
+                  <output id="r1Out" for="r1Range">2.0</output>
+                </div>
+                <input class="range" type="range" id="r1Range" min="0.8" max="3.4" step="0.1" value="2.0">
+              </div>
+              <div class="slider-row" style="--slider-color: var(--red)">
+                <div class="slider-top">
+                  <label for="r2Range">圆 O₂ 半径 <span class="sym">r₂</span></label>
+                  <output id="r2Out" for="r2Range">3.2</output>
+                </div>
+                <input class="range" type="range" id="r2Range" min="0.8" max="3.4" step="0.1" value="3.2">
+              </div>
+              <div class="slider-row" style="--slider-color: var(--ink)">
+                <div class="slider-top">
+                  <label for="dRange">圆心距 <span class="sym">d = O₁O₂</span></label>
+                  <output id="dOut" for="dRange">8.4</output>
+                </div>
+                <input class="range" type="range" id="dRange" min="0" max="12" step="0.1" value="8.4">
+              </div>
+
+              <div class="preset-block">
+                <span class="mini-label">快速定位</span>
+                <div class="preset-grid">
+                  <button class="preset-btn is-current" type="button" data-preset="separate">外离</button>
+                  <button class="preset-btn" type="button" data-preset="touch-out">外切</button>
+                  <button class="preset-btn" type="button" data-preset="intersect">相交</button>
+                  <button class="preset-btn" type="button" data-preset="touch-in">内切</button>
+                  <button class="preset-btn" type="button" data-preset="contained">内含</button>
+                  <button class="preset-btn" type="button" data-preset="coincident">同心等圆</button>
+                </div>
+              </div>
+
+              <div class="toggle-block">
+                <span class="mini-label">显示叠加</span>
+                <div class="toggle-grid">
+                  <label class="toggle" id="tgIntWrap"><input type="checkbox" id="tgInt" checked><span class="toggle-ui" aria-hidden="true"></span><span>内公切线</span></label>
+                  <label class="toggle" id="tgSegWrap"><input type="checkbox" id="tgSeg" checked><span class="toggle-ui" aria-hidden="true"></span><span>公切线段</span></label>
+                  <label class="toggle" id="tgAuxWrap"><input type="checkbox" id="tgAux"><span class="toggle-ui" aria-hidden="true"></span><span>辅助直角三角形</span></label>
+                  <label class="toggle" id="tgHomWrap"><input type="checkbox" id="tgHom"><span class="toggle-ui" aria-hidden="true"></span><span>位似中心</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="readout reveal" style="--delay: 150ms">
+              <div class="readout-head">
+                <span class="ro-eyebrow">实时结论</span>
+                <span class="ro-count" id="roCount">4 条</span>
+              </div>
+              <div class="ro-relation">
+                <strong id="roRelation">外离</strong>
+                <span id="roCondition">d &gt; r₁ + r₂</span>
+              </div>
+              <p class="ro-summary" id="roSummary">两条外公切线 + 两条内公切线 = 4 条</p>
+              <div class="ro-list">
+                <div class="ro-item">
+                  <div class="ro-item-top"><span><i class="swatch swatch-ink" aria-hidden="true"></i>外公切线</span><b id="roExtCount">2 条</b></div>
+                  <code id="roExtFormula">l外 = √(8.4² − 1.2²) ≈ 8.31</code>
+                </div>
+                <div class="ro-item">
+                  <div class="ro-item-top"><span><i class="swatch swatch-green" aria-hidden="true"></i>内公切线</span><b id="roIntCount">2 条</b></div>
+                  <code id="roIntFormula">l内 = √(8.4² − 5.2²) ≈ 6.60</code>
+                </div>
+                <div class="ro-angles">
+                  <div><span title="两条外公切线所成的锐角或直角">外公切线锐夹角</span><b id="roExtAngle">≈ 16.4°</b></div>
+                  <div><span title="两条内公切线所成的锐角或直角">内公切线锐夹角</span><b id="roIntAngle">≈ 76.5°</b></div>
+                </div>
+                <div class="ro-hom" id="roHom"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 定理与证明 ===================== -->
+    <section class="section" id="proofs">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-no" aria-hidden="true">03</div>
+          <div class="section-heading">
+            <p class="eyebrow">定理与证明</p>
+            <h2>把图形翻译成代数：<br>三个关键证明</h2>
+          </div>
+          <p class="section-lead">三个证明共用同一个动作：把半径平移，构造以 d 为斜边的直角三角形。点击定理切换，按步骤自动播放，或直接点选任意一步。</p>
+        </header>
+
+        <div class="proof-shell card reveal">
+          <div class="proof-tabs" role="tablist" aria-label="选择要观看的证明">
+            <button class="proof-tab is-active" type="button" role="tab" id="tab-ext" aria-selected="true" aria-controls="proofPanel" data-proof="ext"><span>定理 1</span><strong>外公切线长公式</strong></button>
+            <button class="proof-tab" type="button" role="tab" id="tab-int" aria-selected="false" aria-controls="proofPanel" data-proof="int" tabindex="-1"><span>定理 2</span><strong>内公切线长公式</strong></button>
+            <button class="proof-tab" type="button" role="tab" id="tab-centers" aria-selected="false" aria-controls="proofPanel" data-proof="centers" tabindex="-1"><span>定理 3</span><strong>连心线 · 夹角 · 位似中心</strong></button>
+          </div>
+
+          <div class="proof-body" id="proofPanel" role="tabpanel" aria-labelledby="tab-ext">
+            <div class="proof-stage graph-paper">
+              <div class="proof-step-badge"><span>步骤</span><b id="proofStepBadge">1 / 4</b></div>
+              <div class="proof-canvas-holder">
+                <canvas id="proofCanvas" aria-label="公切线定理证明动画画布"></canvas>
+              </div>
+              <div class="proof-controls">
+                <div class="proof-dots" id="proofDots" aria-label="证明步骤"></div>
+                <div class="proof-buttons">
+                  <button class="ctrl-btn" id="proofPrev" type="button" aria-label="上一步">←</button>
+                  <button class="ctrl-btn ctrl-play" id="proofPlay" type="button"><span class="play-icon" id="proofPlayIcon" aria-hidden="true">▶</span><span id="proofPlayLabel">自动播放</span></button>
+                  <button class="ctrl-btn" id="proofNext" type="button" aria-label="下一步">→</button>
+                </div>
+              </div>
+              <div class="proof-progress" aria-hidden="true"><span id="proofProgressBar"></span></div>
+            </div>
+
+            <div class="proof-info">
+              <div class="proof-theorem">
+                <span class="mini-label" id="proofTag">定理 1 · 外公切线</span>
+                <h3 id="proofTitle">两条外公切线长相等，且</h3>
+                <p class="proof-claim" id="proofClaim">l<sub>外</sub> = √(d² − (r₁ − r₂)²)</p>
+              </div>
+              <ol class="proof-steps" id="proofSteps"></ol>
+              <div class="proof-note" id="proofNote"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 方程视角 ===================== -->
+    <section class="section section-eq" id="equations">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-no" aria-hidden="true">04</div>
+          <div class="section-heading">
+            <p class="eyebrow">方程视角</p>
+            <h2>从圆的方程出发：<br>判条数，写切线方程</h2>
+          </div>
+          <p class="section-lead">把两圆写成一般方程，不用先画图，也能由系数直接判断公切线条数；再设直线的单位法向量，全部公切线的方程可以一并推出。</p>
+        </header>
+
+        <div class="eq-theory-grid">
+          <div class="eq-theory-card card reveal">
+            <span class="def-label">① 系数判别 · 不解几何先看数</span>
+            <h3>由系数直接读出圆心、半径与条数</h3>
+            <p class="eq-p">两圆都化成 <span class="m">x² + y² + D x + E y + F = 0</span>（<span class="m">x²、y²</span> 的系数必须为 1）。记</p>
+            <div class="eq-mini-formula"><span class="nw">ρ = D² + E² − 4F &gt; 0</span>，　<span class="nw">O = (−D/2, −E/2)</span>，　<span class="nw">r = ½√ρ</span></div>
+            <p class="eq-p">对两圆 <span class="m">(D₁, E₁, F₁)</span> 与 <span class="m">(D₂, E₂, F₂)</span>，令 <span class="m">ΔD = D₁ − D₂</span>，<span class="m">ΔE = E₁ − E₂</span>，</p>
+            <div class="eq-mini-formula"><span class="nw">s = √(ΔD² + ΔE²) = 2d</span>，　<span class="nw">√ρ₁ = 2r₁</span>，　<span class="nw">√ρ₂ = 2r₂</span></div>
+            <div class="table-scroll eq-table-wrap">
+              <table class="eq-coef-table">
+                <thead><tr><th>位置关系</th><th>系数条件</th><th>公切线条数</th></tr></thead>
+                <tbody>
+                  <tr><td>外离</td><td>s &gt; √ρ₁ + √ρ₂</td><td>4</td></tr>
+                  <tr><td>外切</td><td>s = √ρ₁ + √ρ₂</td><td>3</td></tr>
+                  <tr><td>相交</td><td>|√ρ₁ − √ρ₂| &lt; s &lt; √ρ₁ + √ρ₂</td><td>2</td></tr>
+                  <tr><td>内切</td><td>s = |√ρ₁ − √ρ₂| &gt; 0</td><td>1</td></tr>
+                  <tr><td>内含</td><td>s &lt; |√ρ₁ − √ρ₂|</td><td>0</td></tr>
+                  <tr><td>两圆重合</td><td>s = 0 且 ρ₁ = ρ₂</td><td>无数条</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="eq-p eq-small">这套判别与 <span class="m">d</span> 和 <span class="m">r₁ ± r₂</span> 的比较完全等价：两边同除以 2，<span class="m">s/2 = d</span>，<span class="m">√ρᵢ/2 = rᵢ</span>。当 <span class="m">s = 0</span> 且 <span class="m">ρ₁ = ρ₂</span> 时，两方程表示同一个圆（<span class="m">D₁ = D₂, E₁ = E₂, F₁ = F₂</span>），任意切线都是公切线。</p>
+          </div>
+
+          <div class="eq-theory-card card reveal" style="--delay: 90ms">
+            <span class="def-label">② 推导起点 · 设单位法向量</span>
+            <h3>同时与两圆相切，意味着什么？</h3>
+            <ol class="eq-derive">
+              <li><span class="n">1</span><div><b>设直线</b>　<span class="m">ℓ: n · X = h</span>，其中 <span class="m">n</span> 是单位法向量（<span class="m">|n| = 1</span>），<span class="m">h</span> 是原点到直线的有向距离。</div></li>
+              <li><span class="n">2</span><div><b>切圆 O₁</b>　取定方向使 <span class="m">h = n · O₁ + r₁</span>，即 <span class="m">n · O₁ − h = −r₁</span>。</div></li>
+              <li><span class="n">3</span><div><b>切圆 O₂</b>　<span class="m">n · O₂ − h = ±r₂</span>：两圆在直线同侧取 <span class="m">−r₂</span>（外公切线），异侧取 <span class="m">+r₂</span>（内公切线）。</div></li>
+              <li><span class="n">4</span><div><b>消去 h</b>　两式相减，令 <span class="m">u = O₂ − O₁</span>，得到核心条件：<div class="eq-core">n · u = r₁ − r₂（外）　或　n · u = r₁ + r₂（内）</div></div></li>
+            </ol>
+            <div class="eq-key">
+              <b>为什么条数只有 0、1、2？</b>
+              <p><span class="m">n · u = η</span> 中 <span class="m">u</span> 与 <span class="m">η</span> 已知，而 <span class="m">|n| = 1</span>。把 <span class="m">n</span> 在 <span class="m">u</span> 方向上的投影固定为 <span class="m">η/d</span>，垂直分量就是 <span class="m">±√(1 − η²/d²)</span>：根号内为正时有两个法向量，等于零时合并成一个，为负时无解。于是：</p>
+              <ul class="eq-key-list">
+                <li><span class="eq-eta-tag ext">外</span><span><span class="m">η = r₁ − r₂</span>：<span class="m">d &gt; |η|</span> 两条，<span class="m">d = |η| &gt; 0</span> 一条，<span class="m">d &lt; |η|</span> 无；<span class="m">d = 0</span> 且 <span class="m">r₁ = r₂</span> 时重合，无数条。</span></li>
+                <li><span class="eq-eta-tag int">内</span><span><span class="m">η = r₁ + r₂</span>：<span class="m">d &gt; η</span> 两条，<span class="m">d = η</span> 一条，<span class="m">d &lt; η</span> 无。</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-formula-card reveal">
+          <div class="eq-formula-grid">
+            <div class="eq-formula-main">
+              <span class="mini-label">统一公式 · 向量法</span>
+              <h3>两类公切线，共用一套法向量公式</h3>
+              <p class="eq-f-setup">设 <span class="fm">O₁(a₁, b₁)</span>，<span class="fm">O₂(a₂, b₂)</span>，<span class="fm">u = O₂ − O₁ = (p, q)</span>，<span class="fm">d = |u|</span>，单位方向 <span class="fm">e = u/d</span>，垂直方向 <span class="fm">e<sub>⊥</sub> = (−q, p)/d</span>。</p>
+              <div class="eq-eta-list">
+                <div class="eq-eta"><span class="eq-eta-tag ext">外公切线</span><span class="eq-eta-f">η = r₁ − r₂，　l = √(d² − η²) = √(d² − (r₁ − r₂)²)</span></div>
+                <div class="eq-eta"><span class="eq-eta-tag int">内公切线</span><span class="eq-eta-f">η = r₁ + r₂，　l = √(d² − η²) = √(d² − (r₁ + r₂)²)</span></div>
+              </div>
+              <div class="eq-f-block">
+                <span>单位法向量</span>
+                <div class="eq-f-eq">n<sub>±</sub> = (η/d) · e ± (l/d) · e<sub>⊥</sub></div>
+                <p><span class="fm">l &gt; 0</span> 时得到两条切线；<span class="fm">l = 0</span> 时 <span class="fm">±</span> 合并为一条；<span class="fm">l</span> 无实数解时，这一类公切线不存在。</p>
+              </div>
+              <div class="eq-f-block">
+                <span>切线方程</span>
+                <div class="eq-f-eq">ℓ<sub>±</sub>：n<sub>±</sub> · (X − O₁) = r₁　⇔　<span class="nw">n<sub>±</sub> · X = n<sub>±</sub> · O₁ + r₁</span></div>
+              </div>
+              <div class="eq-f-block">
+                <span>坐标展开（上下符号同序）</span>
+                <div class="eq-f-eq"><span class="nw">(ηp ∓ lq)(x − a₁)</span> + <span class="nw">(ηq ± lp)(y − b₁)</span> = <span class="nw">r₁d²</span></div>
+                <p>切点：<span class="fm">T₁ = O₁ + r₁ n<sub>±</sub></span>，<span class="fm">T₂ = O₂ + r₂ n<sub>±</sub></span>（外）或 <span class="fm nw">O₂ − r₂ n<sub>±</sub></span>（内）。</p>
+              </div>
+            </div>
+            <aside class="eq-f-example">
+              <span class="mini-label">经典算例 · 3-8-13</span>
+              <h4>刚好是 5-12-13 直角三角形</h4>
+              <p>取 <span class="fm">O₁(0, 0)</span>，<span class="fm">O₂(13, 0)</span>，<span class="fm">r₁ = 3</span>，<span class="fm">r₂ = 8</span>。此时 <span class="fm">d = 13</span>，<span class="fm">l<sub>外</sub> = 12</span>，<span class="fm">l<sub>内</sub> = 4√3</span>。</p>
+              <div class="eq-f-result">
+                <span>外公切线</span>
+                <b>5x ± 12y + 39 = 0</b>
+                <span>内公切线</span>
+                <b>11x ± 4√3 y − 39 = 0</b>
+              </div>
+              <p class="eq-f-note">对应方程：<span class="fm">x² + y² − 9 = 0</span> 与 <span class="fm">x² + y² − 26x + 105 = 0</span>。在下方方程实验室选择“经典 3-8-13”，可核对图像与切点。</p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="eq-lab card reveal">
+          <div class="eq-lab-top">
+            <div>
+              <span class="mini-label">方程实验室</span>
+              <h3>输入两圆方程，推出公切线方程</h3>
+            </div>
+            <div class="eq-presets" id="eqPresets" aria-label="方程预设">
+              <button class="eq-preset is-active" type="button" data-eq="classic">经典 3-8-13</button>
+              <button class="eq-preset" type="button" data-eq="equal">等圆外离</button>
+              <button class="eq-preset" type="button" data-eq="touch-out">外切</button>
+              <button class="eq-preset" type="button" data-eq="intersect">相交</button>
+              <button class="eq-preset" type="button" data-eq="touch-in">内切</button>
+              <button class="eq-preset" type="button" data-eq="contained">内含</button>
+              <button class="eq-preset" type="button" data-eq="coincident">两圆重合</button>
+            </div>
+          </div>
+          <p class="eq-lab-hint">两圆都写成 <span class="m">x² + y² + D x + E y + F = 0</span>，修改系数即实时重算；数值保留三位小数，能化为整系数时自动显示整数形式。</p>
+          <div class="eq-input-grid">
+            <div class="eq-group" style="--c: var(--blue)">
+              <span class="eq-group-name">圆 O₁</span>
+              <label><span>D₁</span><input id="eqD1" type="number" step="0.5" value="0" inputmode="decimal" aria-label="圆 O1 的 D1 系数"></label>
+              <label><span>E₁</span><input id="eqE1" type="number" step="0.5" value="0" inputmode="decimal" aria-label="圆 O1 的 E1 系数"></label>
+              <label><span>F₁</span><input id="eqF1" type="number" step="0.5" value="-9" inputmode="decimal" aria-label="圆 O1 的 F1 系数"></label>
+            </div>
+            <div class="eq-group" style="--c: var(--red)">
+              <span class="eq-group-name">圆 O₂</span>
+              <label><span>D₂</span><input id="eqD2" type="number" step="0.5" value="-26" inputmode="decimal" aria-label="圆 O2 的 D2 系数"></label>
+              <label><span>E₂</span><input id="eqE2" type="number" step="0.5" value="0" inputmode="decimal" aria-label="圆 O2 的 E2 系数"></label>
+              <label><span>F₂</span><input id="eqF2" type="number" step="0.5" value="105" inputmode="decimal" aria-label="圆 O2 的 F2 系数"></label>
+            </div>
+          </div>
+          <div class="eq-error" id="eqError" hidden></div>
+          <div class="eq-main">
+            <div class="eq-stage graph-paper">
+              <div class="eq-stage-pill" id="eqStagePill" data-rel="separate">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="eqStageText">外离 · 4 条公切线</span>
+              </div>
+              <canvas id="eqCanvas" aria-label="方程实验室：两圆与由方程推出的公切线图像"></canvas>
+              <div class="eq-stage-foot">
+                <span><i class="swatch swatch-ink" aria-hidden="true"></i>外公切线</span>
+                <span><i class="swatch swatch-green" aria-hidden="true"></i>内公切线</span>
+                <span class="eq-stage-tip">悬停或聚焦方程可高亮对应直线</span>
+              </div>
+            </div>
+            <div class="eq-result">
+              <div class="eq-result-head">
+                <span class="eq-rel" id="eqRel">外离</span>
+                <span class="eq-count" id="eqCount">4 条公切线</span>
+              </div>
+              <p class="eq-calc" id="eqCalc"></p>
+              <code class="eq-test" id="eqTest"></code>
+              <div class="eq-lines-head"><h4>公切线方程</h4><span>一般式 a x + b y + c = 0</span></div>
+              <ol class="eq-line-list" id="eqLineList"></ol>
+              <p class="eq-footnote" id="eqFootnote"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 例题精讲 ===================== -->
+    <section class="section section-examples" id="examples">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-no" aria-hidden="true">05</div>
+          <div class="section-heading">
+            <p class="eyebrow">例题精讲</p>
+            <h2>让公式在具体问题中<br>落地生根</h2>
+          </div>
+          <p class="section-lead">先判断位置关系，再选对公式，最后处理角度与存在条件。两道例题：一道综合计算，一道走完五种位置关系。</p>
+        </header>
+
+        <div class="examples-grid">
+          <article class="example-card card reveal">
+            <span class="ex-tag">例 1 · 综合计算</span>
+            <h3>半径 3 与 8，圆心距 13</h3>
+            <p class="ex-problem">已知 <span class="m">⊙O₁、⊙O₂</span> 的半径分别为 <span class="m">3、8</span>，圆心距 <span class="m">O₁O₂ = 13</span>。判断两圆的位置关系，并求两条外公切线长、两条内公切线长，以及两外公切线的夹角（精确值与近似值）。</p>
+            <div class="ex-figure graph-paper">
+              <canvas id="ex1Canvas" aria-label="例 1 示意图：半径 3 和 8、圆心距 13 的两圆外离，画出两条外公切线和两条内公切线"></canvas>
+            </div>
+            <div class="ex-figure-caption">
+              <span>示意图按比例缩放 · 黑线为外公切线，绿线为内公切线</span>
+              <span>r₁ : r₂ : d = 3 : 8 : 13</span>
+            </div>
+            <details class="solution">
+              <summary><span>查看分步解答</span><span class="sol-icon" aria-hidden="true">+</span></summary>
+              <div class="sol-body">
+                <ol class="sol-steps">
+                  <li class="sol-step"><span class="n">1</span><div><strong>判断位置关系。</strong> r₁ + r₂ = 3 + 8 = 11，|r₂ − r₁| = 8 − 3 = 5。因为 d = 13 &gt; 11，所以两圆外离，共有 4 条公切线（外公 2 条，内公 2 条）。</div></li>
+                  <li class="sol-step"><span class="n">2</span><div><strong>求外公切线长。</strong> 外公切线对应直角边 |r₂ − r₁| = 5：<span class="sol-formula">l<sub>外</sub> = √(d² − (r₂ − r₁)²) = √(13² − 5²) = √144 = 12</span></div></li>
+                  <li class="sol-step"><span class="n">3</span><div><strong>求内公切线长。</strong> 内公切线对应直角边 r₁ + r₂ = 11：<span class="sol-formula">l<sub>内</sub> = √(d² − (r₁ + r₂)²) = √(13² − 11²) = √48 = 4√3 ≈ 6.93</span></div></li>
+                  <li class="sol-step"><span class="n">4</span><div><strong>求外公切线夹角。</strong> 设两外公切线交于 P，半角为 α。由定理 3，PO₁ : PO₂ = r₁ : r₂ = 3 : 8，结合 PO₂ − PO₁ = d = 13，得 PO₂ = 104/5。在 Rt△PO₂B 中，<span class="sol-formula">sin α = O₂B / PO₂ = 8 ÷ (104/5) = 5/13 ⇒ θ = 2α = 2arcsin(5/13) ≈ 45.24°</span></div></li>
+                </ol>
+                <div class="sol-answer">
+                  <span>答：</span>
+                  <span>两圆外离，共 4 条公切线；</span>
+                  <b>l<sub>外</sub> = 12</b>
+                  <b>l<sub>内</sub> = 4√3 ≈ 6.93</b>
+                  <b>θ ≈ 45.2°</b>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <div class="example-side">
+            <article class="example-card card reveal" style="--delay: 90ms">
+              <span class="ex-tag">例 2 · 一题走完 4、3、2、1、0</span>
+              <h3>同一对半径，五种圆心距</h3>
+              <p class="ex-problem">两圆半径分别为 <span class="m">r₁ = 5</span> 和 <span class="m">r₂ = 2</span>，圆心距 <span class="m">d</span> 分别取 <span class="m">8、7、5、3、0</span>。判断每种情形下的位置关系与公切线条数。</p>
+              <details class="solution">
+                <summary><span>查看对照解答</span><span class="sol-icon" aria-hidden="true">+</span></summary>
+                <div class="sol-body">
+                  <p class="ex-hint">先算“两把尺”：<span class="m">r₁ + r₂ = 7</span>，<span class="m">|r₁ − r₂| = 3</span>。再让 <span class="m">d</span> 与 7、3 比较：</p>
+                  <div class="table-scroll">
+                    <table class="ex-table">
+                      <thead>
+                        <tr><th>d</th><th>比较 7、3</th><th>位置关系</th><th>外公+内公</th><th>总数</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="mono">8</td><td>8 &gt; 7</td><td class="rel-name">外离</td><td>2 + 2</td><td class="count-strong">4 条</td></tr>
+                        <tr><td class="mono">7</td><td>7 = 5 + 2</td><td class="rel-name">外切</td><td>2 + 1</td><td class="count-strong">3 条</td></tr>
+                        <tr><td class="mono">5</td><td>3 &lt; 5 &lt; 7</td><td class="rel-name">相交</td><td>2 + 0</td><td class="count-strong">2 条</td></tr>
+                        <tr><td class="mono">3</td><td>3 = 5 − 2</td><td class="rel-name">内切</td><td>1 + 0</td><td class="count-strong">1 条</td></tr>
+                        <tr><td class="mono">0</td><td>0 &lt; 3</td><td class="rel-name">内含（同心）</td><td>0 + 0</td><td class="count-strong">0 条</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="sol-answer"><span>答：</span><span>五个 d 值依次对应 4、3、2、1、0 条公切线。注意 d = 0 且两圆半径不等时是内含（同心），没有公切线；若两圆半径相等且 d = 0，两圆重合，则有无数条公切线。</span></div>
+                </div>
+              </details>
+            </article>
+
+            <div class="method-card reveal" style="--delay: 160ms">
+              <span class="mini-label">方法提炼</span>
+              <h3>解公切线问题的三步法</h3>
+              <ol class="method-list">
+                <li><span class="m-no">①</span><div><b>先算“两把尺”</b><span>半径和 r₁ + r₂ 与半径差 |r₁ − r₂|，再与圆心距 d 比大小。</span></div></li>
+                <li><span class="m-no">②</span><div><b>判定位置与条数</b><span>外离 4、外切 3、相交 2、内切 1、内含 0。</span></div></li>
+                <li><span class="m-no">③</span><div><b>选公式，先看根号内是否非负</b><span>外公减差，内公加和，斜边都是 d。</span></div></li>
+              </ol>
+              <div class="method-mnemonic"><span>口诀</span>外减内加，斜边是 d <em>根号内 ≥ 0 才存在</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 随堂检测 ===================== -->
+    <section class="section section-quiz" id="quiz">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-no" aria-hidden="true">06</div>
+          <div class="section-heading">
+            <p class="eyebrow">随堂检测</p>
+            <h2>四道小题，<br>检验研究所得</h2>
+          </div>
+          <p class="section-lead">四道小题覆盖分类、两条公式与易错概念。点击选项后立即判分并显示解析，全部答完后查看总评。</p>
+        </header>
+
+        <div class="quiz-topbar reveal">
+          <span class="quiz-meter-text" id="quizMeter">已答 <b>0</b> / 4 · 答对 <b>0</b></span>
+          <div class="quiz-meter-bar" aria-hidden="true"><span id="quizBar"></span></div>
+        </div>
+
+        <div class="quiz-grid" id="quizList"></div>
+
+        <div class="quiz-result" id="quizResult" aria-live="polite">
+          <div class="qr-score" id="qrScore">0 / 4</div>
+          <div class="qr-copy">
+            <strong id="qrTitle"></strong>
+            <span id="qrText"></span>
+          </div>
+          <button class="btn-reset" id="quizReset" type="button">重新检测 ↻</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-dark" href="index.html" aria-label="buff实验室 · 返回灵感列表">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo-mark"></use></svg>
+          <span class="brand-text"><strong>圆公切线</strong><span>问题研究</span></span>
+        </a>
+        <p>一份关于两圆公切线的交互式研究笔记：用图形直观发现规律，用直角三角形完成证明，再用实验室与检测巩固理解。</p>
+      </div>
+      <div class="footer-formulas">
+        <span class="mini-label">公式速查</span>
+        <p>l<sub>外</sub> = √(d² − (r₁ − r₂)²)　<small>d ≥ |r₁ − r₂|</small></p>
+        <p>l<sub>内</sub> = √(d² − (r₁ + r₂)²)　<small>d ≥ r₁ + r₂</small></p>
+        <p>PO₁ : PO₂ = QO₁ : QO₂ = r₁ : r₂</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <span class="mini-label">继续探索</span>
+        <a href="#concepts">01　概念与分类</a>
+        <a href="#lab">02　互动实验室</a>
+        <a href="#proofs">03　定理与证明</a>
+        <a href="#equations">04　方程视角</a>
+        <a href="#examples">05　例题精讲</a>
+        <a href="#quiz">06　随堂检测</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>buff实验室 · 骨小老师 · Math is Fun</span>
+      <span>拖动 · 观察 · 证明 · 检测</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  
+<script src="tangents.js"></script>
+<script src="../assets/ip/widget.js" defer></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"../"}).then(function(r){r.update&&r.update();}).catch(function(){});});}</script>
+</body>
+</html>
